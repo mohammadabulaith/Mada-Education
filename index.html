@@ -208,7 +208,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="hero-actions"><a class="cta" href="#mada-library">افتح مكتبة الكراسات</a><a class="cta cta-secondary js-only" href="#/grades">تصفّح الصفوف</a></div>
     </section>
     <section class="home-group js-only" aria-labelledby="home-grade-title"><h2 id="home-grade-title">الصفوف الدراسية</h2><p>ابدأ بالصف، ثم اختر المادة والفصل.</p><div class="grade-grid"><a class="grade-link" href="#/grades/1"><span class="digit" aria-hidden="true">١</span><strong>الصف الأول</strong><small>الفصل الأول والثاني</small></a><a class="grade-link" href="#/grades/2"><span class="digit" aria-hidden="true">٢</span><strong>الصف الثاني</strong><small>الفصل الأول والثاني</small></a><a class="grade-link" href="#/grades/3"><span class="digit" aria-hidden="true">٣</span><strong>الصف الثالث</strong><small>الفصل الأول والثاني</small></a><a class="grade-link" href="#/grades/4"><span class="digit" aria-hidden="true">٤</span><strong>الصف الرابع</strong><small>الفصل الأول والثاني</small></a></div></section>
-    <section class="home-group js-only" aria-labelledby="home-activity-title"><h2 id="home-activity-title">أركان الأنشطة</h2><p>تُضاف البطاقات والمحاكاة هنا عند تجهيزها.</p><div class="activity-grid"><a class="activity-card grade-link" href="#/activities/cards"><span>ركن الأنشطة</span><strong>بطاقات ستيانة</strong><small>بطاقات تعليمية للمراجعة</small></a><a class="activity-card grade-link" href="#/activities/words"><span>ركن الأنشطة</span><strong>بطاقات الكلمات</strong><small>مفردات وأنشطة قصيرة</small></a><a class="activity-card grade-link" href="#/activities/simulations"><span>ركن الأنشطة</span><strong>المحاكاة</strong><small>تجارب وتطبيقات تفاعلية</small></a></div></section>
+    <section class="home-group js-only" aria-labelledby="home-activity-title"><h2 id="home-activity-title">أركان الأنشطة</h2><p>تُضاف البطاقات والمحاكاة هنا عند تجهيزها.</p><div class="activity-grid"><a class="activity-card grade-link" href="#/activities/cards"><span>ركن الأنشطة</span><strong>بطاقات المراجعة</strong><small>بطاقات تعليمية للمراجعة</small></a><a class="activity-card grade-link" href="#/activities/words"><span>ركن الأنشطة</span><strong>بطاقات الكلمات</strong><small>مفردات وأنشطة قصيرة</small></a><a class="activity-card grade-link" href="#/activities/simulations"><span>ركن الأنشطة</span><strong>المحاكاة</strong><small>تجارب وتطبيقات تفاعلية</small></a></div></section>
   </div>
   <div id="library-view"><section id="mada-library" lang="ar" dir="rtl" aria-labelledby="mada-library-title">
   <div class="ml-hero">
@@ -472,7 +472,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const lessonResources = {video:'فيديو الشرح', summary:'ملخص الدرس', worksheet:'ورقة عمل للطباعة', game:'لعبة تفاعلية', quiz:'اختبار قصير'};
   const data = JSON.parse(document.getElementById('mada-content').textContent);
   const unitsBySemester = data.curriculum;
-  const activitySections = {cards:'بطاقات ستيانة', words:'بطاقات الكلمات', simulations:'المحاكاة'};
+  const activitySections = {cards:'بطاقات المراجعة', words:'بطاقات الكلمات', simulations:'المحاكاة'};
   const main = document.getElementById('main');
   const home = document.getElementById('home-view');
   const library = document.getElementById('library-view');
