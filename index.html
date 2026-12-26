@@ -426,7 +426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   activities: {"cards":[],"words":[],"simulations":[]}، كل مادة فيها title وurl وdescription اختياري.
   ضع ملفات PDF للكراسات بجانب index.html بالأسماء المطابقة للروابط.
 -->
-<script type="application/json" id="mada-content">{"curriculum":{},"activities":{"cards":[{"title":"نُسَاعِدُ الْكَبِيرَ","url":"mada-review-g1-helping-elders.html","description":"لغتنا الجميلة · ٦ بطاقات مصوّرة مع نطق الكلمات","grade":1,"subject":"ar"}],"words":[],"simulations":[]}}</script>
+<script type="application/json" id="mada-content">{"curriculum":{},"activities":{"cards":[{"title":"نُسَاعِدُ الْكَبِيرَ","url":"mada-review-g1-helping-elders.html","description":"لغتنا الجميلة · ٦ بطاقات مصوّرة مع نطق الكلمات","grade":1,"subject":"ar"}],"words":[],"simulations":[{"title":"سلوك الضوء وأهميته","description":"٤ تجارب وتحدّي قصير","url":"mada-light-lab-grade4.html","grade":4,"subject":"science"},{"title":"الخسوف والكسوف","description":"محاكاة فلكية وتحدّي قصير","url":"mada-eclipse-lab-grade4.html","grade":4,"subject":"science"},{"title":"سلوك الصوت","description":"٥ تجارب وتحدّي قصير","url":"mada-sound-lab-grade4.html","grade":4,"subject":"science"}]}}</script>
 <script>(() => {
   const root = document.getElementById('mada-library');
   if (!root) return;
@@ -474,8 +474,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const data = JSON.parse(document.getElementById('mada-content').textContent);
   const unitsBySemester = data.curriculum;
   const activitySections = {cards:'بطاقات المراجعة', words:'بطاقات الكلمات', simulations:'المحاكاة'};
-  const reviewBase = '#/activities/cards';
-  const reviewSubjects = {ar:'اللغة العربية', en:'اللغة الإنجليزية'};
+  const activitySubjects = {ar:'اللغة العربية', en:'اللغة الإنجليزية', science:'العلوم والحياة'};
   const main = document.getElementById('main');
   const home = document.getElementById('home-view');
   const library = document.getElementById('library-view');
@@ -532,30 +531,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     try { return ['http:', 'https:', 'file:'].includes(new URL(url,location.href).protocol) ? url : null; }
     catch { return null; }
   }
-  function reviewCards(grade, subject) {
-    // Each published review entry needs a grade (1–4) and a reviewSubjects key.
-    const items=(data.activities.cards || []).filter(item =>
+  function activityTree(category, grade, subject) {
+    // Each published entry in a grouped section needs a grade (1–4) and an activitySubjects key.
+    const activityBase=`#/activities/${category}`;
+    const items=(data.activities[category] || []).filter(item =>
       Number.isInteger(item.grade) && item.grade >= 1 && item.grade <= gradeNames.length &&
-      Object.hasOwn(reviewSubjects,item.subject) && availableLink(item.url));
+      Object.hasOwn(activitySubjects,item.subject) && availableLink(item.url));
     const crumbs=[['أنشطة مدى','#/activities']];
-    let title=activitySections.cards, rows, hint;
+    let title=activitySections[category], rows, hint;
     if (!grade && !subject) {
-      rows=[...new Set(items.map(item=>item.grade))].sort((a,b)=>a-b).map(n=>({title:gradeName(n),url:`${reviewBase}/${n}`}));
+      rows=[...new Set(items.map(item=>item.grade))].sort((a,b)=>a-b).map(n=>({title:gradeName(n),url:`${activityBase}/${n}`}));
       hint='اختر الصف.';
     } else {
-      crumbs.push([activitySections.cards,reviewBase]);
+      crumbs.push([activitySections[category],activityBase]);
       const lessons=items.filter(item=>String(item.grade) === grade);
       if (!lessons.length) {
         rows=[];
       } else {
         title=gradeName(Number(grade));
-        const gradePath=`${reviewBase}/${grade}`;
+        const gradePath=`${activityBase}/${grade}`;
         if (!subject) {
-          rows=[...new Set(lessons.map(item=>item.subject))].map(key=>({title:reviewSubjects[key],url:`${gradePath}/${key}`}));
+          rows=[...new Set(lessons.map(item=>item.subject))].map(key=>({title:activitySubjects[key],url:`${gradePath}/${key}`}));
           hint='اختر المادة.';
         } else {
           crumbs.push([title,gradePath]);
-          title=Object.hasOwn(reviewSubjects,subject)?reviewSubjects[subject]:activitySections.cards;
+          title=Object.hasOwn(activitySubjects,subject)?activitySubjects[subject]:activitySections[category];
           rows=lessons.filter(item=>item.subject === subject);
           hint='اختر الدرس.';
         }
@@ -566,7 +566,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (rows.length) {
       article.append(el('p',hint));
       entries(article,rows);
-    } else article.append(el('p','لا توجد بطاقات منشورة هنا بعد.','coming'));
+    } else article.append(el('p',category==='cards'?'لا توجد بطاقات منشورة هنا بعد.':'لا توجد محاكاة منشورة هنا بعد.','coming'));
     return article;
   }
   function render(initial=false) {
@@ -587,8 +587,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const base = '#/grades';
     let b;
     if (page === 'activities') {
-      if (g === 'cards') {
-        b=reviewCards(subject,s);
+      if (g === 'cards' || g === 'simulations') {
+        b=activityTree(g,subject,s);
       } else if (g && activitySections[g]) {
         b=box(activitySections[g],[['أنشطة مدى','#/activities']]);
         const items=(data.activities[g] || []).filter(item=>availableLink(item.url));

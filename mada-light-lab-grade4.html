@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071629">
+<title>مختبر مدى للضوء | سلوك الضوء وأهميته</title>
+<style>
+:root{--bg:#071629;--panel:#102743;--panel2:#142f50;--line:#345777;--gold:#f3c969;--cyan:#67dce8;--text:#f5f8ff;--muted:#bfd0e1;--green:#72dfad;--red:#ff9999}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#254e74,#0a1c32 48%,#050d18);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:auto;padding:16px}.hero{padding:25px;border:1px solid #496c8d;border-radius:25px;background:linear-gradient(120deg,#153b5d,#0b1c31);box-shadow:0 18px 48px #0005;position:relative;overflow:hidden}.hero:after{content:"✧  ·  ✦  ·  ✧";position:absolute;left:18px;top:3px;color:#d9edff55;font-size:30px}.eyebrow{color:var(--cyan);font-weight:bold;font-size:13px}.hero h1{font-size:clamp(28px,5vw,46px);margin:5px 0;color:#fff}.hero p{margin:0;color:#d0deed;max-width:850px}.brand{display:inline-block;border:1px solid #6a8aa7;border-radius:30px;padding:3px 14px;color:var(--gold);margin-top:13px;font-weight:bold}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,.btn{border:1px solid #466888;background:#142f4e;color:#f5f8ff;border-radius:12px;padding:10px 15px;font:inherit;cursor:pointer;transition:.18s}.tab.active,.btn.primary{background:linear-gradient(135deg,#ffe39a,#eab94f);color:#1a2c40;border-color:#ffdf8a;font-weight:bold}.tab:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.panel{background:linear-gradient(145deg,#102743,#0a1b30);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0002}.panel h2{margin:0 0 3px;font-size:22px}.muted{color:var(--muted)}.view.hidden{display:none}
+.stage{background:radial-gradient(ellipse at center,#16385a,#061326 75%);border:1px solid #315373;border-radius:16px;overflow:hidden;margin-top:12px}.stage svg{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:13px;color:#c8d8e8;font-size:13px;margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
+.controlgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.control{background:#091b30;border:1px solid #2f4f70;border-radius:13px;padding:12px}.control label{display:flex;justify-content:space-between;gap:8px;font-weight:bold}.control input{width:100%;accent-color:var(--gold);margin:10px 0 2px}.control select{width:100%;background:#142f4e;color:white;border:1px solid #496988;border-radius:9px;padding:8px;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.note{border-right:4px solid var(--gold);background:#45381f88;padding:11px 13px;border-radius:10px;margin-top:12px;color:#ffedc8}.info{border-right:4px solid var(--cyan);background:#12384a88;padding:11px 13px;border-radius:10px;margin-top:12px;color:#d9f8ff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fact{background:#0a1c31;border:1px solid #2e4e6d;border-radius:14px;padding:13px}.fact b{color:var(--cyan)}.fact p{margin:5px 0;color:#d2deeb}.pill{display:inline-block;border:1px solid #496988;border-radius:30px;padding:2px 10px;font-size:12px;color:var(--gold)}
+.quizq{padding:13px;border:1px solid #2e4e6d;border-radius:13px;margin:11px 0;background:#0a1b30}.answers{display:grid;gap:7px;margin-top:9px}.answers button{text-align:right;background:#142f4e;border:1px solid #3b5d7e;color:white;border-radius:10px;padding:9px;cursor:pointer}.answers button.correct{border-color:var(--green);background:#124331}.answers button.wrong{border-color:var(--red);background:#4a2730}.feedback{min-height:25px;color:var(--gold);font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:9px;border-bottom:1px solid #34516e}th{color:#f4d17b}.tablewrap{overflow:auto}.footer{text-align:center;color:#9eb3c9;font-size:12px;padding:20px}
+@media(max-width:700px){.wrap{padding:10px}.hero{padding:19px}.controlgrid,.cards{grid-template-columns:1fr}.panel{padding:12px}.tab{flex:1}.stage svg{min-height:215px}}
+</style><style>
+.mada-lab-bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin:0 0 1rem;padding:.5rem .75rem;background:#0c2036;border:1px solid #3b5b76;border-radius:12px;color:#eff9ff}.mada-lab-brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:700}.mada-lab-brand img{width:40px;height:40px;flex:none}.mada-lab-bar a,.mada-lab-credit a{color:#b7eaff;text-underline-offset:.18em}.mada-lab-bar a{min-height:44px;display:inline-flex;align-items:center}.mada-lab-credit{display:block;margin-top:.55rem}.mada-lab-sound-note{font-size:.88rem;color:#d7e5f1;margin:.8rem 0 0}.wrap :is(button,select,input[type=range]){scroll-margin-block:1rem}.wrap :is(button,a,select,input):focus-visible{outline:3px solid #9de8ff;outline-offset:3px}.wrap button{min-height:44px}.wrap input[type=range]{min-height:34px}.wrap .tab{overflow-wrap:normal}.wrap .stage svg{max-width:100%}@media(max-width:600px){.wrap .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}.wrap .tabs .tab{width:100%;min-width:0;white-space:normal;line-height:1.45}.wrap .tabs .tab:last-child:nth-child(odd){grid-column:1/-1}}@media(max-width:400px){.mada-lab-bar{padding:.35rem .65rem}.mada-lab-bar a{font-size:.88rem}.wrap .tab{padding-inline:.5rem}}
+</style>
+</head>
+<body><main class="wrap"><nav class="mada-lab-bar" aria-label="مختبرات منصة مدى"><span class="mada-lab-brand"><img src="data:image/svg+xml;base64,PHN2ZyAgdmlld0JveD0iMCAwIDEyMCAxMTIiIGFyaWEtaGlkZGVuPSJ0cnVlIiBmb2N1c2FibGU9ImZhbHNlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjU1IiByPSI0OSIgZmlsbD0iIzI0NDg2NiIvPjxwYXRoIGQ9Ik04OCAxNnYxNG0tNy03aDE0TTI4IDg0djEwbS01LTVoMTAiIHN0cm9rZT0iI2Y0YmY3OCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzQgMzdxLTUtMTEtMy0xNCA4IDAgMTggOWEzOCAzOCAwIDAgMSAyMiAwcTEwLTkgMTgtOSAyIDMtMyAxNCA5IDEwIDkgMjZhMzUgMzIgMCAwIDEtNzAgMHEwLTE2IDktMjZaIiBmaWxsPSIjZjVhZTUyIi8+CjxwYXRoIGQ9Ik02MCA4NSA1MSA3OWwtNCAxMm0xMy02IDktNiA0IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjkwMzQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjQ3IiBjeT0iNTMiIHI9IjEzIiBmaWxsPSIjZmZmNmRkIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSI1MyIgcj0iMTMiIGZpbGw9IiNmZmY2ZGQiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjU0IiByPSI0LjUiIGZpbGw9IiMxNjM0NTAiLz48Y2lyY2xlIGN4PSI3MSIgY3k9IjU0IiByPSI0LjUiIGZpbGw9IiMxNjM0NTAiLz48cGF0aCBkPSJtNTQgNjMgNiA4IDYtOFoiIGZpbGw9IiNhNTRjMWEiLz4KPHBhdGggZD0iTTYwIDgwcS0xMi03LTI4LTR2MTZxMTYtMyAyOCA0IDEyLTcgMjgtNFY3NnEtMTYtMy0yOCA0WiIgZmlsbD0iI2ZmZjZkZCIgc3Ryb2tlPSIjMTYzNDUwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02MCA4MHYxNSIgc3Ryb2tlPSIjMTYzNDUwIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8L3N2Zz4=" alt="" height="40" width="40">منصة مدى التعليمية</span><a href="./#/activities/simulations/4/science">العودة إلى محاكاة العلوم والحياة</a></nav>
+<header class="hero">
+<div class="eyebrow">منصة مدى التعليمية · العلوم والحياة · الصف الرابع</div>
+<h1>مختبر مدى للضوء</h1>
+<p>ادخل إلى عالم الضوء، وجرّب بنفسك كيف يسير، وكيف ينفذ خلال المواد، وكيف تتكوّن الظلال وينعكس عن الأسطح.</p>
+
+</header>
+<nav class="tabs">
+<button class="tab active" data-view="path">مسار الضوء</button>
+<button class="tab" data-view="materials">نفاذية الضوء</button>
+<button class="tab" data-view="shadow">مختبر الظلال</button>
+<button class="tab" data-view="reflection">انعكاس الضوء</button>
+<button class="tab" data-view="quizView">تحدّي الباحث</button>
+</nav>
+
+<section class="view" id="path">
+<div class="panel">
+<h2>التجربة الأولى: كيف يسير الضوء؟</h2><p class="muted">غيّر شكل الأنبوب، ثم حاول أن تجعل الضوء يصل إلى عين المشاهد.</p>
+<div class="stage"><svg viewBox="0 0 900 390" role="img" aria-label="مصدر ضوء وأنبوب وعين لمشاهدة مسار الضوء">
+<defs><radialGradient id="lamp"><stop stop-color="#fffbd2"/><stop offset=".55" stop-color="#ffd45e"/><stop offset="1" stop-color="#f18a2c"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="#d9eaff" opacity=".45"><circle cx="65" cy="50" r="2"/><circle cx="310" cy="55" r="2"/><circle cx="580" cy="45" r="2"/><circle cx="820" cy="60" r="2"/><circle cx="150" cy="335" r="2"/><circle cx="740" cy="330" r="2"/></g>
+<circle cx="120" cy="190" r="43" fill="url(#lamp)" filter="url(#glow)"/><text x="120" y="260" text-anchor="middle" fill="#ffe29a" font-size="19">مصدر الضوء</text>
+<g id="tube" stroke="#8daac5" stroke-width="20" stroke-linecap="round" fill="none"><path id="tubePath" d="M170 190 L700 190"/></g>
+<g id="beamGroup"><path id="beam" d="M165 190 L710 190" stroke="#ffe17a" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/><path id="beam2" d="M165 190 L710 190" stroke="#fff8d0" stroke-width="1.5" stroke-dasharray="9 14"/></g>
+<g id="eye"><path d="M730 190 Q785 130 840 190 Q785 250 730 190Z" fill="#e9f3ff" stroke="#78c9e8" stroke-width="3"/><circle cx="785" cy="190" r="24" fill="#2d7eaa"/><circle cx="785" cy="190" r="11" fill="#061426"/><circle cx="778" cy="182" r="5" fill="white"/></g>
+<text x="785" y="275" text-anchor="middle" fill="#bcefff" font-size="19">عين المشاهد</text>
+<text x="450" y="35" text-anchor="middle" fill="#bcd2e7" font-size="15">غيّر شكل الأنبوب من أدوات التجربة</text>
+</svg></div>
+<div class="controlgrid">
+<div class="control"><label>شكل الأنبوب</label><select id="tubeType"><option value="straight">مستقيم</option><option value="bent">منحني</option><option value="blocked">مسدود بحاجز</option></select></div>
+<div class="control"><label>حالة مصدر الضوء</label><select id="lampState"><option value="on">مضاء</option><option value="off">مطفأ</option></select></div>
+</div>
+<div class="actions"><button class="btn primary" id="pathRun">▶ أرسل شعاع الضوء</button><button class="btn" id="pathReset">↺ إعادة التجربة</button></div>
+<div class="info" id="pathResult" aria-live="polite" aria-live="polite">التوقع: هل يستطيع الضوء الوصول إلى العين إذا كان الأنبوب منحنيًا؟ اختر شكل الأنبوب ثم نفّذ التجربة.</div>
+<div class="note">استنتاج: يسير الضوء في خطوط مستقيمة، ولا يحتاج إلى وسط مادي لينتقل؛ فهو يصل إلينا من الشمس عبر الفضاء.</div>
+</div></section>
+
+<section class="view hidden" id="materials"><div class="panel">
+<h2>التجربة الثانية: هل تنفذ أشعة الضوء خلال جميع المواد؟</h2><p class="muted">اختر مادة، ثم وجّه إليها المصباح ولاحظ مقدار الضوء الذي ينفذ خلالها.</p>
+<div class="stage"><svg viewBox="0 0 900 360" role="img" aria-label="مصباح يرسل شعاعا إلى مادة ثم يظهر الضوء النافذ">
+<defs><filter id="matGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="#dceaff" opacity=".35"><circle cx="60" cy="45" r="2"/><circle cx="330" cy="35" r="2"/><circle cx="710" cy="40" r="2"/></g>
+<path d="M80 180 L220 180" stroke="#ffe17a" stroke-width="8" filter="url(#matGlow)"/><g transform="translate(45 180)"><rect x="-10" y="-30" width="75" height="60" rx="15" fill="#344f69" stroke="#9cb8d0" stroke-width="3"/><circle cx="65" cy="0" r="20" fill="#fff0a7" stroke="#d6b75f" stroke-width="4"/></g>
+<text x="85" y="260" text-anchor="middle" fill="#ffe29a" font-size="18">مصباح</text>
+<rect id="materialRect" x="390" y="75" width="60" height="210" rx="8" fill="#9de6ef" fill-opacity=".25" stroke="#b7e9ef" stroke-width="3"/>
+<path id="incoming" d="M220 180 L390 180" stroke="#ffe17a" stroke-width="5"/><path id="outgoing" d="M450 180 L790 180" stroke="#fff0a3" stroke-width="5" opacity=".9"/>
+<path d="M790 145 L840 180 L790 215" fill="none" stroke="#dcecff" stroke-width="5"/>
+<text x="420" y="320" text-anchor="middle" fill="#c8e9f4" font-size="18" id="materialLabel">زجاج شفاف</text>
+<text x="780" y="260" text-anchor="middle" fill="#c8d8e8" font-size="17">الضوء النافذ</text>
+</svg></div>
+<div class="controlgrid">
+<div class="control"><label>اختر المادة</label><select id="material"><option value="clear">زجاج شفاف</option><option value="trans">ورق ملون شبه شفاف</option><option value="opaque">لوح خشب معتم</option><option value="bag">كيس بلاستيكي شفاف</option></select></div>
+<div class="control"><label>شدة المصباح <output id="brightnessVal">٨٠٪</output></label><input id="brightness" type="range" min="10" max="100" value="80"></div>
+</div>
+<div class="actions"><button class="btn primary" id="testMaterial">🔦 اختبر نفاذ الضوء</button><button class="btn" id="materialReset">↺ إعادة الضبط</button></div>
+<div class="info" id="materialResult" aria-live="polite" aria-live="polite">اختر مادة وتوقّع: هل سينفذ الضوء خلالها؟</div>
+<div class="tablewrap"><table><tr><th>نوع المادة</th><th>سلوكها تجاه الضوء</th><th>ما نراه؟</th></tr><tr><td>شفافة</td><td>ينفذ الضوء خلالها بوضوح</td><td>نرى الأجسام خلفها بوضوح</td></tr><tr><td>شبه شفافة</td><td>ينفذ بعض الضوء</td><td>نرى الأجسام خلفها غير واضحة</td></tr><tr><td>معتمة</td><td>لا ينفذ الضوء خلالها</td><td>لا نرى الأجسام خلفها</td></tr></table></div>
+</div></section>
+
+<section class="view hidden" id="shadow"><div class="panel">
+<h2>التجربة الثالثة: اصنع ظلك بنفسك</h2><p class="muted">حرّك الجسم بين مصدر الضوء والحائط، وغيّر المسافة ولاحظ كيف يتغير حجم الظل.</p>
+<div class="stage"><svg viewBox="0 0 900 390" role="img" aria-label="مصباح وجسم وحائط وظل يتغير حجمه">
+<defs><radialGradient id="shadowLamp"><stop stop-color="#fffbd0"/><stop offset=".7" stop-color="#ffd45d"/><stop offset="1" stop-color="#ee8c35"/></radialGradient><filter id="shadowGlow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<circle cx="100" cy="175" r="38" fill="#ffd35d" filter="url(#shadowGlow)" opacity=".6"/><circle cx="100" cy="175" r="27" fill="url(#shadowLamp)"/><text x="100" y="235" text-anchor="middle" fill="#ffe29a" font-size="18">مصدر الضوء</text>
+<path id="shadowRays" d="M130 175 L790 60 L790 290Z" fill="#ffe17a" opacity=".13"/>
+<path d="M790 55 L790 320" stroke="#a9c6dc" stroke-width="12"/><text x="790" y="350" text-anchor="middle" fill="#d2e3f1" font-size="18">الحائط</text>
+<g id="objectGroup" transform="translate(390 175)"><circle r="28" fill="#72c6dd" stroke="#d7f8ff" stroke-width="3"/><path d="M-14 -4 Q0 -24 14 -4 Q0 15 -14 -4" fill="#26759c"/></g>
+<ellipse id="shadowShape" cx="790" cy="175" rx="55" ry="90" fill="#020713" opacity=".82"/>
+<path id="shadowRayA" d="M125 175 L362 147 L790 85" stroke="#ffe17a" stroke-width="2" opacity=".65" fill="none" stroke-dasharray="7 7"/><path id="shadowRayB" d="M125 175 L362 203 L790 265" stroke="#ffe17a" stroke-width="2" opacity=".65" fill="none" stroke-dasharray="7 7"/>
+</svg></div>
+<div class="controlgrid">
+<div class="control"><label>موقع الجسم بين المصباح والحائط <output id="objPosVal">منتصف المسافة</output></label><input id="objPos" type="range" min="180" max="690" value="390"></div>
+<div class="control"><label>حجم الجسم <output id="objSizeVal">متوسط</output></label><input id="objSize" type="range" min="12" max="45" value="28"></div>
+</div>
+<div class="actions"><button class="btn primary" id="shadowReset">↺ إعادة التجربة</button></div>
+<div class="info" id="shadowResult" aria-live="polite">لاحظ: عندما يقترب الجسم من مصدر الضوء، يكبر ظله على الحائط. وعندما يقترب من الحائط، يصغر ظله.</div>
+<div class="note">يتكوّن الظل عندما يعترض جسم معتم مسار الضوء، فيمنع وصوله إلى المنطقة الواقعة خلفه.</div>
+</div></section>
+
+<section class="view hidden" id="reflection"><div class="panel">
+<h2>التجربة الرابعة: ارتداد الضوء عن الأسطح</h2><p class="muted">اختر سطحًا وغيّر زاوية سقوط الشعاع. راقب اتجاه الشعاع المنعكس.</p>
+<div class="stage"><svg viewBox="0 0 900 420" role="img" aria-label="شعاع ضوء يسقط على مرآة أو سطح خشن وينعكس">
+<defs><filter id="reflGlow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path id="surface" d="M180 300 L720 300" stroke="#e4edf8" stroke-width="13" stroke-linecap="round"/>
+<path id="normal" d="M450 300 L450 70" stroke="#b8ccdf" stroke-width="2" stroke-dasharray="7 7"/>
+<path id="incident" d="M280 90 L450 300" stroke="#ffe17a" stroke-width="5" filter="url(#reflGlow)" fill="none"/>
+<path id="reflected" d="M450 300 L620 90" stroke="#fff2a8" stroke-width="5" filter="url(#reflGlow)" fill="none"/>
+<circle cx="450" cy="300" r="7" fill="#fff"/>
+<text x="450" y="35" text-anchor="middle" fill="#d6e6f4" font-size="16">الشعاع الساقط · العمود المقام · الشعاع المنعكس</text>
+<text x="450" y="360" text-anchor="middle" fill="#ffe29a" font-size="19" id="surfaceLabel">سطح مرآة أملس</text>
+<g id="scattered" opacity="0"></g>
+</svg></div>
+<div class="controlgrid">
+<div class="control"><label>نوع السطح</label><select id="surfaceType"><option value="mirror">مرآة ملساء</option><option value="book">سطح كتاب خشن</option></select></div>
+<div class="control"><label>زاوية السقوط من العمود المقام <output id="angleVal">٤٠°</output></label><input id="angle" type="range" min="10" max="75" value="40"></div>
+</div>
+<div class="actions"><button class="btn primary" id="reflectTest">✨ اعرض الانعكاس</button><button class="btn" id="reflectReset">↺ إعادة الضبط</button></div>
+<div class="info" id="reflectResult" aria-live="polite">على السطح الأملس مثل المرآة يحدث انعكاس منتظم، فتنعكس الأشعة في اتجاهات مرتبة.</div>
+<div class="cards"><div class="fact"><b>الانعكاس المنتظم</b><p>يحدث على سطح أملس، مثل المرآة، وتنعكس الأشعة في اتجاهات منتظمة.</p></div><div class="fact"><b>الانعكاس غير المنتظم</b><p>يحدث على سطح خشن، مثل سطح الكتاب، فتنعكس الأشعة في اتجاهات مختلفة.</p></div><div class="fact"><b>كيف نرى الأجسام؟</b><p>نرى الجسم عندما يصل الضوء المنعكس عنه إلى أعيننا.</p></div></div>
+</div></section>
+
+<section class="view hidden" id="quizView"><div class="panel"><h2>تحدّي الباحث الصغير 🧪</h2><p class="muted">اختبر فهمك لما اكتشفته في المختبر.</p><div id="quiz"></div><div class="actions"><button class="btn primary" id="again">إعادة التحدّي</button><strong id="score" class="muted" aria-live="polite"></strong></div></div></section>
+<footer class="footer">منصة مدى التعليمية · العلوم والحياة · الصف الرابع · سلوك الضوء وأهميته · مستند إلى أنشطة الكتاب المدرسي، الصفحات ٧٤–٧٨.<span class="mada-lab-credit">إعداد: الأستاذ محمد أحمد أبو عره · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license"><bdi>CC BY-NC-ND 4.0</bdi></a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==b.dataset.view))});
+// Light path
+function runPath(){
+ const t=$('tubeType').value, on=$('lampState').value==='on';
+ let d='M170 190 L700 190',beam='M165 190 L710 190',success=on&&t==='straight';
+ if(t==='bent'){d='M170 190 L370 190 Q420 190 420 240 L420 290 L700 290';beam='M165 190 L710 190'}
+ if(t==='blocked'){d='M170 190 L700 190';beam='M165 190 L435 190'}
+ $('tubePath').setAttribute('d',d);$('beam').setAttribute('d',beam);$('beam2').setAttribute('d',beam);
+ $('beam').style.opacity=on?(success?1:.18):0;$('beam2').style.opacity=on&&success?1:0;
+ $('eye').style.opacity=success?1:.35;
+ $('pathResult').textContent=!on?'المصباح مطفأ؛ لا يصدر ضوءًا في هذه التجربة.':t==='straight'?'وصل الضوء إلى العين عبر الأنبوب المستقيم. يدل ذلك على أن الضوء يسير في خطوط مستقيمة.':t==='bent'?'لم يصل الضوء إلى العين؛ لأن مسار الأنبوب منحني، والضوء لا ينعطف ليتبع الانحناء.':'اعترض الحاجز مسار الضوء، فلم يصل إلى العين. الضوء يسير في خط مستقيم ولا ينفذ عبر الحاجز المعتم.';
+}
+$('pathRun').onclick=runPath;$('pathReset').onclick=()=>{$('tubeType').value='straight';$('lampState').value='on';runPath()};$('tubeType').onchange=runPath;$('lampState').onchange=runPath;runPath();
+// Materials
+const materialData={clear:{name:'زجاج شفاف',fill:'#a8efff',opacity:.18,out:1,text:'نفذ الضوء خلال الزجاج بوضوح؛ فالزجاج الشفاف يسمح بمرور الضوء ونرى الأجسام خلفه بوضوح.'},trans:{name:'ورق ملون شبه شفاف',fill:'#e7b9f5',opacity:.48,out:.38,text:'نفذ بعض الضوء خلال الورق شبه الشفاف، لكن الأجسام خلفه لا تظهر بوضوح.'},opaque:{name:'لوح خشب معتم',fill:'#a87542',opacity:1,out:0,text:'لم ينفذ الضوء خلال لوح الخشب المعتم؛ لذلك لا نرى ما خلفه.'},bag:{name:'كيس بلاستيكي شفاف',fill:'#b9f3ef',opacity:.28,out:.82,text:'ينفذ الضوء خلال الكيس الشفاف، ويمكن رؤية الأجسام من خلاله بدرجة جيدة.'}};
+function testMaterial(){let m=materialData[$('material').value],b=+$('brightness').value/100;$('materialRect').setAttribute('fill',m.fill);$('materialRect').setAttribute('fill-opacity',m.opacity);$('materialLabel').textContent=m.name;$('outgoing').style.opacity=m.out*b;$('incoming').style.opacity=b;$('materialResult').textContent=m.text}
+$('testMaterial').onclick=testMaterial;$('material').onchange=testMaterial;$('brightness').oninput=()=>{$('brightnessVal').textContent=ar($('brightness').value)+'٪';testMaterial()};$('materialReset').onclick=()=>{$('material').value='clear';$('brightness').value=80;$('brightnessVal').textContent='٨٠٪';testMaterial()};testMaterial();
+// Shadow
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function updateShadow(){let x=+$('objPos').value,r=+$('objSize').value,ratio=clamp(660/(x-100),1,4),rx=r*ratio,ry=r*1.7*ratio;$('objectGroup').setAttribute('transform',`translate(${x} 175) scale(${r/28})`);$('shadowShape').setAttribute('rx',rx);$('shadowShape').setAttribute('ry',ry);$('shadowRayA').setAttribute('d',`M125 175 L${x} ${175-r} L790 ${175-ry}`);$('shadowRayB').setAttribute('d',`M125 175 L${x} ${175+r} L790 ${175+ry}`);$('objPosVal').textContent=x<330?'قريب من المصباح':x>540?'قريب من الحائط':'منتصف المسافة';$('objSizeVal').textContent=r<22?'صغير':r>36?'كبير':'متوسط';$('shadowResult').textContent=x<330?'اقترب الجسم من مصدر الضوء، فازداد حجم الظل على الحائط.':x>540?'اقترب الجسم من الحائط، فصغر حجم الظل.':'يقع الجسم في منطقة وسطى؛ جرّب تحريكه نحو المصباح ثم نحو الحائط وقارن حجم الظل.'}
+$('objPos').oninput=updateShadow;$('objSize').oninput=updateShadow;$('shadowReset').onclick=()=>{$('objPos').value=390;$('objSize').value=28;updateShadow()};updateShadow();
+// Reflection
+function updateReflection(){let a=+$('angle').value,rad=a*Math.PI/180,x=450-230*Math.sin(rad),y=300-230*Math.cos(rad);$('angleVal').textContent=ar(a)+'°';$('incident').setAttribute('d',`M${x} ${y} L450 300`);let outX=450+230*Math.sin(rad),outY=300-230*Math.cos(rad);$('reflected').setAttribute('d',`M450 300 L${outX} ${outY}`);let rough=$('surfaceType').value==='book';$('surface').setAttribute('d',rough?'M180 300 l45 -4 42 7 50 -8 46 6 48 -7 43 6 48 -7 45 6 42 -6 50 7 40 -5':'M180 300 L720 300');$('surface').setAttribute('stroke',rough?'#b78b61':'#e4edf8');$('surfaceLabel').textContent=rough?'سطح كتاب خشن':'سطح مرآة أملس';$('reflected').style.opacity=rough?.12:1;$('scattered').innerHTML='';if(rough){for(let i=0;i<7;i++){let ang=(-63+i*21)*Math.PI/180,ex=450+180*Math.sin(ang),ey=300-180*Math.cos(ang);$('scattered').innerHTML+=`<path d="M450 300 L${ex} ${ey}" stroke="#ffe8a0" stroke-width="3" opacity=".9" fill="none"/>`}}$('scattered').style.opacity=rough?1:0;$('reflectResult').textContent=rough?'السطح الخشن يبعثر الأشعة المنعكسة في اتجاهات مختلفة؛ وهذا انعكاس غير منتظم.':'المرآة سطح أملس، فتنعكس الأشعة في اتجاه منتظم. في هذا النموذج تتساوى زاوية السقوط مع زاوية الانعكاس.'}
+$('angle').oninput=updateReflection;$('surfaceType').onchange=updateReflection;$('reflectTest').onclick=updateReflection;$('reflectReset').onclick=()=>{$('angle').value=40;$('surfaceType').value='mirror';updateReflection()};updateReflection();
+// Quiz
+const questions=[
+{q:'كيف يسير الضوء في الوسط الشفاف المتجانس؟',a:['في خطوط مستقيمة','في خطوط متعرجة دائمًا','في دوائر'],c:0,e:'صحيح! يسير الضوء في خطوط مستقيمة.'},
+{q:'أي المواد الآتية تسمح برؤية الأجسام خلفها بوضوح؟',a:['لوح الخشب','الزجاج الشفاف','ورق ملون شبه شفاف'],c:1,e:'أحسنت! الزجاج الشفاف يسمح بمرور الضوء ورؤية الأجسام بوضوح.'},
+{q:'متى يتكوّن الظل؟',a:['عندما يصدر الجسم صوتًا','عندما يعترض جسم معتم مسار الضوء','عندما يختفي الضوء من الشمس'],c:1,e:'رائع! الجسم المعتم يحجب الضوء عن المنطقة الواقعة خلفه.'},
+{q:'أي سطح يعطي انعكاسًا منتظمًا؟',a:['سطح المرآة الأملس','سطح الكتاب الخشن','قطعة قماش خشنة'],c:0,e:'صحيح! السطح الأملس كالمرآة يعكس الضوء بانتظام.'},
+{q:'ماذا يحدث لحجم الظل عندما نقرّب الجسم من مصدر الضوء؟',a:['يصغر دائمًا','يكبر','لا يتغير أبدًا'],c:1,e:'ممتاز! يزداد حجم الظل عندما يقترب الجسم من مصدر الضوء.'},
+{q:'هل يحتاج ضوء الشمس إلى وسط مادي ليصل إلى الأرض؟',a:['نعم، يحتاج إلى الهواء','نعم، يحتاج إلى الماء','لا، ينتقل عبر الفراغ'],c:2,e:'أحسنت! يصل ضوء الشمس عبر فراغ الفضاء.'}
+];
+function renderQuiz(){
+ let score=0,done=0;
+ $('score').textContent='';$('quiz').innerHTML='';
+ questions.forEach((q,i)=>{
+  let d=document.createElement('div');d.className='quizq';
+  let title=document.createElement('b');title.textContent=ar(i+1)+'. '+q.q;
+  let box=document.createElement('div');box.className='answers';
+  let fb=document.createElement('div');fb.className='feedback';
+  d.append(title,box,fb);
+  q.a.forEach((a,j)=>{
+   let b=document.createElement('button');b.textContent=a;
+   b.onclick=()=>{
+    if(d.dataset.done)return;
+    d.dataset.done='1';done++;
+    if(j===q.c){score++;b.classList.add('correct');fb.textContent='✓ '+q.e;}
+    else{b.classList.add('wrong');box.children[q.c].classList.add('correct');fb.textContent='✦ حاول مرة أخرى. '+q.e;}
+    $('score').textContent='النتيجة: '+ar(score)+' من '+ar(done);
+    if(done===questions.length){$('score').textContent+=' · '+(score===questions.length?'مبدع يا عالم مدى!':'أحسنت المحاولة، يمكنك إعادة التحدي.');}
+   };
+   box.appendChild(b);
+  });
+  $('quiz').appendChild(d);
+ });
+}
+$('again').onclick=renderQuiz;renderQuiz();
+
+const madaSyncSelection=()=>document.querySelectorAll('.tab,#lunarBtn,#solarBtn,[data-inst],[data-medium]').forEach(el=>el.setAttribute('aria-pressed',String(el.classList.contains('active')||el.classList.contains('primary')||el.classList.contains('selected'))));
+document.addEventListener('click',madaSyncSelection);madaSyncSelection();
+</script></body></html>

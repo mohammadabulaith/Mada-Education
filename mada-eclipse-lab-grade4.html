@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07162c">
+<title>مختبر مدى الفلكي | الخسوف والكسوف</title>
+<style>
+:root{--bg:#071426;--panel:#10243e;--panel2:#142d4c;--line:#315171;--gold:#f5c85f;--cyan:#69dbea;--white:#f5f8ff;--muted:#b8c9dc;--green:#78e0b0;--red:#ff9d9d}
+*{box-sizing:border-box}body{margin:0;color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.75;background:radial-gradient(ellipse at 50% -15%,#244e78 0,#0b2039 42%,#050d19 100%)}
+button,input{font:inherit}.wrap{max-width:1180px;margin:auto;padding:18px}.hero{padding:26px;border:1px solid #426587;border-radius:26px;background:linear-gradient(115deg,#153758ed,#091a30f5);box-shadow:0 20px 55px #0005;position:relative;overflow:hidden}.hero:after{content:"✦  ·  ✧   ·  ✦";position:absolute;left:18px;top:5px;color:#e4f1ff55;font-size:34px}.eyebrow{color:var(--cyan);font-weight:bold;font-size:13px}.hero h1{font-size:clamp(28px,5vw,48px);margin:6px 0;color:white}.hero p{color:#d1deed;max-width:780px;margin:0}.brand{display:inline-block;border:1px solid #6885a4;border-radius:30px;padding:4px 14px;margin-top:14px;color:var(--gold);font-weight:bold}
+.tabs,.switches,.actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.tab,.btn{border:1px solid #426181;background:#122b48;color:#f4f8ff;padding:10px 16px;border-radius:13px;cursor:pointer;transition:.18s}.tab.active,.btn.primary{background:linear-gradient(135deg,#ffe18b,#eab44d);color:#182b42;border-color:#ffdf91;font-weight:bold}.btn:hover,.tab:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.panel{background:linear-gradient(145deg,#102641,#0a1b30);border:1px solid var(--line);border-radius:21px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0002}.panel h2{margin:0 0 4px;font-size:22px}.muted{color:var(--muted)}.switches button{flex:1;min-width:150px}.stage{background:radial-gradient(ellipse at center,#102c4c,#061326 72%);border:1px solid #315171;border-radius:18px;overflow:hidden}.stage svg{display:block;width:100%;height:auto}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#c8d7e8;font-size:13px;margin:9px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.stat{background:#091a2e;border:1px solid #2d4a69;border-radius:13px;padding:10px;text-align:center}.stat strong{display:block;color:var(--gold);font-size:14px}.stat span{font-size:12px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:13px}.control{background:#091b30;border:1px solid #2d4a69;border-radius:14px;padding:13px}.control label{display:flex;justify-content:space-between;gap:10px;font-weight:bold}.control input{width:100%;accent-color:var(--gold);margin:10px 0 3px}.control small{color:var(--muted)}
+.note{border-right:4px solid var(--gold);background:#40341d88;padding:12px 14px;border-radius:10px;margin-top:13px;color:#ffedc4}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fact{background:#0a1c31;border:1px solid #2e4b69;border-radius:14px;padding:14px}.fact b{color:var(--cyan)}.fact p{margin:6px 0}.view.hidden{display:none}
+table{width:100%;border-collapse:collapse;text-align:right;min-width:520px}td,th{padding:10px;border-bottom:1px solid #34516e}th{color:#f5d27c}
+.quizq{padding:14px;border:1px solid #2e4b69;border-radius:14px;margin:12px 0;background:#0a1b30}.answers{display:grid;gap:8px;margin-top:10px}.answers button{text-align:right;background:#142e4d;border:1px solid #3b5d7e;color:white;border-radius:10px;padding:10px;cursor:pointer}.answers button.correct{border-color:var(--green);background:#124331}.answers button.wrong{border-color:var(--red);background:#4a2730}.feedback{min-height:25px;color:var(--gold);font-size:14px}.mission{border:1px solid #496887;background:linear-gradient(120deg,#132f4e,#0b1d33);border-radius:16px;padding:15px;margin-top:14px}.footer{text-align:center;color:#9eb2c9;font-size:12px;padding:20px}.hidden{display:none!important}
+@media(max-width:680px){.wrap{padding:11px}.hero{padding:20px}.controls,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.panel{padding:13px}.tab{flex:1}.stage svg{min-height:230px}}
+</style>
+<style>
+.mada-lab-bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin:0 0 1rem;padding:.5rem .75rem;background:#0c2036;border:1px solid #3b5b76;border-radius:12px;color:#eff9ff}.mada-lab-brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:700}.mada-lab-brand img{width:40px;height:40px;flex:none}.mada-lab-bar a,.mada-lab-credit a{color:#b7eaff;text-underline-offset:.18em}.mada-lab-bar a{min-height:44px;display:inline-flex;align-items:center}.mada-lab-credit{display:block;margin-top:.55rem}.mada-lab-sound-note{font-size:.88rem;color:#d7e5f1;margin:.8rem 0 0}.wrap :is(button,select,input[type=range]){scroll-margin-block:1rem}.wrap :is(button,a,select,input):focus-visible{outline:3px solid #9de8ff;outline-offset:3px}.wrap button{min-height:44px}.wrap input[type=range]{min-height:34px}.wrap .tab{overflow-wrap:normal}.wrap .stage svg{max-width:100%}@media(max-width:600px){.wrap .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}.wrap .tabs .tab{width:100%;min-width:0;white-space:normal;line-height:1.45}.wrap .tabs .tab:last-child:nth-child(odd){grid-column:1/-1}}@media(max-width:400px){.mada-lab-bar{padding:.35rem .65rem}.mada-lab-bar a{font-size:.88rem}.wrap .tab{padding-inline:.5rem}}
+</style>
+</head>
+<body><main class="wrap"><nav class="mada-lab-bar" aria-label="مختبرات منصة مدى"><span class="mada-lab-brand"><img src="data:image/svg+xml;base64,PHN2ZyAgdmlld0JveD0iMCAwIDEyMCAxMTIiIGFyaWEtaGlkZGVuPSJ0cnVlIiBmb2N1c2FibGU9ImZhbHNlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjU1IiByPSI0OSIgZmlsbD0iIzI0NDg2NiIvPjxwYXRoIGQ9Ik04OCAxNnYxNG0tNy03aDE0TTI4IDg0djEwbS01LTVoMTAiIHN0cm9rZT0iI2Y0YmY3OCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzQgMzdxLTUtMTEtMy0xNCA4IDAgMTggOWEzOCAzOCAwIDAgMSAyMiAwcTEwLTkgMTgtOSAyIDMtMyAxNCA5IDEwIDkgMjZhMzUgMzIgMCAwIDEtNzAgMHEwLTE2IDktMjZaIiBmaWxsPSIjZjVhZTUyIi8+CjxwYXRoIGQ9Ik02MCA4NSA1MSA3OWwtNCAxMm0xMy02IDktNiA0IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjkwMzQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjQ3IiBjeT0iNTMiIHI9IjEzIiBmaWxsPSIjZmZmNmRkIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSI1MyIgcj0iMTMiIGZpbGw9IiNmZmY2ZGQiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjU0IiByPSI0LjUiIGZpbGw9IiMxNjM0NTAiLz48Y2lyY2xlIGN4PSI3MSIgY3k9IjU0IiByPSI0LjUiIGZpbGw9IiMxNjM0NTAiLz48cGF0aCBkPSJtNTQgNjMgNiA4IDYtOFoiIGZpbGw9IiNhNTRjMWEiLz4KPHBhdGggZD0iTTYwIDgwcS0xMi03LTI4LTR2MTZxMTYtMyAyOCA0IDEyLTcgMjgtNFY3NnEtMTYtMy0yOCA0WiIgZmlsbD0iI2ZmZjZkZCIgc3Ryb2tlPSIjMTYzNDUwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02MCA4MHYxNSIgc3Ryb2tlPSIjMTYzNDUwIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8L3N2Zz4=" alt="" height="40" width="40">منصة مدى التعليمية</span><a href="./#/activities/simulations/4/science">العودة إلى محاكاة العلوم والحياة</a></nav>
+<header class="hero">
+<div class="eyebrow">منصة مدى التعليمية · العلوم والحياة · الصف الرابع</div>
+<h1>مختبر مدى الفلكي</h1>
+<p>استكشف كيف تصطف الشمس والأرض والقمر، وحرّك القمر بنفسك لتكتشف متى يحدث خسوف القمر أو كسوف الشمس، وأين يسقط الظل.</p>
+
+</header>
+<nav class="tabs"><button class="tab active" data-view="lab">المحاكاة</button><button class="tab" data-view="discover">اكتشف المفهوم</button><button class="tab" data-view="quizView">تحدّي العالم الصغير</button></nav>
+
+<section id="lab" class="view">
+<div class="panel">
+<h2>اختر الظاهرة</h2><p class="muted">شاهد ترتيب الأجرام الثلاثة، ثم غيّر موضع القمر ودرجة الاصطفاف.</p>
+<div class="switches"><button class="btn primary" id="lunarBtn">🌕 خسوف القمر</button><button class="btn" id="solarBtn">🌑 كسوف الشمس</button></div>
+<div class="stage">
+<svg id="scene" viewBox="0 0 960 450" role="img" aria-label="رسم تفاعلي للشمس والأرض والقمر والظلال">
+<defs>
+ <radialGradient id="sunGrad"><stop stop-color="#fffbd1"/><stop offset=".65" stop-color="#ffd45e"/><stop offset="1" stop-color="#ed872c"/></radialGradient>
+ <radialGradient id="earthGrad" cx="30%" cy="25%"><stop stop-color="#8ce0d4"/><stop offset=".5" stop-color="#2586ad"/><stop offset="1" stop-color="#123b78"/></radialGradient>
+ <radialGradient id="moonGrad" cx="32%" cy="28%"><stop stop-color="#fff"/><stop offset=".8" stop-color="#b9c5d4"/><stop offset="1" stop-color="#68788d"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="earthClip"><circle id="earthClipCircle" cx="650" cy="220" r="49"/></clipPath>
+ <clipPath id="moonClip"><circle id="moonClipCircle" cx="810" cy="220" r="22"/></clipPath>
+</defs>
+<g fill="#d9eaff" opacity=".5"><circle cx="80" cy="65" r="2"/><circle cx="250" cy="90" r="1.5"/><circle cx="390" cy="45" r="2"/><circle cx="570" cy="85" r="1.5"/><circle cx="880" cy="90" r="2"/><circle cx="110" cy="365" r="1.5"/><circle cx="360" cy="390" r="2"/><circle cx="810" cy="380" r="1.5"/></g>
+<g id="lightRays" stroke="#ffe18a" stroke-width="2" opacity=".25"><path d="M120 175 L900 175 M120 220 L900 220 M120 265 L900 265"/></g>
+<circle cx="120" cy="220" r="74" fill="#f6a83c" opacity=".14" filter="url(#glow)"/>
+<circle cx="120" cy="220" r="48" fill="url(#sunGrad)" filter="url(#glow)"/>
+<text x="120" y="310" text-anchor="middle" fill="#ffe29a" font-size="20" font-weight="bold">الشمس</text>
+<!-- shadow cones are recalculated for the selected alignment -->
+<g id="shadowLayer">
+ <path id="penumbra" fill="#7c8ca8" opacity=".28"/>
+ <path id="umbra" fill="#020713" opacity=".88"/>
+</g>
+<circle id="earth" cx="650" cy="220" r="49" fill="url(#earthGrad)" stroke="#9ce5e8" stroke-width="2"/>
+<g id="continents" clip-path="url(#earthClip)" fill="#72bd85" opacity=".95">
+ <path d="M620 185l20-9 16 8-5 15-15 8-2 15-16-5-9-17z M668 223l18-11 17 9-4 19-13 8-5 18-17-8-5-18z M629 250l13-8 8 10-7 13-13-2z"/>
+</g>
+<ellipse id="earthShade" cx="650" cy="220" rx="12" ry="11" fill="#03091b" opacity="0" clip-path="url(#earthClip)"/>
+<text id="earthLabel" x="650" y="315" text-anchor="middle" fill="#b8ecf4" font-size="20" font-weight="bold">الأرض</text>
+<circle id="moon" cx="810" cy="220" r="22" fill="url(#moonGrad)" stroke="#e5edf5" stroke-width="1.5"/>
+<path id="moonShade" fill="#253146" opacity=".78" clip-path="url(#moonClip)"/>
+<text id="moonLabel" x="810" y="275" text-anchor="middle" fill="#dbe6f2" font-size="18">القمر</text>
+<g fill="#b7c9dd" font-size="14"><text x="480" y="30" text-anchor="middle">نموذج تعليمي مبسّط · المسافات والأحجام غير ممثلة بمقياس حقيقي</text></g>
+<g id="angleMarker" stroke="#f5d27c" stroke-width="2" opacity=".9"><path id="markerLine" d="M650 220L810 220" stroke-dasharray="6 6"/></g>
+</svg></div>
+<div class="legend"><span><i class="dot" style="background:#ffd45e"></i>ضوء الشمس</span><span><i class="dot" style="background:#111827"></i>الظل التام</span><span><i class="dot" style="background:#7c8ca8"></i>شبه الظل</span></div>
+<div class="stats">
+ <div class="stat"><strong id="order">الشمس ← الأرض ← القمر</strong><span>ترتيب الأجرام</span></div>
+ <div class="stat"><strong id="shadowResult" aria-live="polite">ظل الأرض يقع على القمر</strong><span>مسار الظل</span></div>
+ <div class="stat"><strong id="phenomenon" aria-live="polite">خسوف القمر</strong><span>النتيجة</span></div>
+</div>
+<div class="controls">
+ <div class="control"><label for="alignment">دقّة الاصطفاف <output id="alignmentValue">١٠٠٪</output></label><input id="alignment" type="range" min="0" max="100" value="100"><small>كلما زادت القيمة اقتربت الأجرام من الاصطفاف.</small></div>
+ <div class="control"><label for="position">موضع القمر على المسار <output id="positionValue">المنتصف</output></label><input id="position" type="range" min="0" max="100" value="50"><small>حرّك القمر إلى داخل منطقة الظل أو خارجها.</small></div>
+</div>
+<div class="actions"><button class="btn primary" id="play">▶ تشغيل الحركة</button><button class="btn" id="pause">Ⅱ إيقاف</button><button class="btn" id="reset">↺ إعادة الضبط</button><button class="btn" id="alignPerfect">✦ اصطفاف مثالي</button></div>
+<div id="explain" class="note" aria-live="polite" aria-live="polite">في خسوف القمر تقع الأرض بين الشمس والقمر، فيسقط ظل الأرض على القمر.</div>
+<div class="mission"><b>مهمّة استكشاف:</b> حرّك القمر بعيدًا عن منتصف المسار. هل يبقى الخسوف ظاهرًا؟ ثم أعده إلى المنتصف ولاحظ الفرق.</div>
+<div class="note"><b>سلامتك أولًا:</b> لا تنظر إلى الشمس مباشرة عند حدوث كسوف حقيقي. يجب استخدام نظارات كسوف معتمدة ومخصصة، فالنظارات الشمسية العادية لا تحمي العين.</div>
+</div>
+</section>
+
+<section id="discover" class="view hidden">
+<div class="panel"><h2>اكتشف المفهوم</h2>
+<div class="grid2">
+ <div class="fact"><b>🌕 خسوف القمر</b><p>تقع الأرض بين الشمس والقمر، فيمر القمر في ظل الأرض.</p><p class="muted">الترتيب: الشمس ← الأرض ← القمر.</p></div>
+ <div class="fact"><b>🌑 كسوف الشمس</b><p>يقع القمر بين الشمس والأرض، فيسقط ظل القمر على جزء من الأرض.</p><p class="muted">الترتيب: الشمس ← القمر ← الأرض.</p></div>
+</div>
+<h2 style="margin-top:20px">قارن بين الظاهرتين</h2><div style="overflow-x:auto"><table><tr><th>وجه المقارنة</th><th>خسوف القمر</th><th>كسوف الشمس</th></tr><tr><td>الجسم الذي يقع في الوسط</td><td>الأرض</td><td>القمر</td></tr><tr><td>أين يقع الظل؟</td><td>على القمر</td><td>على جزء من الأرض</td></tr><tr><td>ترتيب الأجرام</td><td>الشمس، الأرض، القمر</td><td>الشمس، القمر، الأرض</td></tr></table></div>
+<div class="note">لا يحدث الخسوف والكسوف كل شهر؛ لأن مدار القمر مائل قليلًا بالنسبة إلى مستوى مدار الأرض حول الشمس، لذلك لا تصطف الأجرام بدقة في كل دورة.</div>
+<h2 style="margin-top:20px">تعلّم من النموذج</h2><div class="grid2"><div class="fact"><b>مصدر الضوء</b><p>الشمس مصدر الضوء في هذا النموذج.</p></div><div class="fact"><b>تكوّن الظل</b><p>يتكوّن الظل عندما يحجب جسمٌ معتم الضوء عن جسم آخر.</p></div></div>
+</div></section>
+
+<section id="quizView" class="view hidden"><div class="panel"><h2>تحدّي العالم الصغير 🧠</h2><p class="muted">اختر الإجابة الصحيحة لتحصل على تغذية راجعة فورية.</p><div id="quiz"></div><div class="actions"><button class="btn primary" id="again">إعادة التحدّي</button><strong id="score" class="muted" style="align-self:center" aria-live="polite"></strong></div></div></section>
+<footer class="footer">منصة مدى التعليمية · العلوم والحياة · الصف الرابع · درس الخسوف والكسوف · إعداد تعليمي تفاعلي مستند إلى الكتاب المدرسي، الصفحات ٨٢–٨٤.<span class="mada-lab-credit">إعداد: الأستاذ محمد أحمد أبو عره · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license"><bdi>CC BY-NC-ND 4.0</bdi></a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let mode='lunar',timer=null,playing=false;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function stop(){playing=false;if(timer)clearInterval(timer);timer=null;$('play').textContent='▶ تشغيل الحركة'}
+function setMode(m){stop();mode=m;$('lunarBtn').classList.toggle('primary',m==='lunar');$('solarBtn').classList.toggle('primary',m==='solar');$('alignment').value=100;$('position').value=50;update()}
+function update(){
+ const a=+$('alignment').value,p=+$('position').value,center=1-Math.abs(p-50)/50;
+ $('alignmentValue').textContent=ar(a)+'٪';
+ $('positionValue').textContent=p===50?'المنتصف':p<50?'قبل المنتصف':'بعد المنتصف';
+ const earthX=mode==='lunar'?650:790,moonX=mode==='lunar'?790+(p-50)*2.1:430+(p-50)*1.45;
+ const moonY=220+(100-a)*.85, blockerY=mode==='lunar'?220:moonY;
+ const shiftAt=x=>mode==='lunar'?0:(x-120)*(blockerY-220)/(moonX-120);
+ const tilt=(x,y)=>y+shiftAt(x);
+ $('earth').setAttribute('cx',earthX);$('earthClipCircle').setAttribute('cx',earthX);$('earthLabel').setAttribute('x',earthX);$('continents').firstElementChild.setAttribute('transform',`translate(${earthX-650} 0)`);
+ $('moon').setAttribute('cx',moonX);$('moonClipCircle').setAttribute('cx',moonX);$('moonLabel').setAttribute('x',moonX);$('moonLabel').setAttribute('y',moonY+55);$('moon').setAttribute('cy',moonY);$('moonClipCircle').setAttribute('cy',moonY);
+ $('markerLine').setAttribute('d',`M${earthX} 220L${moonX} ${moonY}`);
+ // Shadow cone extends behind the body that is between the light source and the target.
+ const blockerX=mode==='lunar'?earthX:moonX, blockerR=mode==='lunar'?49:22;
+ const start=blockerX+blockerR, end=mode==='lunar'?930:earthX;
+ const spread=mode==='lunar'?Math.max(16,Math.abs(end-start)*.12):Math.max(14,Math.abs(end-start)*.12);
+ const cone=`M${start} ${tilt(start,220-spread)} L${end} ${tilt(end,220-spread*.18)} L${end} ${tilt(end,220+spread*.18)} L${start} ${tilt(start,220+spread)} Z`;
+ const near=blockerX+blockerR*.75;
+ $('penumbra').setAttribute('d',`M${near} ${tilt(near,220-spread*2)} L${end} ${tilt(end,220-spread*.8)} L${end} ${tilt(end,220+spread*.8)} L${near} ${tilt(near,220+spread*2)} Z`);
+ $('umbra').setAttribute('d',cone);
+ const aligned=a>=68&&center>=.68;
+ const hit=aligned;
+ $('earthShade').setAttribute('cx',earthX);$('earthShade').setAttribute('cy',tilt(earthX,220));$('earthShade').style.opacity=hit&&mode==='solar'?.7:0;
+ if(mode==='lunar'){
+   $('order').textContent='الشمس ← الأرض ← القمر';
+   $('shadowResult').textContent=hit?'ظلّ الأرض يقع على القمر':'القمر خارج منطقة الظل';
+   $('phenomenon').textContent=hit?'خسوف القمر':'لا يحدث خسوف';
+   $('explain').textContent=hit?'أحسنت الملاحظة! تقع الأرض بين الشمس والقمر، ويمر القمر في منطقة ظل الأرض.':'غيّر موضع القمر أو دقّة الاصطفاف. عندما يخرج القمر من منطقة الظل لا يحدث الخسوف في هذا النموذج.';
+   $('moonShade').setAttribute('d',hit?`M${moonX-8} ${moonY-25} Q${moonX+10} ${moonY} ${moonX-8} ${moonY+25} Q${moonX+30} ${moonY} ${moonX-8} ${moonY-25}Z`:'');
+ }else{
+   $('order').textContent='الشمس ← القمر ← الأرض';
+   $('shadowResult').textContent=hit?'ظلّ القمر يقع على الأرض':'ظلّ القمر لا يصل إلى الأرض';
+   $('phenomenon').textContent=hit?'كسوف الشمس':'لا يحدث كسوف';
+   $('explain').textContent=hit?'أحسنت! يقع القمر بين الشمس والأرض، فيحجب ضوء الشمس عن جزء من الأرض.':'القمر ليس على خط الاصطفاف المناسب؛ حرّكه باتجاه منتصف المسار ليقع ظله على الأرض.';
+   $('moonShade').setAttribute('d','');
+ }
+ $('moon').style.opacity=hit?1:.88;
+ $('moon').style.filter=hit?'drop-shadow(0 0 10px #e5edf5)':'none';
+ $('umbra').style.opacity=hit?.88:.24;
+ $('penumbra').style.opacity=hit?.28:.1;
+}
+$('lunarBtn').onclick=()=>setMode('lunar');$('solarBtn').onclick=()=>setMode('solar');
+$('alignment').oninput=update;$('position').oninput=update;
+$('reset').onclick=()=>setMode(mode);
+$('alignPerfect').onclick=()=>{$('alignment').value=100;$('position').value=50;update()};
+$('pause').onclick=stop;
+$('play').onclick=()=>{if(playing){stop();return}playing=true;$('play').textContent='Ⅱ إيقاف الحركة';timer=setInterval(()=>{let v=+$('position').value+2;if(v>100)v=0;$('position').value=v;update()},100)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==b.dataset.view));stop()});
+const questions=[
+ {q:'في أي ترتيب تحدث ظاهرة خسوف القمر؟',a:['الشمس ثم الأرض ثم القمر','الشمس ثم القمر ثم الأرض','الأرض ثم الشمس ثم القمر'],c:0,e:'صحيح! تقع الأرض بين الشمس والقمر، فيسقط ظلها على القمر.'},
+ {q:'ما الجسم الذي يقع بين الشمس والأرض عند كسوف الشمس؟',a:['الأرض','القمر','كوكب المريخ'],c:1,e:'أحسنت! يقع القمر بين الشمس والأرض ويحجب ضوء الشمس عن جزء من الأرض.'},
+ {q:'أين يقع ظل الأرض عند خسوف القمر؟',a:['على الشمس','على الأرض','على القمر'],c:2,e:'ممتاز! يمر القمر في منطقة ظل الأرض.'},
+ {q:'لماذا لا يحدث الخسوف والكسوف كل شهر؟',a:['لأن القمر لا يدور','لأن مدار القمر مائل قليلًا','لأن الشمس تنطفئ'],c:1,e:'رائع! ميل مدار القمر يجعل الاصطفاف الدقيق لا يحدث كل شهر.'},
+ {q:'ما مصدر الضوء في ظاهرتي الخسوف والكسوف؟',a:['القمر','الأرض','الشمس'],c:2,e:'صحيح! الشمس هي مصدر الضوء، أما الأرض والقمر فيحجبان الضوء أو يعكسانه.'}
+];
+function renderQuiz(){
+ let score=0,done=0;
+ $('score').textContent='';$('quiz').innerHTML='';
+ questions.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='quizq';
+  const title=document.createElement('b');title.textContent=ar(i+1)+'. '+q.q;
+  const box=document.createElement('div');box.className='answers';
+  const fb=document.createElement('div');fb.className='feedback';
+  d.append(title,box,fb);
+  q.a.forEach((answer,j)=>{
+   const b=document.createElement('button');b.textContent=answer;
+   b.onclick=()=>{
+    if(d.dataset.done)return;
+    d.dataset.done='1';done++;
+    if(j===q.c){score++;b.classList.add('correct');fb.textContent='✓ '+q.e;}
+    else{b.classList.add('wrong');box.children[q.c].classList.add('correct');fb.textContent='✦ ليست هذه الإجابة. '+q.e;}
+    $('score').textContent='النتيجة: '+ar(score)+' من '+ar(done)+' إجابات';
+    if(done===questions.length){$('score').textContent+=' · '+(score===questions.length?'ممتاز! عالم صغير متميّز.':'أحسنت المحاولة! أعد التحدّي لتتقن المفهوم.');}
+   };
+   box.appendChild(b);
+  });
+  $('quiz').appendChild(d);
+ });
+}
+$('again').onclick=renderQuiz;renderQuiz();setMode('lunar');
+
+const madaSyncSelection=()=>document.querySelectorAll('.tab,#lunarBtn,#solarBtn,[data-inst],[data-medium]').forEach(el=>el.setAttribute('aria-pressed',String(el.classList.contains('active')||el.classList.contains('primary')||el.classList.contains('selected'))));
+document.addEventListener('click',madaSyncSelection);madaSyncSelection();
+</script>
+</body></html>
