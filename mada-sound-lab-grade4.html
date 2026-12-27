@@ -1,37 +1,429 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a35"><title>مختبر مدى | سلوك الصوت</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر سلوك الصوت — محاكاة مدى التفاعلية</title>
 <style>
-:root{--navy:#071a35;--navy2:#0c2b50;--cyan:#42d6e8;--blue:#4e8cff;--gold:#ffc85c;--ink:#eaf5ff;--muted:#a9bfd5;--panel:rgba(13,39,70,.82);--line:rgba(128,195,230,.2);--good:#53d6a2;--bad:#ff8b8b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17466a 0,#0a2342 34%,#061329 78%);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,var(--cyan),#3979ff);display:grid;place-items:center;color:#06203a;font-size:25px;font-weight:bold;box-shadow:0 8px 30px #26c7df44}.brand small{display:block;color:var(--cyan);font-size:12px;letter-spacing:1px}.brand strong{font-size:21px}.pill{border:1px solid #64dff055;border-radius:999px;padding:8px 13px;color:#b9f7ff;font-size:12px;background:#ffffff08}.hero{padding:28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,#12385cdd,#0a1c37ee);position:relative;overflow:hidden;box-shadow:0 20px 60px #0003}.hero:after{content:'〰';position:absolute;left:30px;top:-45px;font-size:190px;color:#4ed9ec12;transform:rotate(-20deg)}.eyebrow{color:var(--cyan);font-size:13px;font-weight:bold}.hero h1{font-size:clamp(27px,5vw,44px);margin:10px 0}.hero p{color:#c2d5e8;line-height:1.9;max-width:720px;margin:0}.herofoot{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.tag{font-size:12px;border-radius:10px;padding:8px 11px;background:#ffffff0d;border:1px solid var(--line);color:#cde8f6}.tabs{display:flex;gap:8px;overflow:auto;padding:18px 0 12px;scrollbar-width:thin}.tab{white-space:nowrap;border:1px solid var(--line);color:#bfd4e7;background:#0a2344;padding:11px 16px;border-radius:13px;cursor:pointer}.tab.active{background:linear-gradient(120deg,#22bcd0,#477cff);color:#061b32;border-color:transparent;font-weight:bold}.screen{display:none}.screen.active{display:block}.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 35px #0002}.card h2{margin:0 0 8px;font-size:21px}.sub{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 16px}.stage{min-height:340px;border-radius:18px;background:linear-gradient(160deg,#0a2340,#07162b);border:1px solid #4e9bc533;position:relative;overflow:hidden;padding:16px}.stage svg{width:100%;height:290px;display:block}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(120deg,var(--cyan),#6b9dff);color:#06213b;font-weight:bold;cursor:pointer}.btn.secondary{background:#ffffff0c;color:#d8efff;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.readout{padding:13px 14px;border-radius:13px;background:#06162b;border:1px solid var(--line);color:#cce7f8;line-height:1.8;margin-top:12px;min-height:55px;font-size:14px}.readout.good{border-color:#53d6a277;color:#bff8df}.readout.warn{border-color:#ffc85c77;color:#ffe4a7}.facts{display:grid;gap:10px}.fact{padding:13px;border-radius:14px;background:#ffffff08;border:1px solid var(--line)}.fact b{display:block;color:var(--cyan);font-size:13px;margin-bottom:5px}.fact span{color:#c2d5e8;font-size:13px;line-height:1.7}.range{width:100%;accent-color:var(--cyan)}.choice{display:flex;gap:8px;flex-wrap:wrap}.choice button{border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#ffffff08;color:#d9edff;cursor:pointer}.choice button.selected{background:#1aaec4;color:#041b30;border-color:transparent;font-weight:bold}.meter{height:9px;background:#ffffff13;border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;transition:width .3s}.quizq{font-size:17px;line-height:1.8;margin:12px 0}.answer{display:block;width:100%;text-align:right;padding:12px;margin:8px 0;border-radius:12px;background:#ffffff08;color:#e4f4ff;border:1px solid var(--line);cursor:pointer}.answer:hover{border-color:var(--cyan)}.answer.correct{border-color:var(--good);background:#53d6a21c}.answer.wrong{border-color:var(--bad);background:#ff8b8b15}.foot{margin:22px 0 6px;text-align:center;color:#829db8;font-size:12px;line-height:1.8}.wave{stroke-dasharray:8 10;animation:flow 1.3s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}.pulse{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{50%{opacity:.35;transform:scale(1.08);transform-origin:center}}.hidden{display:none!important}.smallnote{font-size:12px;color:#90aac3;line-height:1.8}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:12px;border-radius:13px;background:#ffffff08;text-align:center}.stat strong{display:block;font-size:22px;color:var(--gold)}.stat small{color:var(--muted)}
-@media(max-width:800px){.wrap{padding:13px}.layout{grid-template-columns:1fr}.hero{padding:21px}.stage{min-height:280px}.stage svg{height:245px}.top{align-items:flex-start}.pill{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style><style>
-.mada-lab-bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin:0 0 1rem;padding:.5rem .75rem;background:#0c2036;border:1px solid #3b5b76;border-radius:12px;color:#eff9ff}.mada-lab-brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:700}.mada-lab-brand img{width:40px;height:40px;flex:none}.mada-lab-bar a,.mada-lab-credit a{color:#b7eaff;text-underline-offset:.18em}.mada-lab-bar a{min-height:44px;display:inline-flex;align-items:center}.mada-lab-credit{display:block;margin-top:.55rem}.mada-lab-sound-note{font-size:.88rem;color:#d7e5f1;margin:.8rem 0 0}.wrap :is(button,select,input[type=range]){scroll-margin-block:1rem}.wrap :is(button,a,select,input):focus-visible{outline:3px solid #9de8ff;outline-offset:3px}.wrap button{min-height:44px}.wrap input[type=range]{min-height:34px}.wrap .tab{overflow-wrap:normal}.wrap .stage svg{max-width:100%}@media(max-width:600px){.wrap .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}.wrap .tabs .tab{width:100%;min-width:0;white-space:normal;line-height:1.45}.wrap .tabs .tab:last-child:nth-child(odd){grid-column:1/-1}}@media(max-width:400px){.mada-lab-bar{padding:.35rem .65rem}.mada-lab-bar a{font-size:.88rem}.wrap .tab{padding-inline:.5rem}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#FFF8E7;color:#0B4F4A;padding:12px}
+  .wrap{max-width:900px;margin:0 auto}
+  header{background:linear-gradient(135deg,#0B4F4A,#0E9594);color:#FFF8E7;border-radius:18px;padding:16px 18px;text-align:center;border-bottom:5px solid #F2C14E}
+  .badge{display:inline-block;background:#F2C14E;color:#0B4F4A;font-weight:800;border-radius:999px;padding:4px 16px;font-size:1rem}
+  h1{font-size:clamp(1.6rem,5vw,2.4rem);margin-top:8px}
+  .sub{font-size:clamp(1rem,3vw,1.2rem);opacity:.95;margin-top:4px}
+  .star{color:#F2C14E}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+  .tabs button,.play{font-family:inherit;font-size:clamp(1rem,3.2vw,1.22rem);font-weight:800;min-height:54px;padding:10px 16px;border-radius:14px;border:3px solid #0B4F4A;background:#fff;color:#0B4F4A;cursor:pointer;transition:transform .12s ease,background .2s ease}
+  .tabs button:active,.play:active{transform:scale(.97)}
+  .tabs button.active{background:#0B4F4A;color:#F2C14E}
+  .play{background:#F2C14E;border-color:#D9A441;color:#0B4F4A}
+  .scene{background:#e8f7f7;border:3px solid #0E9594;border-radius:18px;overflow:hidden}
+  .scene:empty{display:none}
+  svg{display:block;width:100%;height:auto}
+  .part-group{cursor:pointer;transition:opacity .3s ease,filter .3s ease}
+  .dimmed{opacity:.22}
+  .highlighted{filter:drop-shadow(0 0 8px rgba(14,149,148,.85))}
+  @keyframes waterRise{0%{transform:translateY(28px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(-95px);opacity:0}}
+  @keyframes absorbIn{0%{opacity:0;transform:translate(0,0)}35%{opacity:1}100%{opacity:0;transform:translate(0,-14px)}}
+  @keyframes absorbLeft{0%{opacity:0;transform:translate(-18px,6px)}40%{opacity:1}100%{opacity:0;transform:translate(4px,-4px)}}
+  @keyframes absorbRight{0%{opacity:0;transform:translate(18px,6px)}40%{opacity:1}100%{opacity:0;transform:translate(-4px,-4px)}}
+  @keyframes sunSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes beeFly{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-16px,-10px) rotate(6deg)}}
+  @keyframes pulseGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+  @keyframes foodSpark{0%{transform:scale(.6);opacity:0}50%{transform:scale(1.1);opacity:1}100%{transform:scale(.6);opacity:0}}
+  @keyframes seedPop{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+  @keyframes flowDash{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+  .rise{animation:waterRise 2.2s linear infinite}.rise-2{animation-delay:.7s}.rise-3{animation-delay:1.4s}
+  .abs-l{animation:absorbLeft 2s ease-in-out infinite}.abs-r{animation:absorbRight 2s ease-in-out infinite;animation-delay:.5s}.abs-c{animation:absorbIn 1.9s ease-in-out infinite;animation-delay:.9s}
+  .sun-rays{transform-origin:525px 56px;animation:sunSpin 20s linear infinite}
+  .bee-anim{transform-origin:195px 102px;animation:beeFly 2.4s ease-in-out infinite}
+  .food-spark{transform-origin:center;animation:foodSpark 1.8s ease-in-out infinite}.fs-2{animation-delay:.6s}.fs-3{animation-delay:1.2s}
+  .sun-beam{stroke-dasharray:6 5;animation:flowDash 1.2s linear infinite}
+  .seed-group{transform-origin:404px 128px;animation:seedPop 2.2s ease-in-out infinite;display:none}
+  .show-seeds .seed-group{display:block}
+  .mode-fx{opacity:0;transition:opacity .3s ease}
+  .show-ev-roots .fx-roots,.show-ev-stem .fx-stem,.show-ev-leaf .fx-leaf,.show-ev-flower .fx-flower,.show-ev-fruit .fx-fruit,.show-ev-all .mode-fx{opacity:1}
+  .info{background:#fff;border:3px solid #F2C14E;border-radius:18px;padding:16px 18px;margin-top:14px;text-align:center}
+  .info h2{font-size:clamp(1.3rem,4.4vw,1.8rem);color:#0B4F4A}
+  .info p{font-size:clamp(1.08rem,3.6vw,1.35rem);line-height:1.9;margin-top:6px}
+  .examples{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .chip{background:#e8f7f7;border:2px solid #0E9594;color:#0B4F4A;font-weight:700;font-size:.98rem;padding:3px 12px;border-radius:999px}
+  .quiz{display:none;background:#fff;border:3px dashed #0E9594;border-radius:18px;padding:16px 18px;margin-top:14px;text-align:center}
+  .quiz.show{display:block}
+  .quiz h2{font-size:clamp(1.25rem,4.2vw,1.65rem)}
+  .quiz .opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+  .quiz button{font-family:inherit;font-size:1.15rem;font-weight:800;min-height:54px;padding:10px 20px;border-radius:14px;border:3px solid #0E9594;background:#FFF8E7;color:#0B4F4A;cursor:pointer}
+  .quiz button.right{background:#0E9594;color:#fff}
+  .quiz button.wrong{background:#f6d7d7;border-color:#c0392b;color:#7b241c}
+  .quiz .score-stars{display:flex;gap:6px;justify-content:center;width:100%;font-size:2.1rem;line-height:1.2;color:#F2C14E;text-shadow:0 0 2px #D9A441}
+  #quizMsg{font-size:1.2rem;font-weight:800;margin-top:12px;min-height:1.6em}
+  footer{text-align:center;margin-top:16px;font-size:1.05rem;font-weight:700;color:#0B4F4A}
+  footer .cc{font-weight:400;font-size:.95rem}
+  /* إضافات بنفس ألوان وأشكال مدى */
+  .steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+  .steps:empty{display:none}
+  .steps button,.lessons a,#nextQ{font-family:inherit;font-size:1.02rem;font-weight:800;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #0E9594;background:#e8f7f7;color:#0B4F4A;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .steps button.active{background:#0E9594;color:#FFF8E7}
+  .steps button.act{background:#F2C14E;border-color:#D9A441}
+  .lessons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  #nextQ{margin-top:6px}
+  .off{opacity:0;pointer-events:none}
+  svg g,svg path,svg rect,svg circle{transition:opacity .4s ease}
+  [data-go],[data-tap]{cursor:pointer}
+  .flow{stroke-dasharray:10 8;animation:run .9s linear infinite}
+  @keyframes run{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+  .c{transform-box:fill-box;transform-origin:center}
+  .pulse{animation:pulseGlow 1.6s ease-in-out infinite}
+  .float{animation:float 2.6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .spin{animation:sunSpin 7s linear infinite}
+  .chew{animation:chew .8s ease-in-out infinite}
+  @keyframes chew{50%{transform:translateY(12px)}}
+  .churn{animation:churn 1.4s ease-in-out infinite}
+  @keyframes churn{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(-5deg)}}
+  .mv{transition:transform .9s ease,opacity .4s ease}
+  .sorter{padding:10px}
+  .pool,.got{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .pool{min-height:96px}
+  .item{font-family:inherit;color:#0B4F4A;background:#fff;border:3px solid #0E9594;border-radius:14px;padding:5px 8px;min-width:84px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+  .item.sel{background:#F2C14E;border-color:#0B4F4A;transform:scale(1.08)}
+  .emo{font-size:2.2rem;line-height:1.3}.ico{width:46px;height:46px}
+  .bins{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .bin{flex:1 1 170px;min-height:150px;background:#FFF8E7;border:3px dashed #0B4F4A;border-radius:18px;padding:8px;cursor:pointer;text-align:center}
+  .bin h3{background:#0B4F4A;color:#F2C14E;border-radius:999px;padding:4px 8px;margin-bottom:8px;font-size:1.1rem}
+  .shake{animation:shake .45s ease;background:#f6d7d7}
+  @keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  .panel{padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+  .panel:empty{display:none}
+  .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+  .ctl label{font-weight:800;color:#0B4F4A}
+  .ctl input[type=range]{flex:1 1 220px;height:38px;accent-color:#0E9594;cursor:pointer}
+  .ctl button,.steps .speak{font-family:inherit;font-size:1rem;font-weight:800;min-height:42px;padding:5px 14px;border-radius:999px;border:2px solid #0E9594;background:#e8f7f7;color:#0B4F4A;cursor:pointer}
+  .ctl button.active{background:#0E9594;color:#FFF8E7}
+  .ctl button.act{background:#F2C14E;border-color:#D9A441}
+  #goals{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0;color:#0B4F4A}
+  #goals:empty{display:none}
+  #goals .won{background:#F2C14E;animation:seedPop .7s}
+  .item{touch-action:none;user-select:none;-webkit-user-select:none}
+  .item.ghost{position:fixed;z-index:99;transform:translate(-50%,-50%) scale(1.15);pointer-events:none;box-shadow:0 8px 20px #0005}
+  .slots .bin{flex:1 1 110px;min-height:120px}
+  [data-drag]{cursor:grab}
+  .predict{margin:8px;padding:10px;border-radius:14px;background:#FFF8E7;border:2px dashed #D9A441;text-align:center;color:#0B4F4A}
+  .predict .ctl{margin-top:8px}
+  .predict p{font-weight:800;margin-top:6px}
+  .predict p:empty{display:none}
+  .predict.done{border-style:solid}
+  .ccmark{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px;direction:ltr;color:#0B4F4A;font-weight:800}
+  .ccmark svg{width:26px!important;height:26px!important;flex:none}
+  .ccmark span{white-space:nowrap}
 </style>
 </head>
-<body><div class="wrap"><nav class="mada-lab-bar" aria-label="مختبرات منصة مدى"><span class="mada-lab-brand"><img src="data:image/svg+xml;base64,PHN2ZyAgdmlld0JveD0iMCAwIDEyMCAxMTIiIGFyaWEtaGlkZGVuPSJ0cnVlIiBmb2N1c2FibGU9ImZhbHNlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjU1IiByPSI0OSIgZmlsbD0iIzI0NDg2NiIvPjxwYXRoIGQ9Ik04OCAxNnYxNG0tNy03aDE0TTI4IDg0djEwbS01LTVoMTAiIHN0cm9rZT0iI2Y0YmY3OCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzQgMzdxLTUtMTEtMy0xNCA4IDAgMTggOWEzOCAzOCAwIDAgMSAyMiAwcTEwLTkgMTgtOSAyIDMtMyAxNCA5IDEwIDkgMjZhMzUgMzIgMCAwIDEtNzAgMHEwLTE2IDktMjZaIiBmaWxsPSIjZjVhZTUyIi8+CjxwYXRoIGQ9Ik02MCA4NSA1MSA3OWwtNCAxMm0xMy02IDktNiA0IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjkwMzQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjQ3IiBjeT0iNTMiIHI9IjEzIiBmaWxsPSIjZmZmNmRkIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSI1MyIgcj0iMTMiIGZpbGw9IiNmZmY2ZGQiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjU0IiByPSI0LjUiIGZpbGw9IiMxNjM0NTAiLz48Y2lyY2xlIGN4PSI3MSIgY3k9IjU0IiByPSI0LjUiIGZpbGw9IiMxNjM0NTAiLz48cGF0aCBkPSJtNTQgNjMgNiA4IDYtOFoiIGZpbGw9IiNhNTRjMWEiLz4KPHBhdGggZD0iTTYwIDgwcS0xMi03LTI4LTR2MTZxMTYtMyAyOCA0IDEyLTcgMjgtNFY3NnEtMTYtMy0yOCA0WiIgZmlsbD0iI2ZmZjZkZCIgc3Ryb2tlPSIjMTYzNDUwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02MCA4MHYxNSIgc3Ryb2tlPSIjMTYzNDUwIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8L3N2Zz4=" alt="" height="40" width="40">منصة مدى التعليمية</span><a href="./#/activities/simulations/4/science">العودة إلى محاكاة العلوم والحياة</a></nav>
-
-<section class="hero"><div class="eyebrow">الوحدة السادسة · الضوء والصوت</div><h1>مختبر سلوك الصوت</h1><p>هل ينتقل الصوت في كل مكان؟ وكيف نسمعه عبر الهواء والماء والأجسام الصلبة؟ استكشف الظواهر بنفسك من خلال تجارب ومحاكاة تفاعلية.</p><p class="mada-lab-sound-note">تعرض هذه المحاكاة حركة الموجات والاهتزازات بصريًا، من دون تسجيلات صوتية.</p><div class="herofoot"><span class="tag">🔊 انتشار الصوت</span><span class="tag">🫧 الوسط المادي</span><span class="tag">〰 اهتزاز الأجسام</span><span class="tag">↩ الصدى</span></div></section>
-<nav class="tabs" aria-label="أقسام المختبر"><button class="tab active" data-tab="prop">١ · انتشار الصوت</button><button class="tab" data-tab="vacuum">٢ · الفراغ</button><button class="tab" data-tab="matter">٣ · الصوت والمادة</button><button class="tab" data-tab="vibration">٤ · مصدر الصوت</button><button class="tab" data-tab="echo">٥ · الصدى</button><button class="tab" data-tab="quiz">اختبر فهمك</button></nav>
-<section class="screen active" id="prop"><div class="layout"><div class="card"><h2>التجربة الأولى: كيف ينتشر الصوت؟</h2><p class="sub">تخيّل أنك وضعت جهازًا صوتيًا في منتصف ساحة المدرسة. ماذا يحدث عندما يشتغل؟</p><div class="stage"><svg viewBox="0 0 650 300" role="img" aria-label="انتشار موجات صوتية من مكبر صوت نحو طالبين"><defs><linearGradient id="bg1" x2="0" y2="1"><stop stop-color="#173d60"/><stop offset="1" stop-color="#09182d"/></linearGradient></defs><path d="M0 230 Q160 190 320 230 T650 220 V300 H0Z" fill="#163b50"/><path d="M0 248H650" stroke="#4c91a3" stroke-width="2" opacity=".5"/><g transform="translate(325 155)"><rect x="-25" y="-45" width="50" height="92" rx="8" fill="#243d5b" stroke="#7bddeb" stroke-width="2"/><path d="M-18 -28H18V8H-18Z" fill="#10243c"/><circle cy="-10" r="13" fill="#45d4e4"/><circle cy="27" r="5" fill="#ffc85c"/><path d="M-34 47H34" stroke="#9ab6c9" stroke-width="5" stroke-linecap="round"/></g><g fill="none" stroke="#43d9e8" stroke-width="3" class="wave" id="propWaves"><path d="M280 120 Q205 155 280 190"/><path d="M260 90 Q135 155 260 220"/><path d="M235 60 Q65 155 235 250"/><path d="M370 120 Q445 155 370 190"/><path d="M390 90 Q515 155 390 220"/><path d="M415 60 Q585 155 415 250"/></g><g transform="translate(115 185)" fill="#f5cda2"><circle cy="-32" r="14"/><path d="M-14 -16 Q0 -25 14 -16 L18 34H-18Z" fill="#4e8cff"/><path d="M-10 34L-16 66M10 34L16 66" stroke="#d8e7f4" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(535 185)" fill="#f5cda2"><circle cy="-32" r="14"/><path d="M-14 -16 Q0 -25 14 -16 L18 34H-18Z" fill="#ffc85c"/><path d="M-10 34L-16 66M10 34L16 66" stroke="#d8e7f4" stroke-width="7" stroke-linecap="round"/></g><text x="325" y="282" fill="#a8d9e7" text-anchor="middle" font-size="13">مصدر الصوت</text><text x="115" y="280" fill="#a8d9e7" text-anchor="middle" font-size="13">مستمع</text><text x="535" y="280" fill="#a8d9e7" text-anchor="middle" font-size="13">مستمع</text></svg></div><div class="controls"><button class="btn" id="playProp">▶ تشغيل مصدر الصوت</button><button class="btn secondary" id="stopProp">إيقاف</button></div><div class="readout" id="propOut" aria-live="polite">اضغط تشغيل، ولاحظ وصول الموجات الصوتية إلى المستمعين من جهات مختلفة.</div></div><aside class="card"><h2>لاحظ واستنتج</h2><div class="facts"><div class="fact"><b>ماذا تلاحظ؟</b><span>تنتشر الموجات الصوتية مبتعدة عن مصدر الصوت، ويمكن سماعها في أماكن مختلفة حوله.</span></div><div class="fact"><b>الفكرة العلمية</b><span>ينتشر الصوت خلال وسط مادي، مثل الهواء المحيط بنا.</span></div><div class="fact"><b>فكّر</b><span>هل يسمع الطالبان الصوت إذا ابتعدا عن المصدر كثيرًا؟ جرّب تغيير المسافة.</span></div></div><p class="smallnote">المحاكاة توضيحية وليست قياسًا حقيقيًا لشدة الصوت أو سرعته.</p></aside></div></section>
-<section class="screen" id="vacuum"><div class="layout"><div class="card"><h2>التجربة الثانية: هل ينتقل الصوت في الفراغ؟</h2><p class="sub">محاكاة جرس داخل ناقوس زجاجي. اسحب الهواء تدريجيًا ولاحظ ما يحدث للصوت المسموع.</p><div class="stage"><svg viewBox="0 0 650 300" role="img" aria-label="ناقوس زجاجي بداخله جرس"><defs><linearGradient id="glass" x2="1" y2="0"><stop stop-color="#a6efff" stop-opacity=".06"/><stop offset=".5" stop-color="#c5f7ff" stop-opacity=".23"/><stop offset="1" stop-color="#a6efff" stop-opacity=".04"/></linearGradient></defs><rect x="125" y="247" width="400" height="18" rx="8" fill="#617e9c"/><path d="M180 247V110 Q180 45 245 45H405Q470 45 470 110V247Z" fill="url(#glass)" stroke="#8ce8f4" stroke-width="4"/><path d="M180 110Q180 45 245 45H405Q470 45 470 110" fill="none" stroke="#c8f7ff" stroke-width="5"/><g id="bell"><path d="M295 126Q325 100 355 126L365 185H285Z" fill="#ffc85c" stroke="#fff0bd" stroke-width="3"/><path d="M278 185H372Q365 202 325 202Q285 202 278 185Z" fill="#d99b35"/><path d="M325 105V87" stroke="#ffe2a1" stroke-width="5"/><circle cx="325" cy="207" r="7" fill="#ffc85c"/></g><g id="vacWaves" fill="none" stroke="#4de0ec" stroke-width="3" class="wave"><path d="M275 145Q240 165 275 185"/><path d="M375 145Q410 165 375 185"/><path d="M255 125Q200 165 255 205"/><path d="M395 125Q450 165 395 205"/></g><g fill="#bdefff" opacity=".7" id="airDots"><circle cx="220" cy="90" r="3"/><circle cx="255" cy="70" r="3"/><circle cx="420" cy="85" r="3"/><circle cx="390" cy="225" r="3"/><circle cx="235" cy="220" r="3"/><circle cx="440" cy="155" r="3"/><circle cx="205" cy="170" r="3"/></g><text x="325" y="286" fill="#b8ddeb" text-anchor="middle" font-size="13">ناقوس داخل ناقوس زجاجي</text></svg></div><label for="airRange">كمية الهواء داخل الناقوس: <strong id="airVal">١٠٠٪</strong></label><input class="range" id="airRange" type="range" min="0" max="100" value="100"><div class="meter"><i id="airMeter" style="width:100%"></i></div><div class="controls"><button class="btn" id="ringBell">🔔 قرع الجرس</button><button class="btn secondary" id="refillAir">إعادة إدخال الهواء</button></div><div class="readout" id="vacOut" aria-live="polite">الهواء موجود؛ ينتقل الصوت من الجرس عبر الهواء إلى خارج الناقوس.</div></div><aside class="card"><h2>ماذا نستنتج؟</h2><div class="facts"><div class="fact"><b>عند وجود الهواء</b><span>نسمع صوت الجرس بوضوح نسبي.</span></div><div class="fact"><b>عند تفريغ الهواء</b><span>يضعف الصوت المسموع تدريجيًا حتى يكاد لا يُسمع.</span></div><div class="fact"><b>الاستنتاج</b><span>الصوت لا ينتقل في الفراغ؛ بل يحتاج إلى وسط مادي لينتقل.</span></div></div><p class="smallnote">تنبيه: لا يعني انخفاض الصوت أن الجرس توقف عن الاهتزاز؛ بل إن الوسط الناقل للصوت أصبح أقل.</p></aside></div></section>
-<section class="screen" id="matter"><div class="layout"><div class="card"><h2>التجربة الثالثة: الصوت والمادة</h2><p class="sub">اختر الوسط الذي ينتقل خلاله الصوت، ثم شاهد تمثيلًا مبسطًا لانتقال الاهتزازات بين جسيماته.</p><div class="choice" id="mediumChoices"><button class="selected" data-medium="air">الهواء · غاز</button><button data-medium="water">الماء · سائل</button><button data-medium="solid">الطاولة · صلب</button></div><div class="stage" style="margin-top:13px"><svg viewBox="0 0 650 300" role="img" aria-label="جسيمات الوسط المادي واهتزازاتها"><g id="particles"></g><g id="mediumWave" fill="none" stroke="#45d8e8" stroke-width="3" class="wave"><path d="M100 150 Q140 90 180 150 T260 150 T340 150 T420 150 T500 150 T580 150"/></g><text id="mediumLabel" x="325" y="280" fill="#b8ddeb" text-anchor="middle" font-size="14">جسيمات الهواء متباعدة نسبيًا</text></svg></div><div class="controls"><button class="btn" id="sendMedium">إرسال نبضة صوتية</button><button class="btn secondary" id="resetMedium">إعادة التجربة</button></div><div class="readout" id="matterOut" aria-live="polite">اختر وسطًا ثم أرسل النبضة. الصوت ينتقل في الغازات والسوائل والمواد الصلبة.</div></div><aside class="card"><h2>قارن بين الأوساط</h2><div class="facts"><div class="fact"><b>الغازات</b><span>مثل الهواء الذي نسمع من خلاله الكلام والأصوات.</span></div><div class="fact"><b>السوائل</b><span>مثل الماء؛ يمكن أن ينتقل الصوت خلاله.</span></div><div class="fact"><b>المواد الصلبة</b><span>مثل الطاولة؛ يمكن أن ينتقل الصوت خلالها أيضًا.</span></div></div><div class="readout good">القاعدة: يحتاج الصوت إلى وسط مادي لانتقاله.</div><p class="smallnote">لا تمثل الرسوم ترتيبًا حقيقيًا لسرعة الصوت في كل مادة؛ إنها توضح وجود جسيمات تنقل الاهتزاز.</p></aside></div></section>
-<section class="screen" id="vibration"><div class="layout"><div class="card"><h2>التجربة الرابعة: من أين يأتي الصوت؟</h2><p class="sub">انقر على الأدوات الموسيقية، وراقب الجزء الذي يهتز عند إصدار الصوت.</p><div class="choice" id="instrumentChoices"><button class="selected" data-inst="drum">🥁 الطبل</button><button data-inst="oud">🎸 العود</button><button data-inst="ruler">📏 المسطرة</button><button data-inst="trumpet">🎺 البوق</button></div><div class="stage" style="margin-top:13px"><svg viewBox="0 0 650 300" role="img" aria-label="أداة موسيقية وجزء مهتز"><g id="instrumentDraw"></g><g id="vibWaves" fill="none" stroke="#4ed9e8" stroke-width="3" class="wave"><path d="M390 130Q445 150 390 170"/><path d="M410 105Q485 150 410 195"/><path d="M430 80Q525 150 430 220"/></g><text x="325" y="280" fill="#b8ddeb" text-anchor="middle" font-size="14" id="vibLabel">يهتز غشاء الطبل عند ضربه</text></svg></div><div class="controls"><button class="btn" id="strike">▶ ابدأ الاهتزاز</button><button class="btn secondary" id="vibStop">إيقاف</button></div><div class="readout" id="vibOut" aria-live="polite">الصوت ينشأ عن اهتزاز الأجسام.</div></div><aside class="card"><h2>راقب الجزء المهتز</h2><div class="facts"><div class="fact"><b>الطبل</b><span>يهتز غشاء الطبل عند ضربه.</span></div><div class="fact"><b>العود</b><span>تهتز أوتار العود عند نقرها.</span></div><div class="fact"><b>المسطرة</b><span>يهتز الجزء الحر من المسطرة عند تحريكه.</span></div><div class="fact"><b>البوق</b><span>تهتز جزيئات الهواء داخل البوق نتيجة النفخ.</span></div></div><div class="readout good">استنتج: ينشأ الصوت عن اهتزاز الأجسام.</div></aside></div></section>
-<section class="screen" id="echo"><div class="layout"><div class="card"><h2>التجربة الخامسة: الصدى</h2><p class="sub">أطلق صوتًا باتجاه حاجز، ولاحظ ارتداد الموجات الصوتية عنه وعودتها إلى المستمع.</p><div class="stage"><svg viewBox="0 0 650 300" role="img" aria-label="ارتداد الموجات الصوتية عن حاجز"><rect x="500" y="35" width="42" height="220" rx="5" fill="#a44c50" stroke="#ffc0a5" stroke-width="3"/><path d="M510 45H532M510 65H532M510 85H532M510 105H532M510 125H532M510 145H532M510 165H532M510 185H532M510 205H532M510 225H532" stroke="#ffd2b4" opacity=".6"/><g transform="translate(105 180)"><circle cy="-35" r="15" fill="#f3cba4"/><path d="M-15 -18H15L22 48H-22Z" fill="#4e8cff"/><path d="M-10 48L-18 82M10 48L18 82" stroke="#dbe9f4" stroke-width="8" stroke-linecap="round"/></g><g id="echoWaves" fill="none" stroke="#4ed9e8" stroke-width="3" class="wave"><path d="M150 145Q250 90 350 145T480 145"/><path d="M150 165Q250 110 350 165T480 165"/></g><g id="echoReturn" fill="none" stroke="#ffc85c" stroke-width="3" class="wave hidden"><path d="M480 185Q380 240 280 185T150 185"/><path d="M480 205Q380 260 280 205T150 205"/></g><text x="105" y="280" fill="#b8ddeb" text-anchor="middle" font-size="13">مصدر الصوت</text><text x="520" y="280" fill="#ffd2b4" text-anchor="middle" font-size="13">حاجز</text></svg></div><div class="controls"><button class="btn" id="echoBtn">📢 أطلق الصوت</button><button class="btn secondary" id="echoReset">إعادة</button></div><div class="readout" id="echoOut" aria-live="polite">اضغط لإطلاق الصوت باتجاه الحاجز.</div></div><aside class="card"><h2>فكّر في الموقف</h2><div class="facts"><div class="fact"><b>ما الذي يحدث؟</b><span>يرتد الصوت عن الحاجز ويعود باتجاه مصدره أو المستمع.</span></div><div class="fact"><b>اسم الظاهرة</b><span>الصدى: ظاهرة ارتداد الصوت عن حاجز.</span></div><div class="fact"><b>تطبيق حياتي</b><span>قد يؤدي انعكاس الصوت في قاعة مغلقة إلى إزعاج الموجودين؛ ويمكن استخدام مواد تمتص الصوت لتقليل المشكلة.</span></div></div><div class="readout warn">تذكّر: الصدى مرتبط بانعكاس الصوت عن حاجز.</div></aside></div></section>
-<section class="screen" id="quiz"><div class="layout"><div class="card"><h2>تحدّي عالم الصوت</h2><p class="sub">أجب عن الأسئلة لتتحقق من فهمك لمفاهيم الدرس.</p><div class="two"><div class="stat"><strong id="score" aria-live="polite">٠</strong><small>الإجابات الصحيحة</small></div><div class="stat"><strong id="qnum">١ / ٥</strong><small>السؤال الحالي</small></div></div><div class="meter"><i id="quizMeter" style="width:20%"></i></div><div class="quizq" id="question">ما الذي يحتاج إليه الصوت لينتقل؟</div><div id="answers"></div><div class="readout" id="quizOut" aria-live="polite">اختر إجابة واحدة.</div><div class="controls"><button class="btn" id="nextQ" disabled>السؤال التالي ←</button><button class="btn secondary" id="restartQ">إعادة الاختبار</button></div></div><aside class="card"><h2>بطاقة التعلّم</h2><div class="facts"><div class="fact"><b>١ · الانتشار</b><span>ينتشر الصوت خلال وسط مادي.</span></div><div class="fact"><b>٢ · الفراغ</b><span>لا ينتقل الصوت في الفراغ.</span></div><div class="fact"><b>٣ · المادة</b><span>ينتقل الصوت في الغازات والسوائل والمواد الصلبة.</span></div><div class="fact"><b>٤ · المصدر</b><span>ينشأ الصوت عن اهتزاز الأجسام.</span></div><div class="fact"><b>٥ · الصدى</b><span>ارتداد الصوت عن حاجز.</span></div></div></aside></div></section>
-<footer class="foot">منصة مدى التعليمية · مختبر تفاعلي لمادة العلوم والحياة · الصف الرابع الأساسي<br>إعداد تعليمي تجريبي بالاستناد إلى درس «سلوك الصوت» من الكتاب المدرسي، الصفحات ٨٩–٩٢.<span class="mada-lab-credit">إعداد: الأستاذ محمد أحمد أبو عره · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license"><bdi>CC BY-NC-ND 4.0</bdi></a></span></footer>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge"><span class="star">★</span> منصة مدى التعليمية <span class="star">★</span></span>
+    <h1>مختبر سلوك الصوت</h1>
+    <div class="sub">العلوم والحياة — الصف الرابع — الوحدة السادسة (ص ٨٩–٩٦) • توقّع ثم جرّب ثم ميّز</div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="أقسام المختبر"><button id="playBtn" class="play">▶ جولة تلقائية</button></nav>
+  <div class="steps" id="steps"></div>
+  <div class="scene" id="stage"></div>
+  <div id="goals" aria-live="polite"></div>
+  <section class="info" aria-live="polite"><h2 id="infoTitle"></h2><p id="infoDesc"></p><div id="infoChips" class="examples"></div></section>
+  <section class="quiz" id="quiz"><h2 id="quizQ"></h2><div class="opts"></div><div id="quizMsg"></div><button id="nextQ"></button></section>
+  <footer>
+    <span class="star">★</span> منصة مدى التعليمية — إعداد الأستاذ محمد أحمد ابو عره <span class="star">★</span>
+    <div class="ccmark" role="img" aria-label="رخصة المشاع الإبداعي CC BY-NC-ND"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#0B4F4A" stroke-width="2.5"/><text x="15" y="19" text-anchor="middle" font-size="13" font-weight="800" font-family="Arial" fill="#0B4F4A">cc</text></svg><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#0B4F4A" stroke-width="2.5"/><circle cx="15" cy="9" r="3" fill="#0B4F4A"/><path d="M10 14h10v7h-2v5h-6v-5h-2z" fill="#0B4F4A"/></svg><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#0B4F4A" stroke-width="2.5"/><text x="15" y="21" text-anchor="middle" font-size="17" font-weight="800" font-family="Arial" fill="#0B4F4A">$</text><path d="M6 8L24 22" stroke="#0B4F4A" stroke-width="2.5"/></svg><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#fff" stroke="#0B4F4A" stroke-width="2.5"/><path d="M9 12h12M9 18h12" stroke="#0B4F4A" stroke-width="3"/></svg><span>CC BY-NC-ND</span></div>
+  </footer>
 </div>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.screen').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
-$('#playProp').onclick=()=>{$('#propWaves').style.opacity='1';$('#propOut').textContent='نلاحظ انتشار الصوت من المصدر في اتجاهات متعددة، فيستطيع المستمعون سماعه في الساحة.';$('#propOut').className='readout good'};$('#stopProp').onclick=()=>{$('#propWaves').style.opacity='.15';$('#propOut').textContent='توقف المصدر عن إصدار الصوت؛ لذلك لا تتولد موجات صوتية جديدة.';$('#propOut').className='readout'};
-const air=$('#airRange');function setAir(){let v=+air.value;$('#airVal').textContent=v.toLocaleString('ar-EG')+'٪';$('#airMeter').style.width=v+'%';$('#airDots').style.opacity=v/100;$('#vacWaves').style.opacity=v/100;$('#vacOut').textContent=v>65?'الهواء موجود بكمية كبيرة؛ ينتقل الصوت من الجرس عبر الهواء إلى خارج الناقوس.':v>20?'تقل كمية الهواء؛ ويضعف انتقال الصوت إلى خارج الناقوس.':'اقتربنا من حالة الفراغ؛ لا يجد الصوت وسطًا ماديًا لينتقل خلاله إلى الخارج.';$('#vacOut').className='readout '+(v<20?'warn':'')};air.oninput=setAir;$('#ringBell').onclick=()=>{$('#bell').classList.remove('pulse');void $('#bell').offsetWidth;$('#bell').classList.add('pulse');setAir();if(+air.value<5){$('#vacOut').textContent='الجرس يهتز، لكن الصوت لا ينتقل عبر الفراغ إلى خارج الناقوس.';$('#vacOut').className='readout warn'}else{$('#vacOut').textContent='طنّ الجرس! ينتقل الصوت عبر الهواء الموجود داخل الناقوس.';$('#vacOut').className='readout good'}};$('#refillAir').onclick=()=>{air.value=100;setAir()};
-const mediumInfo={air:{label:'جسيمات الهواء متباعدة نسبيًا',msg:'الهواء غاز؛ تنتقل الاهتزازات بين جسيماته فيصل الصوت إلى الأذن.',cols:10,rows:4,spacing:48},water:{label:'جسيمات الماء أقرب إلى بعضها',msg:'الماء سائل؛ ينتقل الصوت خلاله أيضًا.',cols:12,rows:5,spacing:39},solid:{label:'جسيمات المادة الصلبة متقاربة',msg:'الطاولة مادة صلبة؛ تنتقل الاهتزازات خلالها من موضع إلى آخر.',cols:13,rows:5,spacing:34}};let currentMedium='air';function drawParticles(){let m=mediumInfo[currentMedium],g=$('#particles');g.innerHTML='';for(let r=0;r<m.rows;r++)for(let c=0;c<m.cols;c++){let x=45+c*m.spacing,y=55+r*m.spacing,el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('r',currentMedium==='solid'?7:currentMedium==='water'?6:5);el.setAttribute('fill',currentMedium==='solid'?'#ffc85c':currentMedium==='water'?'#55baff':'#4de0ec');el.setAttribute('opacity','.85');g.appendChild(el)}$('#mediumLabel').textContent=m.label;$('#matterOut').textContent=m.msg}$$('#mediumChoices button').forEach(b=>b.onclick=()=>{$$('#mediumChoices button').forEach(x=>x.classList.toggle('selected',x===b));currentMedium=b.dataset.medium;drawParticles()});drawParticles();$('#sendMedium').onclick=()=>{$('#mediumWave').classList.remove('wave');void $('#mediumWave').getBoundingClientRect();$('#mediumWave').classList.add('wave');$('#matterOut').textContent=mediumInfo[currentMedium].msg+' لاحظ انتقال الاهتزاز عبر الوسط.';$('#matterOut').className='readout good'};$('#resetMedium').onclick=()=>{drawParticles();$('#matterOut').className='readout'};
-const inst={drum:{label:'يهتز غشاء الطبل عند ضربه',draw:'<ellipse cx="250" cy="145" rx="105" ry="38" fill="#e94f58" stroke="#ffc85c" stroke-width="6"/><path d="M145 145V205Q250 250 355 205V145" fill="#9b3548" stroke="#ffc85c" stroke-width="5"/><ellipse cx="250" cy="145" rx="105" ry="38" fill="#f4d8a4" stroke="#fff0c7" stroke-width="5"/><path d="M180 105L320 185" stroke="#d9a36a" stroke-width="12" stroke-linecap="round"/>'},oud:{label:'تهتز أوتار العود عند نقرها',draw:'<path d="M250 55C160 55 125 110 155 170C175 215 225 235 250 250C275 235 325 215 345 170C375 110 340 55 250 55Z" fill="#b7793e" stroke="#f7d18b" stroke-width="5"/><ellipse cx="250" cy="155" rx="37" ry="27" fill="#432a25"/><path d="M250 45V235M230 65V220M270 65V220M210 75V205M290 75V205" stroke="#ffe5b5" stroke-width="2"/>'},ruler:{label:'يهتز الجزء الحر من المسطرة عند تحريكه',draw:'<rect x="130" y="160" width="250" height="28" rx="5" fill="#ffc85c" stroke="#fff0bf" stroke-width="3"/><rect x="125" y="145" width="95" height="60" rx="6" fill="#53718d"/><path d="M145 160V188M165 160V180M185 160V188" stroke="#fff" stroke-width="2"/>'},trumpet:{label:'تهتز جزيئات الهواء داخل البوق نتيجة النفخ',draw:'<path d="M150 125H300L405 70V230L300 175H150Z" fill="#e8b943" stroke="#fff0a5" stroke-width="5"/><rect x="130" y="130" width="35" height="40" rx="7" fill="#c18b2f"/><path d="M220 125V90M255 125V90" stroke="#f8d978" stroke-width="9" stroke-linecap="round"/>'}};let currentInst='drum';function drawInst(){$('#instrumentDraw').innerHTML=inst[currentInst].draw;$('#vibLabel').textContent=inst[currentInst].label;$('#vibOut').textContent=inst[currentInst].label+'. عند الاهتزاز ينشأ الصوت.'}$$('#instrumentChoices button').forEach(b=>b.onclick=()=>{$$('#instrumentChoices button').forEach(x=>x.classList.toggle('selected',x===b));currentInst=b.dataset.inst;drawInst()});drawInst();$('#strike').onclick=()=>{$('#instrumentDraw').classList.remove('pulse');void $('#instrumentDraw').getBoundingClientRect();$('#instrumentDraw').classList.add('pulse');$('#vibWaves').style.opacity='1';$('#vibOut').textContent='اهتز الجزء الموضح من الأداة، فنشأ الصوت.';$('#vibOut').className='readout good'};$('#vibStop').onclick=()=>{$('#instrumentDraw').classList.remove('pulse');$('#vibWaves').style.opacity='.15';$('#vibOut').textContent='عندما يتوقف الاهتزاز يتوقف إصدار الصوت.';$('#vibOut').className='readout'};
-$('#echoBtn').onclick=()=>{$('#echoReturn').classList.remove('hidden');$('#echoOut').textContent='وصلت الموجات إلى الحاجز ثم ارتدت وعادت؛ هذه الظاهرة تسمى الصدى.';$('#echoOut').className='readout good'};$('#echoReset').onclick=()=>{$('#echoReturn').classList.add('hidden');$('#echoOut').textContent='اضغط لإطلاق الصوت باتجاه الحاجز.';$('#echoOut').className='readout'};
-const qs=[{q:'ما الذي يحتاج إليه الصوت لينتقل؟',a:['وسط مادي','ضوء الشمس','فراغ تام'],c:0,e:'الصوت يحتاج إلى وسط مادي لينتقل.'},{q:'ماذا يحدث للصوت عند تفريغ الهواء من الناقوس؟',a:['يزداد وضوحًا','يضعف حتى لا ينتقل في الفراغ','يتحول إلى ضوء'],c:1,e:'الصوت لا ينتقل في الفراغ.'},{q:'أي المواد الآتية ينتقل الصوت خلالها؟',a:['الهواء فقط','الماء فقط','الغازات والسوائل والمواد الصلبة'],c:2,e:'ينتقل الصوت في الأوساط المادية الثلاثة.'},{q:'ما سبب نشوء الصوت؟',a:['اهتزاز الأجسام','ثبات الأجسام','اختفاء الضوء'],c:0,e:'ينشأ الصوت عن اهتزاز الأجسام.'},{q:'ماذا نسمي ارتداد الصوت عن حاجز؟',a:['الانكسار','الصدى','التبخر'],c:1,e:'الصدى هو ظاهرة ارتداد الصوت عن حاجز.'}];let qi=0,score=0,answered=false;function renderQ(){let q=qs[qi];$('#question').textContent=q.q;$('#qnum').textContent=(qi+1).toLocaleString('ar-EG')+' / ٥';$('#score').textContent=score.toLocaleString('ar-EG');$('#quizMeter').style.width=((qi+1)/qs.length*100)+'%';$('#answers').innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(answered)return;answered=true;if(i===q.c){score++;b.classList.add('correct');$('#quizOut').textContent='إجابة صحيحة! '+q.e;$('#quizOut').className='readout good'}else{b.classList.add('wrong');$('#answers').children[q.c].classList.add('correct');$('#quizOut').textContent='ليست الإجابة الصحيحة. '+q.e;$('#quizOut').className='readout warn'}$('#score').textContent=score.toLocaleString('ar-EG');$('#nextQ').disabled=false;};$('#answers').appendChild(b)});$('#quizOut').textContent='اختر إجابة واحدة.';$('#quizOut').className='readout';$('#nextQ').disabled=true;answered=false;$('#nextQ').textContent=qi===qs.length-1?'عرض النتيجة':'السؤال التالي ←'}$('#nextQ').onclick=()=>{if(qi<qs.length-1){qi++;renderQ()}else{$('#question').textContent='أحسنت! أنهيت الاختبار.';$('#answers').innerHTML='';$('#quizOut').textContent='نتيجتك: '+score+' من '+qs.length+'. '+(score===5?'إتقان رائع!':score>=3?'عمل جيد، راجع بطاقة التعلّم.':'حاول مراجعة التجارب ثم أعد الاختبار.');$('#quizOut').className='readout good';$('#nextQ').disabled=true;$('#nextQ').textContent='انتهى الاختبار'}};$('#restartQ').onclick=()=>{qi=0;score=0;renderQ()};renderQ();
+/* ===== محرّك محاكاة مدى ===== */
+var F='"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif';
+function T(x,y,s,sz,c,extra){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(sz||18)+'" font-weight="800" fill="'+(c||'#0B4F4A')+'" '+(extra||'')+'>'+s+'</text>'}
+function E(x,y,e,sz){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+(sz||34)+'">'+e+'</text>'}
+function R(x,y,w,h,fill,stroke,r,extra){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?14:r)+'" fill="'+fill+'" stroke="'+(stroke||'none')+'" stroke-width="2.5" '+(extra||'')+'/>'}
+function C(x,y,r,fill,stroke,extra){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+(stroke||'none')+'" stroke-width="2" '+(extra||'')+'/>'}
+function P(d,fill,stroke,w,extra){return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'none')+'" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round" '+(extra||'')+'/>'}
+function G(attr,inner){return '<g '+attr+'>'+inner+'</g>'}
+function pill(x,y,s,w,fill,col,sz){sz=sz||17;w=w||Math.max(70,s.length*sz*.55+26);return R(x-w/2,y-17,w,34,fill||'#FFF8E7','#0B4F4A',17)+T(x,y+6,s,sz,col)}
+function arrow(x1,y1,x2,y2,c,w){w=w||5;var a=Math.atan2(y2-y1,x2-x1),L=w*2.6;function p(d){return (x2-L*Math.cos(a+d)).toFixed(1)+' '+(y2-L*Math.sin(a+d)).toFixed(1)}return P('M'+x1+' '+y1+'L'+x2+' '+y2,null,c,w)+P('M'+x2+' '+y2+'L'+p(.5)+'L'+p(-.5)+'Z',c,c,2)}
+function flow(d,c,w,extra){return P(d,null,c||'#38bdf8',w||5,'class="flow" '+(extra||''))}
 
-const madaSyncSelection=()=>document.querySelectorAll('.tab,#lunarBtn,#solarBtn,[data-inst],[data-medium]').forEach(el=>el.setAttribute('aria-pressed',String(el.classList.contains('active')||el.classList.contains('primary')||el.classList.contains('selected'))));
-document.addEventListener('click',madaSyncSelection);madaSyncSelection();
-</script></body></html>
+var AC=null;
+function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,d,type,vol,to,delay){var a=audio();if(!a)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol==null?.2:vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function beep(f,d){tone(f,d,'sine',.12)}
+function start(L){
+  var $=function(id){return document.getElementById(id)};
+  var stage=$('stage'),nav=$('tabs'),sub=$('steps'),ttl=$('infoTitle'),dsc=$('infoDesc'),chips=$('infoChips'),quiz=$('quiz'),play=$('playBtn');
+  var cur=0,step=0,timer=null,moverPos=0,raf=0,api,labCtl=null,goalsBox=$('goals'),score={},correctN=0;
+  function say(t,d,c){ttl.textContent=t;dsc.textContent=d;chips.innerHTML=(c||[]).map(function(x){return '<span class="chip">'+x+'</span>'}).join('')}
+  L.skills.forEach(function(s,i){var b=document.createElement('button');b.textContent=(i+1).toLocaleString('ar-EG')+'. '+s.tab;b.onclick=function(){stop();open(i)};nav.insertBefore(b,play)});
+  var qb=document.createElement('button');qb.textContent='✔ أختبر نفسي';qb.onclick=function(){stop();showQuiz()};nav.insertBefore(qb,play);
+
+  function open(i){
+    cancelAnimationFrame(raf);quiet();labCtl=null;goalsBox.innerHTML='';cur=i;step=0;moverPos=0;document.querySelector('.info').style.display='';quiz.classList.remove('show');
+    [].forEach.call(nav.children,function(b,k){b.classList.toggle('active',k===i)});
+    var s=L.skills[i];sub.innerHTML='';
+    if(s.seq&&!s.sort){var q=s.seq;s.sort={t:q.t,d:q.d,c:q.c,done:q.done,hint:q.hint||'فكّر: ماذا يأتي في هذا الترتيب؟',slot:1,bins:q.items.map(function(_,k){return ['k'+k,(k+1).toLocaleString('ar-EG')]}),items:q.items.map(function(x,k){return [x[0],x[1],'k'+k,x[2]]})}}
+    if(s.sort){renderSort(s);addSpeak();return}
+    if(s.lab){renderLab(s);addSpeak();return}
+    stage.innerHTML='<svg id="scene" viewBox="0 0 600 '+(s.h||380)+'" role="img" aria-label="'+s.tab+'">'+R(0,0,600,s.h||380,'#e8f7f7',null,0)+s.draw()+'</svg>';
+    var svg=$('scene');
+    api={svg:svg,say:say,q:function(x){return svg.querySelector(x)},all:function(x){return [].slice.call(svg.querySelectorAll(x))}};
+    if(s.steps){s.steps.forEach(function(st,k){var b=document.createElement('button');b.textContent=st.b;b.onclick=function(){stop();go(k)};sub.appendChild(b)})}
+    if(s.controls){s.controls.forEach(function(c){var b=document.createElement('button');b.textContent=c[0];b.className='act';b.onclick=function(){stop();c[1](api,b)};sub.appendChild(b)})}
+    svg.addEventListener('click',function(e){var el=e.target.closest('[data-go]');if(el){stop();go(+el.getAttribute('data-go'))}var t=e.target.closest('[data-tap]');if(t&&s.tap){stop();s.tap(api,t.getAttribute('data-tap'),t)}});
+    if(s.intro)say(s.intro[0],s.intro[1],s.intro[2]);
+    if(s.init)s.init(api);
+    if(s.steps)go(0);
+    addSpeak();
+  }
+  function go(k){
+    var s=L.skills[cur],st=s.steps[k];step=k;
+    [].forEach.call(sub.children,function(b,j){if(!b.classList.contains('act'))b.classList.toggle('active',j===k)});
+    api.all('[data-s]').forEach(function(el){el.classList.toggle('off',el.getAttribute('data-s').split(' ').indexOf(String(k))<0)});
+    var hs=api.all('[data-h]'),any=hs.some(function(el){return el.getAttribute('data-h').split(' ').indexOf(String(k))>=0});
+    hs.forEach(function(el){var on=el.getAttribute('data-h').split(' ').indexOf(String(k))>=0;el.classList.toggle('highlighted',any&&on);el.classList.toggle('dimmed',any&&!on)});
+    say(st.t,st.d,st.c);
+    if(st.fn)st.fn(api);
+    if(s.path&&st.at!=null)move(s,st.at);
+  }
+  function move(s,to){
+    cancelAnimationFrame(raf);var p=api.q('#path'),m=api.q('#mover'),len=p.getTotalLength(),from=moverPos,t0=null;
+    function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1600);moverPos=from+(to-from)*k;var pt=p.getPointAtLength(len*moverPos);m.setAttribute('transform','translate('+pt.x+','+pt.y+')');if(k<1)raf=requestAnimationFrame(f)}
+    raf=requestAnimationFrame(f);
+  }
+
+  /* قراءة صوتية */
+  function quiet(){try{speechSynthesis.cancel()}catch(e){}}
+  function addSpeak(){
+    if(!window.speechSynthesis)return;
+    var b=document.createElement('button');b.textContent='🔊 اقرأ لي';
+    b.onclick=function(){quiet();var u=new SpeechSynthesisUtterance(ttl.textContent+'. '+dsc.textContent);u.lang='ar-SA';u.rate=.9;speechSynthesis.speak(u)};
+    b.className='speak';sub.appendChild(b);
+  }
+  /* المختبر التفاعلي */
+  function renderLab(s){
+    var B=s.lab,H=s.h||380,st={},last='',got={},touched=false;
+    for(var k in B.s)st[k]=Array.isArray(B.s[k])?B.s[k].slice():B.s[k];
+    stage.innerHTML='<svg id="scene" viewBox="0 0 600 '+H+'" role="img" aria-label="'+s.tab+'"></svg><div class="panel"></div>';
+    var svg=$('scene'),panel=stage.querySelector('.panel'),outs=[],guess=null,verdict=null;
+    if(B.predict){var pr=B.predict,box=document.createElement('div');box.className='predict';box.innerHTML='<b>🤔 توقّع قبل أن تجرّب: '+pr[0]+'</b><div class="ctl"></div><p></p>';
+      pr[1].forEach(function(o,i){var b=document.createElement('button');b.textContent=o;b.onclick=function(){if(box.classList.contains('done'))return;guess=i;[].forEach.call(box.querySelectorAll('button'),function(x){x.classList.remove('active')});b.classList.add('active');box.querySelector('p').textContent='سجّلتُ توقّعك… الآن جرّب لتتأكّد.'};box.querySelector('.ctl').appendChild(b)});
+      stage.insertBefore(box,svg);
+      verdict=function(){box.classList.add('done');box.querySelector('p').textContent=(guess===null?'النتيجة: ':guess===pr[2]?'✔ توقّعك صحيح! ':'✘ توقّعك يختلف عن النتيجة، وهكذا يتعلّم العلماء. ')+pr[3]}}
+    if(B.drag)svg.style.touchAction='none';
+    function fmt(c,v){var f=c[c.length-1];return typeof f==='function'?f(v):(+v).toLocaleString('ar-EG')+' '+(c[6]||'')}
+    function paint(t){
+      svg.innerHTML=R(0,0,600,H,'#e8f7f7',null,0)+B.view(st,t||0);
+      var i=B.info(st),key=i.join('|');if(key!==last){last=key;say(i[0],i[1],i[2])}
+    }
+    function check(){
+      if(!touched||!B.goals)return;
+      B.goals.forEach(function(g,i){if(!got[i]&&g[1](st)){got[i]=1;var el=goalsBox.children[i+1];if(i===0&&verdict)verdict();el.textContent='★ '+g[0];el.classList.add('won');beep(880,.12);setTimeout(function(){beep(1320,.18)},130)}});
+    }
+    function refresh(){
+      outs.forEach(function(o){o()});if(!B.anim)paint();check();
+    }
+    (B.ui||[]).forEach(function(c){
+      var row=document.createElement('div');row.className='ctl';
+      if(c[0]==='r'){
+        row.innerHTML='<label>'+c[2]+': <output></output></label><input type="range" min="'+c[3]+'" max="'+c[4]+'" step="'+(c[5]||1)+'" aria-label="'+c[2]+'">';
+        var inp=row.querySelector('input'),out=row.querySelector('output');
+        inp.oninput=function(){stop();touched=true;st[c[1]]=+inp.value;if(B.on)B.on(st,c[1]);refresh()};
+        outs.push(function(){if(+inp.value!==st[c[1]])inp.value=st[c[1]];out.textContent=fmt(c,st[c[1]])});
+      }else if(c[0]==='o'){
+        row.innerHTML='<label>'+c[2]+'</label>';
+        c[3].forEach(function(o){var b=document.createElement('button');b.textContent=o[1];b.onclick=function(){stop();touched=true;st[c[1]]=o[0];if(B.on)B.on(st,c[1]);refresh()};row.appendChild(b);outs.push(function(){b.classList.toggle('active',st[c[1]]===o[0])})});
+      }else{
+        var b=document.createElement('button');b.textContent=c[1];b.className='act';b.onclick=function(){stop();touched=true;c[2](st);refresh()};row.appendChild(b);
+      }
+      panel.appendChild(row);
+    });
+    if(B.goals)goalsBox.innerHTML='<b>تحدّياتك:</b>'+B.goals.map(function(g){return '<span class="chip">☆ '+g[0]+'</span>'}).join('');
+    function pos(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+    var drag=null;
+    svg.addEventListener('pointerdown',function(e){
+      var d=e.target.closest('[data-drag]'),t=e.target.closest('[data-tap]');
+      if(d&&B.drag){stop();touched=true;drag=d.getAttribute('data-drag');try{svg.setPointerCapture(e.pointerId)}catch(x){}var p=pos(e);B.drag(st,p.x,p.y,drag);refresh();e.preventDefault()}
+      else if(t&&B.tap){stop();touched=true;B.tap(st,t.getAttribute('data-tap'));refresh()}
+    });
+    svg.addEventListener('pointermove',function(e){if(drag){var p=pos(e);B.drag(st,p.x,p.y,drag);refresh()}});
+    svg.addEventListener('pointerup',function(){drag=null});svg.addEventListener('pointercancel',function(){drag=null});
+    labCtl={set:function(o){for(var k in o)st[k]=o[k];refresh()}};
+    outs.forEach(function(o){o()});paint(0);
+    if(B.anim){var prev=null,n=0;(function loop(){raf=requestAnimationFrame(function(now){var dt=prev?Math.min(.05,(now-prev)/1000):0;prev=now;n+=dt;if(B.tick)B.tick(st,dt);paint(n);check();loop()})})()}
+  }
+
+  /* لعبة التصنيف */
+  var sortState;
+  function icon(x){return x.charAt(0)==='<'?'<svg class="ico" viewBox="-30 -30 60 60">'+x+'</svg>':'<span class="emo">'+x+'</span>'}
+  function renderSort(s){
+    var S=s.sort,sel=null;
+    var order=S.items.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
+    stage.innerHTML='<div class="sorter'+(S.slot?' slots':'')+'"><div class="pool">'+order.map(function(i){var it=S.items[i];return '<button class="item" data-i="'+i+'">'+icon(it[0])+'<b>'+it[1]+'</b></button>'}).join('')+'</div><div class="bins">'+S.bins.map(function(b){return '<div class="bin" data-b="'+b[0]+'" role="button" tabindex="0"><h3>'+b[1]+'</h3><div class="got"></div></div>'}).join('')+'</div></div>';
+    var total=S.items.length,done=0;
+    function place(i){
+      var el=stage.querySelector('.item[data-i="'+i+'"]'),it=S.items[i];if(!el||el.parentNode.className==='got')return;
+      var a=el.getBoundingClientRect();stage.querySelector('.bin[data-b="'+it[2]+'"] .got').appendChild(el);
+      var z=el.getBoundingClientRect();if(el.animate)el.animate([{transform:'translate('+(a.left-z.left)+'px,'+(a.top-z.top)+'px) scale(1.2)'},{transform:'none'}],{duration:600,easing:'ease-out'});
+      el.classList.remove('sel');done++;
+      say('✔ '+it[1],it[3],[done+' / '+total]);
+      if(done===total)say('أحسنت! ★ أكملت التصنيف',S.done||'صنّفت جميع العناصر بشكلٍ صحيح.',[total+' / '+total]);
+    }
+    function pick(el){[].forEach.call(stage.querySelectorAll('.item'),function(x){x.classList.remove('sel')});el.classList.add('sel');sel=+el.dataset.i;say(S.items[sel][1],S.slot?'اسحبه إلى رقمه الصحيح، أو اكبس على الرقم.':'اسحبه إلى مجموعته، أو اكبس على المجموعة.')}
+    function tryBin(b){
+      if(sel==null){say(b.querySelector('h3').textContent,'اختر عنصراً من الأعلى أولاً.');return}
+      if(S.items[sel][2]===b.dataset.b){beep(988,.15);place(sel);sel=null}else{beep(180,.2);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say('حاول مرّة أخرى',S.hint||'فكّر في الصّفة المشتركة لعناصر كل مجموعة.')}}
+    [].forEach.call(stage.querySelectorAll('.item'),function(el){
+      var ghost=null,x0,y0,moved=false,down=false;
+      el.addEventListener('pointerdown',function(e){if(el.parentNode.className==='got')return;stop();down=true;moved=false;x0=e.clientX;y0=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(x){}});
+      el.addEventListener('pointermove',function(e){if(!down)return;if(!moved&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){moved=true;pick(el);ghost=el.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost)}if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}});
+      function up(e){if(!down)return;down=false;if(ghost){ghost.remove();ghost=null;var h=document.elementFromPoint(e.clientX,e.clientY),b=h&&h.closest('.bin');if(b)tryBin(b)}}
+      el.addEventListener('pointerup',up);el.addEventListener('pointercancel',function(){down=false;if(ghost){ghost.remove();ghost=null}});
+      el.addEventListener('click',function(){if(!moved&&el.parentNode.className!=='got'){stop();pick(el)}moved=false});
+    });
+    [].forEach.call(stage.querySelectorAll('.bin'),function(b){function hit(){stop();tryBin(b)}b.addEventListener('click',hit);b.addEventListener('keydown',function(e){if(e.key==='Enter')hit()})});
+    say(S.t,S.d,S.c);
+    sortState={place:place,order:order};
+  }
+
+  /* الأسئلة */
+  function showQuiz(k){
+    k=k||0;if(k===0){score={};correctN=0}
+    cancelAnimationFrame(raf);quiet();
+    stage.innerHTML='';sub.innerHTML='';goalsBox.innerHTML='';say('','','');document.querySelector('.info').style.display='none';
+    [].forEach.call(nav.children,function(b){b.classList.toggle('active',b===qb)});
+    var q=L.quiz[k];quiz.classList.add('show');
+    $('quizQ').textContent='سؤال '+(k+1).toLocaleString('ar-EG')+' من '+L.quiz.length.toLocaleString('ar-EG')+': '+q[0];
+    var box=quiz.querySelector('.opts'),msg=$('quizMsg');box.innerHTML='';msg.textContent='';$('nextQ').style.display='none';
+    q[1].map(function(o,i){return [o,i]}).sort(function(){return Math.random()-.5}).forEach(function(o){var b=document.createElement('button');b.textContent=o[0];b.onclick=function(){[].forEach.call(box.children,function(x){x.className=''});if(o[1]===q[2]){if(!score[k]){score[k]=1;correctN++}b.className='right';msg.textContent='أحسنت! '+q[3]+' ★';var n=$('nextQ');n.style.display='';n.textContent=k+1<L.quiz.length?'السؤال التالي ←':'إظهار النتيجة ★';n.onclick=function(){if(k+1<L.quiz.length)showQuiz(k+1);else showResult()}}else{b.className='wrong';if(!score[k])score[k]=2;msg.textContent='حاول مرة أخرى، وارجع إلى المحاكاة.'}};box.appendChild(b)});
+    quiz.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function showResult(){
+    cancelAnimationFrame(raf);quiet();
+    [].forEach.call(nav.children,function(b){b.classList.toggle('active',b===qb)});
+    quiz.classList.add('show');
+    var total=L.quiz.length;
+    $('quizQ').textContent='نتيجتك: '+correctN.toLocaleString('ar-EG')+' من '+total.toLocaleString('ar-EG');
+    var box=quiz.querySelector('.opts');box.innerHTML='';
+    var stars=document.createElement('div');stars.className='score-stars';
+    for(var i=0;i<total;i++)stars.appendChild(document.createTextNode(i<correctN?'★':'☆'));
+    box.appendChild(stars);
+    $('quizMsg').textContent=correctN===total?'كامل العلامة! أتقنت سلوك الصوت.':correctN>=total*.75?'ممتاز! راجع السؤال الذي أخطأت فيه ثم أعد الأسئلة.':correctN>=total*.5?'جيد. عُد إلى المختبر وجرّب التجارب ثم أعد الأسئلة.':'لا بأس. جرّب تجارب المختبر مرة أخرى ثم أعد الأسئلة.';
+    var n=$('nextQ');n.style.display='';n.textContent='أعد الأسئلة ↻';n.onclick=function(){showQuiz(0)};
+    quiz.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  /* الجولة التلقائية */
+  function stop(){if(timer){clearTimeout(timer);timer=null}play.textContent='▶ جولة تلقائية'}
+  play.onclick=function(){
+    if(timer){stop();return}
+    var i=0,j=0;play.textContent='⏸ إيقاف الجولة';open(0);
+    function tick(){
+      var s=L.skills[i],n=s.lab?(s.lab.tour||[]).length:s.sort?s.sort.items.length:s.steps?s.steps.length:(s.auto||[]).length,wait=s.sort?2300:4500;
+      if(j>=Math.max(n,1)){i++;j=0;if(i>=L.skills.length){stop();showQuiz();return}open(i);timer=setTimeout(tick,600);return}
+      if(s.lab){if(s.lab.tour&&s.lab.tour[j])labCtl.set(s.lab.tour[j])}else if(s.sort)sortState.place(sortState.order[j]);else if(s.steps)go(j);else if(s.auto&&s.auto[j])s.auto[j](api);
+      j++;timer=setTimeout(tick,wait);
+    }
+    timer=setTimeout(tick,900);
+  };
+  open(0);
+}
+var AR=function(n){return (+n).toLocaleString('ar-EG')};
+function ring(x,y,r,a,c){return C(x,y,r,'none',c||'#0E9594','opacity="'+Math.max(0,a).toFixed(2)+'" style="stroke-width:4"')}
+function wob(x1,x2,y,amp,t,c,w){var d='M'+x1+' '+y;for(var i=1;i<=20;i++){var k=i/20;d+='L'+(x1+(x2-x1)*k)+' '+(y+Math.sin(k*Math.PI)*amp*Math.sin(t*55))}return P(d,null,c,w||3)}
+function meter(x,y,w,label,v,col){return R(x-10,y-30,w+20,56,'#fff','#0B4F4A',12)+T(x+w/2,y-8,label,16)+R(x,y,w,16,'#e8f7f7','#0B4F4A',8)+R(x,y,Math.max(2,w*v),16,col,null,8)}
+function twang(k){if(k==='d')tone(130,.5,'sine',.5,50);else if(k==='o'){tone(196,1.1,'triangle',.25);tone(392,.8,'triangle',.08)}else if(k==='r'){tone(90,.9,'sawtooth',.12,70)}else{tone(466,.8,'square',.07);tone(470,.8,'sawtooth',.05)}}
+/* صفّ جسيمات تمرّ فيه موجة: الجسيم يهتزّ في مكانه */
+function lane(y,gap,v,t0,t,fill,r){var o='',x0=110,n=Math.floor(380/gap);for(var i=0;i<=n;i++){var d=i*gap,age=t0<0?-1:t-t0-d/v,off=age>0&&age<.9?Math.sin(age*14)*11*(1-age/.9):0;for(var j=0;j<3;j++)o+=C(x0+d+off,y+j*20,i===Math.floor(n/2)&&j===1?9:r,i===Math.floor(n/2)&&j===1?'#e11d48':fill,i===Math.floor(n/2)&&j===1?'#fff':null)}return o+P('M'+(x0+Math.floor(n/2)*gap)+' '+(y-14)+'v70',null,'#e11d48',1.5,'stroke-dasharray="3 4"')}
+
+var LESSON={skills:[
+{tab:'انتشار الصوت',h:400,lab:{anim:1,s:{x:120,y:110,on:0,moved:0},
+ predict:['إذا ابتعد المستمع عن مكبّر الصوت، ماذا يحدث للصوت الذي يسمعه؟',['يزداد قوّة','يضعف','لا يتغيّر'],1,'كلّما ابتعدنا عن المصدر ضعف الصوت.'],
+ drag:function(s,x,y){s.x=Math.max(30,Math.min(570,x));s.y=Math.max(60,Math.min(350,y));s.moved=1},
+ ui:[['b','🔊 شغّل المكبّر',function(s){s.on=1;tone(520,.9,'triangle',.02+.35*loud(s))}],['b','⏹ أوقفه',function(s){s.on=0;try{AC.suspend()}catch(e){}}]],
+ view:function(s,t){var o=R(0,0,600,400,'#d9c27a',null,0)+R(0,0,600,30,'#bae6fd',null,0);if(s.on)for(var i=0;i<5;i++){var r=(t*120+i*80)%400;o+=ring(300,210,r+25,(1-r/400)*.8)}
+  o+=E(300,210,'📢',70)+E(90,330,'👧',54)+E(520,90,'👦',54)+E(520,330,'👩‍🏫',54);if(s.on)o+=E(120,300,'🎵',22)+E(550,60,'🎵',22)+E(550,300,'🎵',22);
+  o+=G('data-drag="l"',C(s.x,s.y,44,'#ffffff99','#0B4F4A')+E(s.x,s.y,'👂',44));return o+meter(200,52,200,'شدّة ما تسمعه الأذن',s.on?loud(s):0,'#22c55e')+T(300,390,'اسحب الأذن 👂 قرّبها وأبعدها',17)},
+ info:function(s){var l=loud(s);return ['الصوت ينتشر في جميع الاتجاهات',!s.on?'شغّل المكبّر، ثم اسحب الأذن حول المصدر.':l>.66?'الأذن قريبة من المصدر: الصوت قويّ.':l>.33?'ابتعدت قليلاً: الصوت متوسّط.':'الأذن بعيدة: الصوت ضعيف.',['لاحظ: يسمعه الجميع من كلّ الجهات','البعد يُضعف الصوت']]},
+ goals:[['أبعِد الأذن حتى يصير الصوت ضعيفاً',function(s){return s.on&&s.moved&&loud(s)<.3}],['قرّبها حتى يصير قويّاً جداً',function(s){return s.on&&loud(s)>.75}]],
+ tour:[{on:1,x:380,y:210},{x:560,y:80},{x:40,y:340}]}},
+
+{tab:'الهواء أم الفراغ؟',h:420,lab:{anim:1,s:{air:100,ring:0},
+ predict:['إذا أفرغنا الناقوس من الهواء تماماً ثم قرعنا الجرس…',['نراه يهتزّ ولا نسمعه','لا نراه ولا نسمعه','نسمعه أقوى'],0,'الضوء ينتقل في الفراغ فنرى الجرس، أمّا الصوت فيحتاج وسطاً مادّياً.'],
+ ui:[['r','air','الهواء داخل الناقوس',0,100,10,'٪'],['b','🔔 اقرع الجرس',function(s){s.ring=1;if(s.air>0)tone(1100,1.4,'square',.14*s.air/100)}]],
+ tick:function(s,dt){s.ring=Math.max(0,s.ring-dt*.35)},
+ view:function(s,t){var k=s.air/100,o=P('M170 340V170Q170 80 300 80Q430 80 430 170V340Z','#bae6fd55','#0B4F4A',5)+R(140,340,320,24,'#64748b',null,6);
+  for(var i=0;i<Math.round(k*60);i++)o+=C(190+(i*67)%220+Math.sin(t*5+i)*5,135+(i*41)%190+Math.cos(t*4+i)*5,5,'#3b82f6');
+  o+=E(300+(s.ring?Math.sin(t*40)*7:0),245,'🔔',100);if(s.ring&&k)for(i=0;i<3;i++){var r=60+((t*80+i*45)%150);o+=ring(300,245,r,k*(1-r/215))}
+  o+=flow('M430 300H520V365','#64748b',8)+T(520,392,'المضخّة',17)+E(70,245,'👂',62)+E(540,210,'👁️',54)+P('M370 225L505 212',null,'#F2C14E',6,'class="flow"');
+  return o+meter(30,45,200,'ما تسمعه الأذن',s.ring?k:0,'#22c55e')+meter(370,45,200,'ما تراه العين',1,'#F2C14E')},
+ info:function(s){return ['الصوت لا ينتقل في الفراغ',s.air===0?'لا هواء: الجرس يهتزّ ونراه، لكن لا يصل صوته إلى الأذن.':s.air<100?'كلّما قلّ الهواء قلّت الجسيمات التي تنقل الاهتزاز، فيضعف الصوت.':'الهواء ينقل الاهتزاز من الجرس إلى الأذن.',['الضوء ينتقل في الفراغ ✔','الصوت لا ينتقل فيه ✘','لذلك لا نسمع انفجارات الشمس']]},
+ goals:[['اقرع الجرس في الفراغ',function(s){return s.air===0&&s.ring>0}],['أعد الهواء واسمع الجرس',function(s){return s.air===100&&s.ring>0}]],
+ tour:[{air:100,ring:1},{air:40,ring:1},{air:0,ring:1}]}},
+
+{tab:'غاز وسائل وصلب',h:420,lab:{anim:1,s:{t0:-1,now:0,n:0},
+ predict:['في أيّ وسط تصل النبضة الصوتيّة أولاً؟',['الهواء','الماء','الخشب الصلب'],2,'الجسيمات في الصلب متقاربة جداً، فتنقل الاهتزاز أسرع من السائل والغاز.'],
+ ui:[['b','📣 أرسل النبضة في الثلاثة معاً',function(s){s.t0=s.now;s.n=1;tone(200,.25,'triangle',.3,90)}]],
+ tick:function(s,dt){s.now+=dt},
+ view:function(s){var o='';[[40,38,90,'هواء (غاز)','#e0f2fe','#3b82f6',6],[170,27,180,'ماء (سائل)','#bae6fd','#0c4a6e',7],[300,20,380,'خشب (صلب)','#f3dfc1','#92400e',8]].forEach(function(m){var age=s.t0<0?-1:s.now-s.t0,got=age>380/m[2];
+   o+=R(10,m[0]-30,580,116,m[4],got?'#22c55e':'#0B4F4A',14)+T(300,m[0]-10,m[3],17)+lane(m[0]+8,m[1],m[2],s.t0,s.now,m[5],m[6])+E(50,m[0]+28,'📣',40)+E(545,m[0]+28,'👂',40)+(got?T(545,m[0]+75,'وصل ✔',16,'#15803d'):'')});return o},
+ info:function(s){return ['الصوت يحتاج إلى وسط مادّيّ',s.n?'راقب الجسيم الأحمر: يهتزّ ثم يعود إلى مكانه. الذي ينتقل هو الاهتزاز وليس الجسيم.':'أرسل النبضة وقارن: أين تصل أولاً؟ وماذا يفعل الجسيم الأحمر؟',['ينتقل في الغازات والسوائل والصلبة','إثراء: سرعته في الهواء نحو ٣٤٠ م/ث، وفي الماء نحو ١٥٠٠ م/ث','الحركة هنا مبطّأة للتوضيح']]},
+ goals:[['أرسل النبضة وقارن الأوساط',function(s){return s.t0>=0&&s.now-s.t0>4.3}]],tour:[{t0:0,now:0,n:1}]}},
+
+{tab:'من أين يأتي الصوت؟',h:380,lab:{anim:1,s:{k:'',a:0,hit:{},stopped:0},
+ predict:['إذا أمسكنا وتر العود المهتزّ بإصبعنا…',['يستمرّ الصوت','يتوقّف الصوت','يزداد الصوت'],1,'لا صوت دون اهتزاز.'],
+ tick:function(s,dt){s.a=Math.max(0,s.a-dt*.35)},
+ ui:[['b','✋ المس الأداة وأوقف الاهتزاز',function(s){if(s.a>.05)s.stopped=1;s.a=0;try{AC.suspend()}catch(e){}}]],
+ view:function(s,t){var A=function(k){return s.k===k?s.a:0},o='';function cell(k,x,y,n,inner){return G('data-tap="'+k+'"',R(x,y,280,170,'#fff',s.k===k&&s.a?'#F2C14E':'#0E9594',18)+T(x+140,y+156,n,18)+inner)}
+  var st='';for(var i=0;i<4;i++)st+=wob(362,528,78+i*5,7*A('o'),t+i,'#f7e7c6',1.6);o+=cell('o',310,12,'العود',P('M444 88C444 76 428 70 412 68C392 66 348 62 344 88C348 114 392 110 412 108C428 106 444 100 444 88Z','#c2762b','#8a4a12',2.5)+'<ellipse cx="388" cy="80" rx="28" ry="15" fill="#e09a4a" opacity=".5"/>'+C(378,88,13,'#451a03','#8a4a12')+C(378,88,7,'#2a1003')+R(444,77,70,16,'#8a4a12','#5b3410',3)+R(512,74,28,24,'#6b3410','#3f1f06',4)+C(518,71,4,'#2a1003')+C(534,71,4,'#2a1003')+C(518,101,4,'#2a1003')+C(534,101,4,'#2a1003')+R(352,80,9,16,'#3f1f06',null,2)+st);
+  var dots='';if(A('d'))for(i=0;i<9;i++)dots+=C(105+i*13,58-Math.abs(Math.sin(t*12+i*2))*34*A('d'),4,'#fff','#92400e');
+  o+=cell('d',10,12,'الطبل (مع حبّات أرز)',R(80,66,140,75,'#dc2626','#7f1d1d',10)+'<ellipse cx="150" cy="'+(66+Math.sin(t*55)*8*A('d'))+'" rx="70" ry="18" fill="#fde68a" stroke="#92603a" stroke-width="3"/>'+dots);
+  var rk='';for(var qi=0;qi<12;qi++){var rx=340+qi*14;rk+=P('M'+rx+' 270v'+(qi%2?5:9),null,'#8a6d1f',1.4)}
+  o+=cell('r',310,198,'المسطرة','<g transform="rotate('+(Math.sin(t*42)*9*A('r')).toFixed(2)+' 498 278)">'+R(330,270,172,16,'#f2c14e','#b8860b',3)+rk+'</g>'+R(498,238,58,86,'#92603a','#5b3a1a',6)+R(498,238,58,9,'#a9713f',null,4));
+  o+=cell('t',10,198,'البوق',E(150,268,'🎺',84)+(A('t')>.05?P('M82 243q-18 25 0 50M62 231q-28 37 0 74',null,'#0E9594',5):''));return o},
+ tap:function(s,k){s.k=k;s.a=1;var h={};for(var i in s.hit)h[i]=1;h[k]=1;s.hit=h;twang(k)},
+ info:function(s){return ['ينشأ الصوت عن اهتزاز الأجسام',!s.k?'اكبس على كل أداة: اسمعها وراقب الجزء المهتزّ.':!s.a?'توقّف الاهتزاز، فتوقّف الصوت.':{o:'في العود تهتزّ الأوتار.',d:'في الطبل يهتزّ الجلد، فتقفز حبّات الأرز.',r:'في المسطرة يهتزّ الطرف الحرّ.',t:'في البوق يهتزّ الهواء داخله.'}[s.k],['أوتار ← العود','جلد ← الطبل','طرف حرّ ← المسطرة','هواء ← البوق']]},
+ goals:[['أوقف الصوت بلمس الأداة',function(s){return !!s.stopped}],['جرّب الأدوات الأربع',function(s){return Object.keys(s.hit).length===4}]],tour:[{k:'o',a:1},{k:'d',a:1},{k:'r',a:1},{k:'t',a:1}]}},
+
+{tab:'الصدى',h:380,lab:{anim:1,s:{d:6,soft:0,p:-1},
+ predict:['إذا غطّينا جدار القاعة بالسجّاد والفلّين، فإنّ الصدى…',['يقوى','يقلّ أو يختفي','لا يتأثّر'],1,'المواد الليّنة تمتصّ الصوت.'],
+ ui:[['o','soft','الجدار',[[0,'صلب أملس'],[1,'سجّاد وفلّين']]],['r','d','المسافة إلى الجدار',2,10,1,'',0,function(v){return v<5?'قريب':v<8?'متوسّط':'بعيد'}],['b','📣 نادِ: مرحباً',function(s){s.p=0;tone(330,.35,'triangle',.3);if(!s.soft)tone(330,.35,'triangle',.09,null,.25+s.d*.14)}]],
+ tick:function(s,dt){if(s.p>=0){s.p+=dt/(.25+s.d*.14);if(s.p>2.3)s.p=-1}},
+ view:function(s){var w=140+s.d*42,o=R(0,300,600,80,'#d9c27a',null,0)+E(70,240,'🧒',100)+R(w,90,36,215,s.soft?'#9f1239':'#94a3b8','#334155',4);if(s.soft)for(var y=102;y<295;y+=22)o+=C(w+18,y,8,'#fb7185');
+  function arc(x,dir,c){var q='';for(var i=0;i<3;i++)q+=P('M'+(x-dir*i*16)+' '+(185+i*6)+'q'+(dir*30)+' 45 0 '+(90-i*12),null,c,6-i*1.5);return q}
+  if(s.p>=0&&s.p<=1)o+=arc(130+(w-160)*s.p,1,'#0E9594');if(s.p>1&&!s.soft&&s.p<=2)o+=arc(w-30-(w-160)*(s.p-1),-1,'#e11d48');if(s.p>1.95&&!s.soft)o+=pill(160,130,'…مرحباً (صدى)',200,'#fef3c7');if(s.p>1&&s.soft&&s.p<1.9)o+=T(w-50,150,'امتُصّ الصوت',19,'#9f1239');
+  return o+pill(170,35,'أخضر: الصوت الأصليّ',230,'#fff','#0E9594')+pill(440,35,'أحمر: الصدى المرتدّ',230,'#fff','#e11d48')},
+ info:function(s){return ['الصدى: انعكاس الصوت عن حاجز',s.soft?'المواد الليّنة تمتصّ معظم الصوت، فلا يكاد يرتدّ. هذا حلّ مشكلة قاعة الأفراح.':'الجدار الصلب يعكس الصوت فنسمعه مرّة ثانية. وكلّما بَعُد الجدار تأخّر الصدى.',['المحاكاة توضيحيّة، والمسافات والأزمنة ليست حقيقيّة']]},
+ goals:[['امنع الصدى',function(s){return !!s.soft&&s.p>1}],['اسمع الصدى من جدار بعيد',function(s){return !s.soft&&s.d>=8&&s.p>1.9}]],tour:[{d:9,soft:0,p:0},{soft:1,p:0}]}},
+
+{tab:'⚖ قارن وميّز',h:420,lab:{anim:1,s:{c:0,seen:{0:1}},
+ ui:[['o','c','ماذا تقارن؟',[[0,'هواء × فراغ'],[1,'صلب × ليّن'],[2,'صوت × ضوء'],[3,'المصدر × الوسط']]]],
+ on:function(s){var h={};for(var i in s.seen)h[i]=1;h[s.c]=1;s.seen=h},
+ view:function(s,t){var c=CMP[s.c],o=R(305,10,285,400,'#fff','#0E9594',18)+R(10,10,285,400,'#fff','#D9A441',18)+pill(447,42,c[0],230,'#0E9594','#FFF8E7',19)+pill(153,42,c[1],230,'#F2C14E','#0B4F4A',19)+C(300,210,26,'#0B4F4A')+T(300,218,'×',28,'#F2C14E');
+  var k=(t*.55)%2,i;function rings(x,y,a){var q='';for(var j=0;j<3;j++){var r=25+((t*60+j*32)%95);q+=ring(x,y,r,a*(1-r/125))}return q}
+  if(s.c===0){o+=E(447,190,'🔔',80)+rings(447,190,.9)+E(153,190,'🔔',80);for(i=0;i<22;i++)o+=C(340+(i*53)%215,90+(i*37)%200,4,'#3b82f6')}
+  if(s.c===1){[[447,'#94a3b8',1],[153,'#9f1239',0]].forEach(function(m){o+=R(m[0]-105,90,26,200,m[1],'#334155',4)+E(m[0]+90,190,'🧒',60);var x=k<1?m[0]+55-130*k:m[0]-75+130*(k-1);if(k<1)o+=P('M'+x+' 160q-24 30 0 60',null,'#0E9594',7);else if(m[2])o+=P('M'+x+' 160q24 30 0 60',null,'#e11d48',7);else o+=T(m[0]-20,130,'امتصاص',17,'#9f1239')})}
+  if(s.c===2){o+=R(330,90,235,200,'#0f172a',null,14)+R(35,90,235,200,'#0f172a',null,14)+E(360,190,'💥',52)+E(540,190,'👂',52)+E(65,190,'☀️',52)+E(245,190,'👁️',52);o+=rings(360,190,0)+P('M390 190H455',null,'#38bdf8',6,'class="flow"')+T(470,200,'✘',40,'#fb7185')+P('M95 190H215',null,'#F2C14E',7,'class="flow"')}
+  if(s.c===3){o+=E(447+Math.sin(t*40)*6,190,'🔔',90);for(i=0;i<6;i++)for(var j=0;j<4;j++)o+=C(60+i*37+Math.sin(t*9-i)*9,130+j*42,8,i===3&&j===1?'#e11d48':'#3b82f6')}
+  c[2].forEach(function(x,n){o+=T(447,325+n*34,x,21)});c[3].forEach(function(x,n){o+=T(153,325+n*34,x,21)});return o},
+ info:function(s){return ['الفرق العلميّ',CMP[s.c][4],['قارنتَ '+AR(Object.keys(s.seen).length)+' من ٤']]},
+ goals:[['أنهِ المقارنات الأربع',function(s){return Object.keys(s.seen).length===4}]],tour:[{c:0},{c:1},{c:2},{c:3}]}},
+
+{tab:'صحيح أم خطأ؟',sort:{t:'صائد المفاهيم الخاطئة',d:'اسحب كل عبارة إلى مكانها، أو اكبسها ثم اكبس المجموعة.',done:'ميّزت المفاهيم العلميّة الصحيحة من الخاطئة!',hint:'ارجع إلى التجربة المناسبة وتأكّد.',bins:[['y','عبارة صحيحة ✔'],['n','مفهوم خاطئ ✘']],
+ items:[['🚀','نسمع الأصوات في الفضاء الفارغ','n','الصواب: الصوت لا ينتقل في الفراغ.'],['🐬','الصوت ينتقل في الماء','y','الماء وسط سائل.'],['🚪','الصوت لا يمرّ خلال الأجسام الصلبة','n','الصواب: يمرّ فيها، وأسرع من الهواء.'],['💨','جسيمات الهواء تسافر من المصدر إلى أذني','n','الصواب: تهتزّ في مكانها وتنقل الاهتزاز.'],['🎸','لا صوت دون اهتزاز','y','الاهتزاز مصدر الصوت.'],['📢','الصوت ينتشر إلى الأمام فقط','n','الصواب: ينتشر في جميع الاتجاهات.'],['🏔️','الصدى انعكاس للصوت','y','يرتدّ عن الحواجز.'],['🛋️','السجّاد يقلّل الصدى','y','لأنّه يمتصّ الصوت.']]}}],
+quiz:[['ما الذي يحتاج إليه الصوت لينتقل؟',['وسط مادّيّ','ضوء الشمس','فراغ تامّ'],0,'الصوت يحتاج إلى وسط مادّيّ.'],['ماذا يحدث للصوت عند تفريغ الهواء من الناقوس؟',['يضعف حتى لا ينتقل','يزداد وضوحاً','يتحوّل إلى ضوء'],0,'لا ينتقل في الفراغ.'],['ينتقل الصوت خلال:',['الغازات والسوائل والمواد الصلبة','الهواء فقط','الماء فقط'],0,'الأوساط المادّيّة الثلاثة.'],['ما سبب نشوء الصوت؟',['اهتزاز الأجسام','ثبات الأجسام','اختفاء الضوء'],0,'ينشأ الصوت عن الاهتزاز.'],['ماذا نسمّي ارتداد الصوت عن حاجز؟',['الصدى','الانكسار','التبخّر'],0,'هو الصدى.'],['رائد فضاء يرى انفجاراً بعيداً في الفضاء ولا يسمعه، لأنّ:',['الضوء ينتقل في الفراغ والصوت لا ينتقل','أذنه لا تعمل','الصوت أسرع من الضوء'],0,'فرق مهمّ بين الصوت والضوء.'],['عندما تنتقل موجة صوتيّة في الهواء، فإنّ جسيماته:',['تهتزّ في مكانها','تسافر إلى الأذن','تختفي'],0,'الذي ينتقل هو الاهتزاز.'],['وضع أذنه على طاولة وطرق صديقه طرفها الآخر، فسمع بوضوح. هذا يدلّ على أنّ:',['الصوت ينتقل في المواد الصلبة','الصوت ينتقل في الفراغ','الخشب مصدر ضوء'],0,'الطاولة وسط صلب ناقل.']]};
+function loud(s){return Math.max(.05,1-Math.hypot(s.x-300,s.y-210)/300)}
+var CMP=[['هواء','فراغ',['توجد جسيمات تهتزّ','✔ نسمع الجرس'],['لا توجد جسيمات','✘ لا نسمع الجرس'],'الجرس يهتزّ في الحالتين، لكن الصوت يحتاج إلى جسيمات تنقله.'],
+['جدار صلب','جدار ليّن',['يعكس الصوت','نسمع صدى'],['يمتصّ الصوت','لا يكاد يوجد صدى'],'الفرق في نوع سطح الحاجز: الصلب يعكس، والليّن يمتصّ.'],
+['الصوت','الضوء',['يحتاج وسطاً مادّيّاً','✘ لا ينتقل في الفراغ'],['لا يحتاج وسطاً','✔ ينتقل في الفراغ'],'لهذا نرى الشمس ولا نسمع انفجاراتها. وكلاهما ينعكس عن الحواجز.'],
+['مصدر الصوت','الوسط الناقل',['جسم يهتزّ','فينشأ الصوت'],['جسيمات تنقل الاهتزاز','وتبقى قرب مكانها'],'المصدر يُنشئ الاهتزاز، والوسط ينقله إلى الأذن.']];
+
+start(LESSON);
+</script>
+</body>
+</html>
