@@ -209,7 +209,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="hero-actions"><a class="cta" href="#mada-library">افتح مكتبة الكراسات</a><a class="cta cta-secondary js-only" href="#/grades">تصفّح الصفوف</a></div>
     </section>
     <section class="home-group js-only" aria-labelledby="home-grade-title"><h2 id="home-grade-title">الصفوف الدراسية</h2><p>ابدأ بالصف، ثم اختر المادة والفصل.</p><div class="grade-grid"><a class="grade-link" href="#/grades/1"><span class="digit" aria-hidden="true">١</span><strong>الصف الأول</strong><small>الفصل الأول والثاني</small></a><a class="grade-link" href="#/grades/2"><span class="digit" aria-hidden="true">٢</span><strong>الصف الثاني</strong><small>الفصل الأول والثاني</small></a><a class="grade-link" href="#/grades/3"><span class="digit" aria-hidden="true">٣</span><strong>الصف الثالث</strong><small>الفصل الأول والثاني</small></a><a class="grade-link" href="#/grades/4"><span class="digit" aria-hidden="true">٤</span><strong>الصف الرابع</strong><small>الفصل الأول والثاني</small></a></div></section>
-    <section class="home-group js-only" aria-labelledby="home-activity-title"><h2 id="home-activity-title">أركان الأنشطة</h2><p>تُضاف البطاقات والمحاكاة هنا عند تجهيزها.</p><div class="activity-grid"><a class="activity-card grade-link" href="#/activities/cards"><span>ركن الأنشطة</span><strong>بطاقات المراجعة</strong><small>بطاقات تعليمية للمراجعة</small></a><a class="activity-card grade-link" href="#/activities/words"><span>ركن الأنشطة</span><strong>بطاقات الكلمات</strong><small>مفردات وأنشطة قصيرة</small></a><a class="activity-card grade-link" href="#/activities/simulations"><span>ركن الأنشطة</span><strong>المحاكاة</strong><small>تجارب وتطبيقات تفاعلية</small></a><a class="activity-card grade-link" href="#/activities/boards"><span>ركن الأنشطة</span><strong>لوحات المحادثة</strong><small>لوحة مصوّرة لكل وحدة إنجليزي</small></a></div></section>
+    <section class="home-group js-only" aria-labelledby="home-activity-title"><h2 id="home-activity-title">أركان الأنشطة</h2><p>تُضاف البطاقات والمحاكاة هنا عند تجهيزها.</p><div class="activity-grid"><a class="activity-card grade-link" href="#/activities/cards"><span>ركن الأنشطة</span><strong>بطاقات المراجعة</strong><small>بطاقات تعليمية للمراجعة</small></a><a class="activity-card grade-link" href="#/activities/words"><span>ركن الأنشطة</span><strong>بطاقات الكلمات</strong><small>مفردات وأنشطة قصيرة</small></a><a class="activity-card grade-link" href="#/activities/simulations"><span>ركن الأنشطة</span><strong>المحاكاة</strong><small>تجارب وتطبيقات تفاعلية</small></a><a class="activity-card grade-link" href="#/activities/boards"><span>ركن الأنشطة</span><strong>لوحات المحادثة — الإنجليزي</strong><small>لوحة مصوّرة لكل وحدة</small></a><a class="activity-card grade-link" href="#/activities/boards-ar"><span>ركن الأنشطة</span><strong>لوحات المحادثة — العربي</strong><small>لوحة مصوّرة لكل درس · لغتنا الجميلة</small></a></div></section>
   </div>
   <div id="library-view"><section id="mada-library" lang="ar" dir="rtl" aria-labelledby="mada-library-title">
   <div class="ml-hero">
@@ -511,7 +511,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const lessonResources = {video:'فيديو الشرح', summary:'ملخص الدرس', worksheet:'ورقة عمل للطباعة', game:'لعبة تفاعلية', quiz:'اختبار قصير', conversation:'لوحة المحادثة'};
   const data = JSON.parse(document.getElementById('mada-content').textContent);
   const unitsBySemester = data.curriculum;
-  const activitySections = {cards:'بطاقات المراجعة', words:'بطاقات الكلمات', boards:'لوحات المحادثة', simulations:'المحاكاة'};
+  const activitySections = {cards:'بطاقات المراجعة', words:'بطاقات الكلمات', boards:'لوحات المحادثة — الإنجليزي', 'boards-ar':'لوحات المحادثة — العربي', simulations:'المحاكاة'};
   const activitySubjects = {ar:'اللغة العربية', en:'اللغة الإنجليزية', science:'العلوم والحياة'};
   const main = document.getElementById('main');
   const home = document.getElementById('home-view');
@@ -664,6 +664,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     return article;
   }
+  function arabicBoards(grade) {
+    // Conversation boards from the Arabic books, one PDF per grade.
+    const base = '#/activities/boards-ar';
+    const crumbs = [['أنشطة مدى','#/activities']];
+    const packs = [
+      { grade:1, boards:33, file:'mada-ar-conversation-g1.pdf', note:'حروف الفصلين + ٥ دروس نصية' },
+      { grade:2, boards:30, file:'mada-ar-conversation-g2.pdf', note:'١٥ درسًا لكل فصل' },
+      { grade:3, boards:30, file:'mada-ar-conversation-g3.pdf', note:'١٥ درسًا لكل فصل' },
+      { grade:4, boards:30, file:'mada-ar-conversation-g4.pdf', note:'١٥ درسًا لكل فصل' }
+    ];
+    if (!grade) {
+      const article = box('لوحات المحادثة — العربي', crumbs);
+      article.append(el('p','لوحات محادثة مصوّرة لدروس كتاب لغتنا الجميلة (الصفوف ١–٤)، لوحة واحدة لكل درس، جاهزة للطباعة أو للعرض على الشاشة. اختر الصف.'));
+      article.classList.add('mada-review-tree');
+      entries(article, packs.map(p => ({ title:gradeName(p.grade) + ' — ' + p.boards + ' لوحة', url:base + '/' + p.grade, description:p.note })));
+      return article;
+    }
+    const pack = packs.find(p => String(p.grade) === String(grade));
+    crumbs.push(['لوحات المحادثة — العربي', base]);
+    const article = box('لوحات المحادثة — العربي: ' + gradeName(Number(grade)), crumbs);
+    article.classList.add('mada-review-tree');
+    article.append(el('p', 'اللغة العربية · لغتنا الجميلة · ' + pack.boards + ' لوحة مصوّرة، لوحة لكل درس، والملف الكامل في بطاقة واحدة.'));
+    entries(article, [{ title:'ملف الصف كامل — ' + pack.boards + ' لوحة', url:pack.file, description:'PDF جاهز للطباعة (A4) أو للعرض (A3)' }]);
+    for (const a of article.querySelectorAll('a.route-card')) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    return article;
+  }
   function wordLibrary(grade) {
     const base = '#/activities/words';
     const crumbs = [['أنشطة مدى','#/activities']];
@@ -715,6 +744,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (page === 'activities') {
       if (g === 'boards') {
         b=boardsLibrary(/^[1-4]$/.test(subject||'') && (data.activities.boards||[]).some(row => String(row.grade) === subject) ? subject : null);
+      } else if (g === 'boards-ar') {
+        b=arabicBoards(/^[1-4]$/.test(subject||'') ? subject : null);
       } else if (g === 'words') {
         b=wordLibrary(/^[1-4]$/.test(subject||'') && data.activities.words.some(row => String(row.grade) === subject) ? subject : null);
       } else if (g === 'cards' || g === 'simulations') {
