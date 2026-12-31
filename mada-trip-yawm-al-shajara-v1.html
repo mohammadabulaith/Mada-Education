@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>رحلة افتراضية: يوم الشجرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+ --leaf:#2e7d32;--leaf-d:#1b5e20;--olive:#7a9a3d;--sprout:#66bb6a;
+ --soil:#8d5a2b;--sand:#fdf6e3;--card:#fffdf4;--ink:#26331f;--muted:#5d6b52;
+ --rose:#e05260;--rose-d:#b03040;--sun:#f6b73c;--sky:#bfe6f5;
+ --radius:26px;--shadow:0 16px 40px rgba(27,60,25,.22);
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Naskh Arabic",serif;color:var(--ink);
+ background:
+  radial-gradient(900px 480px at 88% -8%,#d8f0c8 0,transparent 60%),
+  radial-gradient(760px 420px at 4% 0,#cdeef7 0,transparent 55%),
+  linear-gradient(180deg,#eaf7dc,#f7f3d8 55%,#f3e9c8);
+ min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.btn,.chip,.opt,.qtitle,.brand{font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--leaf-d);font-size:.98rem;margin-bottom:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--leaf-d);font-size:1.08rem}
+.progress{display:flex;align-items:center;gap:8px;font-family:"Baloo Bhaijaan 2";font-weight:700}
+.leaves{display:flex;gap:3px}
+.leaves span{width:13px;height:13px;border-radius:0 70% 0 70%;background:#c9ddb4;transform:rotate(45deg);display:inline-block}
+.leaves span.on{background:var(--leaf)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:2px solid #e3ecc9}
+.scene-art{display:block;width:100%;height:auto;background:var(--sky)}
+.pad{padding:22px 22px 26px}
+@media(max-width:560px){.pad{padding:18px 16px 22px}}
+.kicker{display:inline-block;background:#e8f5d8;color:var(--leaf-d);border:1.5px solid #b9d98f;border-radius:999px;padding:2px 14px;font-family:"Baloo Bhaijaan 2";font-weight:700;font-size:.94rem;margin-bottom:10px}
+.kicker.rose{background:#fde8ea;color:var(--rose-d);border-color:#f3b7bd}
+h1{margin:0 0 6px;font-size:clamp(2rem,7vw,3.2rem);line-height:1.3;color:var(--leaf-d)}
+h2{margin:0 0 8px;font-size:clamp(1.5rem,5.4vw,2.1rem);line-height:1.4;color:var(--leaf-d)}
+.sub{color:var(--muted);font-size:1.12rem;line-height:1.95;margin:0 0 14px}
+.story{font-size:clamp(1.28rem,4.6vw,1.55rem);line-height:2.2;margin:6px 0 4px;color:#2c3a24}
+.story b{color:var(--leaf-d)}
+.speech{background:#f1f8df;border:2px dashed var(--olive);border-radius:18px;padding:10px 16px;font-size:clamp(1.2rem,4.4vw,1.45rem);line-height:2.05;margin:12px 0}
+.moral{background:#fff3d6;border:2px solid #f0cf8a;border-radius:18px;padding:12px 16px;font-size:1.18rem;line-height:2.05;margin:14px 0}
+.moral b{color:#8a5a00}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:12px 26px;min-height:52px;font-size:1.15rem;font-weight:800;background:linear-gradient(180deg,var(--sprout),var(--leaf));color:#fff;box-shadow:0 6px 0 var(--leaf-d);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--leaf-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#eef6df;color:var(--leaf-d);box-shadow:0 6px 0 #c4dda4}
+.btn.rose{background:linear-gradient(180deg,#ef7d88,var(--rose));box-shadow:0 6px 0 var(--rose-d)}
+.btn.small{padding:8px 18px;min-height:44px;font-size:1rem}
+input.name{font-family:"Noto Naskh Arabic";font-size:1.2rem;padding:12px 16px;border-radius:16px;border:2px solid #b9d98f;background:#fff;width:min(340px,100%);min-height:52px;color:var(--ink)}
+label.namelab{font-family:"Baloo Bhaijaan 2";font-weight:700;display:block;margin:14px 0 6px;color:var(--leaf-d)}
+.qbox{margin-top:20px;background:#f4fae8;border:2px solid #d3e8b4;border-radius:20px;padding:16px}
+.qtitle{font-weight:800;font-size:1.22rem;color:var(--leaf-d);margin-bottom:12px;line-height:1.75}
+.opts{display:grid;gap:10px}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr 1fr}}
+.opt{appearance:none;cursor:pointer;text-align:center;background:#fff;border:2.5px solid #c4dda4;border-radius:16px;padding:14px 10px;min-height:58px;font-size:1.12rem;font-weight:700;color:var(--ink);line-height:1.75;font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",sans-serif;transition:border-color .15s,background .15s,transform .12s}
+.opt:hover{border-color:var(--olive)}
+.opt:active{transform:scale(.98)}
+.opt.good{background:#dcf2d2;border-color:var(--leaf);color:var(--leaf-d)}
+.opt.bad{background:#fde3e1;border-color:var(--rose);color:#8f2b24}
+.opt:disabled{cursor:default;opacity:.94}
+.feedback{margin-top:12px;font-size:1.15rem;line-height:2;border-radius:14px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#dcf2d2;color:var(--leaf-d)}
+.feedback.no{background:#fff0d9;color:#7a4a00}
+.dots{display:flex;justify-content:center;gap:7px;margin:16px 0 4px}
+.dots span{width:11px;height:11px;border-radius:50%;background:rgba(46,125,50,.25)}
+.dots span.on{background:var(--leaf);transform:scale(1.25)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.vcard{appearance:none;cursor:pointer;border:0;border-radius:18px;padding:0;background:transparent;perspective:700px;min-height:132px;font-family:inherit}
+.vinner{display:block;position:relative;width:100%;height:100%;min-height:132px;transition:transform .55s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;padding:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vfront{background:linear-gradient(160deg,#43a047,#1b5e20);color:#eaffd8}
+.vfront .w{font-size:1.7rem;font-weight:700;line-height:1.65}
+.vfront .hint{font-family:"Baloo Bhaijaan 2";font-size:.86rem;color:#c8e6b8}
+.vback{background:#fff3d6;border:2px solid var(--sun);color:#5a3d00;transform:rotateY(180deg);font-size:1.12rem;line-height:1.95}
+.scorebar{display:flex;align-items:center;gap:10px;font-family:"Baloo Bhaijaan 2";font-weight:800;color:var(--leaf-d);font-size:1.05rem}
+.scorebar .track{flex:1;height:14px;background:#e2efd0;border-radius:999px;overflow:hidden}
+.scorebar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--sprout));border-radius:999px;transition:width .4s}
+.cert{background:linear-gradient(160deg,#fffdf4,#eef7dc);border:4px double var(--olive);border-radius:22px;padding:28px 20px;text-align:center;margin-top:16px}
+.cert .seal{font-size:3rem;line-height:1}
+.cert h3{font-size:1.9rem;margin:6px 0;color:var(--leaf-d)}
+.cert .who{font-size:1.9rem;font-weight:700;color:#2c3a24;line-height:1.85}
+.cert p{font-size:1.18rem;line-height:2.05;margin:6px 0;color:#4a5a3e}
+.stars{font-size:1.7rem;letter-spacing:4px;color:var(--sun)}
+footer{color:#5d6b52;text-align:center;font-size:.98rem;line-height:1.95;margin-top:22px;padding:0 8px}
+footer b{color:var(--leaf-d)}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.sway{animation:sway 4.5s ease-in-out infinite;transform-origin:bottom center;transform-box:fill-box}
+.bob{animation:bob 3.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.spark{animation:twinkle 2.2s infinite}
+@media(prefers-reduced-motion:reduce){.sway,.bob,.spark{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="topbar">
+  <div class="brand"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="width:30px;height:30px;border-radius:50%;background:#f3e7c9;padding:2px;vertical-align:middle;margin-inline-end:6px;box-shadow:0 2px 6px rgba(0,0,0,.18)">مِنَصَّةُ مَدَى التَّعْلِيمِيَّةُ</div>
+  <div class="progress"><span id="progLabel">رِحْلَةٌ افْتِرَاضِيَّةٌ</span><div class="leaves" id="leaves" aria-hidden="true"></div></div>
+ </div>
+ <main class="card" id="app" aria-live="polite"></main>
+ <div class="dots" id="dots" aria-hidden="true"></div>
+ <footer>
+  <b>إعداد الأستاذ محمد أحمد أبو عرة</b> — CC BY-NC-ND 4.0<br>
+  لُغَتُنَا الْجَمِيلَةُ · الصَّفُّ الثَّالِثُ · الْفَصْلُ الثَّانِي · الدَّرْسُ الثَّانِي: يَوْمُ الشَّجَرَةِ (الِاسْتِمَاعُ: الْكَلِمَةُ الطَّيِّبَةُ · الْقِرَاءَةُ: يَوْمُ الشَّجَرَةِ)
+ </footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- رُسُومٌ أَصْلِيَّةٌ مَرْسُومَةٌ بِالْكُودِ ---------- */
+function skyGround(sunX){
+ return '<rect width="800" height="460" fill="#bfe6f5"/>'
+ +'<circle cx="'+sunX+'" cy="72" r="42" fill="#f6b73c"/><circle cx="'+sunX+'" cy="72" r="58" fill="#f6b73c" opacity=".25"/>'
+ +'<ellipse cx="150" cy="80" rx="72" ry="24" fill="#ffffff" opacity=".9"/><ellipse cx="205" cy="66" rx="48" ry="20" fill="#ffffff" opacity=".9"/>'
+ +'<ellipse cx="620" cy="60" rx="64" ry="21" fill="#ffffff" opacity=".85"/>'
+ +'<path d="M0 330 Q 200 285 420 325 T 800 315 V460 H0 Z" fill="#8fce6e"/>'
+ +'<path d="M0 385 Q 260 345 520 382 T 800 375 V460 H0 Z" fill="#5da84c"/>';
+}
+function oliveTree(x,y,s,fruits,label){
+ var f="",pts=[[-38,-118],[0,-140],[40,-112],[-18,-92],[24,-86],[0,-108],[-52,-88],[54,-90]];
+ if(fruits){for(var i=0;i<pts.length;i++){f+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="7" fill="#3d4d1f"/><circle cx="'+(pts[i][0]-2)+'" cy="'+(pts[i][1]-2)+'" r="2.4" fill="#a9c46a"/>';}}
+ var t=label?'<text x="0" y="34" text-anchor="middle" font-size="25" font-weight="700" fill="#1b5e20" font-family="Baloo Bhaijaan 2, sans-serif">'+label+'</text>':"";
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M-9 0 Q -4 -52 -16 -84 M9 0 Q 5 -50 18 -80 M0 0 L0 -88" stroke="#7a4a21" stroke-width="13" fill="none" stroke-linecap="round"/>'
+ +'<g class="sway"><ellipse cx="0" cy="-118" rx="78" ry="52" fill="#5d8a3c"/><ellipse cx="-48" cy="-96" rx="46" ry="34" fill="#6fa34a"/><ellipse cx="48" cy="-96" rx="46" ry="34" fill="#527d34"/><ellipse cx="0" cy="-140" rx="50" ry="34" fill="#7ab356"/>'+f+'</g>'
+ +t+'</g>';
+}
+function sapling(x,y,s){
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'
+ +'<path d="M0 0 L0 -52" stroke="#7a4a21" stroke-width="8" stroke-linecap="round"/>'
+ +'<g class="sway"><ellipse cx="-24" cy="-66" rx="26" ry="17" fill="#66bb6a" transform="rotate(-24 -24 -66)"/><ellipse cx="24" cy="-72" rx="26" ry="17" fill="#43a047" transform="rotate(24 24 -72)"/><ellipse cx="0" cy="-90" rx="22" ry="16" fill="#81c784"/></g></g>';
+}
+function roseBush(x,y,s,label){
+ var r="",pts=[[-42,-34],[0,-52],[42,-34],[-20,-18],[22,-16],[0,-30]];
+ for(var i=0;i<pts.length;i++){r+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="13" fill="#e05260"/><circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="6" fill="#f28b96"/><circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="2.6" fill="#b03040"/>';}
+ var t=label?'<text x="0" y="34" text-anchor="middle" font-size="25" font-weight="700" fill="#b03040" font-family="Baloo Bhaijaan 2, sans-serif">'+label+'</text>':"";
+ return '<g transform="translate('+x+','+y+') scale('+s+')"><ellipse cx="0" cy="-26" rx="66" ry="38" fill="#3e7d3a"/><ellipse cx="-34" cy="-14" rx="36" ry="24" fill="#4c9447"/><ellipse cx="34" cy="-14" rx="36" ry="24" fill="#35702f"/>'+r+t+'</g>';
+}
+function pot(x,y,s,kind){
+ var plant=kind==="rose"
+  ? '<ellipse cx="0" cy="-58" rx="30" ry="22" fill="#3e7d3a"/><circle cx="-14" cy="-66" r="10" fill="#e05260"/><circle cx="12" cy="-74" r="10" fill="#e05260"/><circle cx="0" cy="-52" r="9" fill="#f28b96"/>'
+  : '<path d="M0 -34 L0 -66" stroke="#7a4a21" stroke-width="6" stroke-linecap="round"/><ellipse cx="-16" cy="-76" rx="19" ry="12" fill="#66bb6a" transform="rotate(-24 -16 -76)"/><ellipse cx="16" cy="-82" rx="19" ry="12" fill="#43a047" transform="rotate(24 16 -82)"/>';
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'+plant+'<path d="M-30 -36 H30 L22 8 H-22 Z" fill="#c46a3a"/><rect x="-34" y="-46" width="68" height="13" rx="5" fill="#a8552a"/></g>';
+}
+function person(x,y,s,opt){
+ /* opt: skin, hair, shirt, pants, girl, crown, beard, arm: down|point|hold|wave */
+ var o=opt||{},skin=o.skin||"#f2c79b",hair=o.hair||"#4a2f1d",shirt=o.shirt||"#3d7bd6",pants=o.pants||"#5b4a8a";
+ var armR="",armL="";
+ if(o.arm==="point"){armR='<path d="M20 -92 L56 -108" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round"/><circle cx="58" cy="-109" r="8" fill="'+skin+'"/>';}
+ else if(o.arm==="hold"){armR='<path d="M20 -92 L44 -66" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round"/><circle cx="46" cy="-64" r="8" fill="'+skin+'"/>';}
+ else if(o.arm==="wave"){armR='<path d="M20 -94 L48 -128" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round"/><circle cx="50" cy="-131" r="8" fill="'+skin+'"/>';}
+ else{armR='<path d="M20 -92 L34 -58" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round"/><circle cx="35" cy="-55" r="8" fill="'+skin+'"/>';}
+ armL='<path d="M-20 -92 L-34 -58" stroke="'+shirt+'" stroke-width="15" stroke-linecap="round"/><circle cx="-35" cy="-55" r="8" fill="'+skin+'"/>';
+ var legs=o.girl
+  ? '<path d="M-24 -52 L24 -52 L34 -6 L-34 -6 Z" fill="'+pants+'"/><rect x="-17" y="-8" width="12" height="10" fill="'+skin+'"/><rect x="6" y="-8" width="12" height="10" fill="'+skin+'"/>'
+  : '<rect x="-19" y="-52" width="15" height="50" rx="6" fill="'+pants+'"/><rect x="5" y="-52" width="15" height="50" rx="6" fill="'+pants+'"/>';
+ var hairSvg=o.girl
+  ? '<path d="M-24 -128 Q -30 -84 -18 -78 L18 -78 Q 30 -84 24 -128 Q 0 -146 -24 -128Z" fill="'+hair+'"/>'
+  : '<path d="M-23 -124 Q 0 -148 23 -124 L23 -132 Q 0 -150 -23 -132Z" fill="'+hair+'"/>';
+ var crown=o.crown?'<path d="M-22 -136 L-22 -158 L-11 -144 L0 -162 L11 -144 L22 -158 L22 -136Z" fill="#f6b73c" stroke="#d99413" stroke-width="2"/><circle cx="0" cy="-146" r="4" fill="#e05260"/>':"";
+ var beard=o.beard?'<path d="M-17 -104 Q 0 -66 17 -104 Q 12 -86 0 -84 Q -12 -86 -17 -104Z" fill="#e8e4da"/>':"";
+ return '<g transform="translate('+x+','+y+') scale('+s+')">'+legs
+ +'<rect x="-24" y="-108" width="48" height="60" rx="14" fill="'+shirt+'"/>'+armL+armR
+ +(o.girl?hairSvg:"")+'<circle cx="0" cy="-124" r="23" fill="'+skin+'"/>'+(o.girl?"":hairSvg)+beard+crown
+ +'<circle cx="-8" cy="-124" r="2.6" fill="#26331f"/><circle cx="8" cy="-124" r="2.6" fill="#26331f"/>'
+ +'<path d="M-7 -112 Q 0 -106 7 -112" stroke="#26331f" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+}
+function coins(x,y){
+ return '<g class="bob"><circle cx="'+x+'" cy="'+y+'" r="17" fill="#f6b73c" stroke="#d99413" stroke-width="3"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#8a5a00">د</text>'
+ +'<circle cx="'+(x+30)+'" cy="'+(y+14)+'" r="14" fill="#f9cd6b" stroke="#d99413" stroke-width="3"/><text x="'+(x+30)+'" y="'+(y+20)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#8a5a00">د</text></g>';
+}
+function scene(kind){
+ var b=skyGround(kind==="cover"?690:110);
+ if(kind==="cover"){
+  b+=oliveTree(620,392,1.25,true,"زَيْتُونَةٌ")+roseBush(150,402,1.15,"وُرُودٌ")
+   +person(360,408,1.05,{shirt:"#3d7bd6",arm:"hold"})+pot(408,402,.9,"olive")
+   +person(478,408,1.0,{girl:true,shirt:"#e05260",pants:"#f28b96",hair:"#2e1c10",arm:"wave"});
+ }else if(kind==="king1"){
+  b+=sapling(430,398,1.5)
+   +person(300,405,1.1,{shirt:"#8a6d3b",pants:"#6b5433",hair:"#e8e4da",beard:true,arm:"hold"})
+   +person(585,405,1.15,{shirt:"#6c3fa0",pants:"#4a2c72",crown:true,arm:"point"})
+   +'<ellipse cx="430" cy="406" rx="66" ry="13" fill="#8d5a2b"/>';
+ }else if(kind==="king2"){
+  b+=oliveTree(650,395,1.15,false,"")
+   +person(320,405,1.1,{shirt:"#8a6d3b",pants:"#6b5433",hair:"#e8e4da",beard:true,arm:"wave"})
+   +person(520,405,1.15,{shirt:"#6c3fa0",pants:"#4a2c72",crown:true,arm:"hold"})
+   +coins(452,318);
+ }else if(kind==="king3"){
+  b+=oliveTree(180,395,1.2,true,"أَثْمَرَتْ!")
+   +person(430,405,1.1,{shirt:"#8a6d3b",pants:"#6b5433",hair:"#e8e4da",beard:true,arm:"point"})
+   +person(640,405,1.15,{shirt:"#6c3fa0",pants:"#4a2c72",crown:true,arm:"wave"})
+   +coins(520,300)+coins(560,352);
+ }else if(kind==="nursery"){
+  b+='<rect x="70" y="150" width="660" height="16" rx="8" fill="#8d5a2b"/><rect x="95" y="166" width="14" height="180" fill="#a8763e"/><rect x="690" y="166" width="14" height="180" fill="#a8763e"/>'
+   +pot(170,332,1.1,"olive")+pot(290,332,1.1,"rose")+pot(410,332,1.1,"olive")+pot(530,332,1.1,"rose")+pot(645,332,1.1,"olive")
+   +'<text x="400" y="128" text-anchor="middle" font-size="34" font-weight="800" fill="#1b5e20" font-family="Baloo Bhaijaan 2, sans-serif">الْمَشْتَلُ</text>';
+ }else if(kind==="plant"){
+  b+=sapling(215,400,1.35)+'<ellipse cx="215" cy="406" rx="60" ry="12" fill="#8d5a2b"/>'
+   +'<text x="215" y="452" text-anchor="middle" font-size="24" font-weight="700" fill="#1b5e20" font-family="Baloo Bhaijaan 2, sans-serif">فِي الْحَقْلِ</text>'
+   +roseBush(590,398,1.2,"فِي حَدِيقَةِ الْمَنْزِلِ")
+   +person(330,408,1.0,{shirt:"#3d7bd6",arm:"hold"})
+   +person(478,408,.95,{girl:true,shirt:"#e05260",pants:"#f28b96",hair:"#2e1c10",arm:"hold"});
+ }else if(kind==="harvest"){
+  b+=oliveTree(400,400,1.55,true,"بِضْعُ حَبَّاتٍ!")
+   +person(185,410,1.0,{shirt:"#3d7bd6",arm:"wave"})
+   +person(615,410,.95,{girl:true,shirt:"#e05260",pants:"#f28b96",hair:"#2e1c10",arm:"wave"})
+   +roseBush(95,412,.85,"")+roseBush(712,412,.85,"");
+ }
+ return '<svg class="scene-art" viewBox="0 0 800 460" role="img" aria-label="رَسْمَةٌ مِنْ دَرْسِ يَوْمِ الشَّجَرَةِ">'+b+'</svg>';
+}
+
+/* ---------- مُحْتَوَى الرِّحْلَةِ (صِيَاغَةٌ أَصْلِيَّةٌ عَلَى أَحْدَاثِ النَّصَّيْنِ) ---------- */
+var stations=[
+ {kind:"king1",tag:"الْمَحَطَّةُ ١ · نَصُّ الِاسْتِمَاعِ: الْكَلِمَةُ الطَّيِّبَةُ",title:"الْمَلِكُ وَالْحَكِيمُ",
+  html:'<p class="story">فِي يَوْمٍ مِنَ الْأَيَّامِ، مَرَّ <b>مَلِكٌ</b> بِرَجُلٍ <b>حَكِيمٍ</b> كَبِيرٍ فِي السِّنِّ، كَانَ يَغْرِسُ شَجَرَةَ زَيْتُونٍ صَغِيرَةً فِي الْأَرْضِ.</p>'
+  +'<div class="speech">قَالَ الْمَلِكُ مُتَعَجِّبًا: «لِمَاذَا تَغْرِسُ هَذِهِ الشَّجَرَةَ، وَهِيَ تَحْتَاجُ إِلَى سَنَوَاتٍ طَوِيلَةٍ حَتَّى تُثْمِرَ؟»</div>',
+  q:"مَاذَا كَانَ الْحَكِيمُ يَفْعَلُ عِنْدَمَا مَرَّ بِهِ الْمَلِكُ؟",
+  opts:["يَغْرِسُ شَجَرَةَ زَيْتُونٍ","يَقْطِفُ الزَّيْتُونَ","يَبْنِي بَيْتًا"],ans:0,
+  ok:"أَحْسَنْتَ! كَانَ الْحَكِيمُ يَغْرِسُ شَجَرَةَ زَيْتُونٍ رَغْمَ كِبَرِ سِنِّهِ.",
+  no:"تَذَكَّرْ بِدَايَةَ الْقِصَّةِ: كَانَ الْحَكِيمُ يَغْرِسُ شَجَرَةَ زَيْتُونٍ."},
+ {kind:"king2",tag:"الْمَحَطَّةُ ٢ · نَصُّ الِاسْتِمَاعِ: الْكَلِمَةُ الطَّيِّبَةُ",title:"غَرَسَ أَجْدَادُنَا فَأَكَلْنَا",
+  html:'<div class="speech">أَجَابَ الْحَكِيمُ بِهُدُوءٍ: «غَرَسَ أَجْدَادُنَا فَأَكَلْنَا، وَنَغْرِسُ الْيَوْمَ فَيَأْكُلُ أَحْفَادُنَا».</div>'
+  +'<p class="story">أَعْجَبَ الْمَلِكُ بِكَلَامِ الْحَكِيمِ الطَّيِّبِ، فَأَمَرَ أَنْ يُعْطُوهُ <b>مُكَافَأَةً</b>. أَخَذَهَا الْحَكِيمُ وَابْتَسَمَ، فَسَأَلَهُ الْمَلِكُ: «لِمَاذَا تَبْتَسِمُ؟»</p>',
+  q:"لِمَاذَا كَافَأَ الْمَلِكُ الْحَكِيمَ فِي الْمَرَّةِ الْأُولَى؟",
+  opts:["لِأَنَّهُ قَوِيٌّ","لِكَلَامِهِ الطَّيِّبِ الْحَكِيمِ","لِأَنَّهُ صَدِيقُهُ"],ans:1,
+  ok:"صَحِيحٌ! كَلِمَةُ الْحَكِيمِ الطَّيِّبَةُ أَعْجَبَتِ الْمَلِكَ فَكَافَأَهُ.",
+  no:"الْمَلِكُ أُعْجِبَ بِكَلَامِ الْحَكِيمِ الطَّيِّبِ، فَأَمَرَ لَهُ بِمُكَافَأَةٍ."},
+ {kind:"king3",tag:"الْمَحَطَّةُ ٣ · نَصُّ الِاسْتِمَاعِ: الْكَلِمَةُ الطَّيِّبَةُ",title:"شَجَرَتِي أَثْمَرَتِ الْآنَ!",
+  html:'<div class="speech">قَالَ الْحَكِيمُ: «شَجَرَةُ الزَّيْتُونِ تُثْمِرُ بَعْدَ عَشْرِ سِنِينَ، أَمَّا شَجَرَتِي فَقَدْ أَثْمَرَتِ الْآنَ!» فَضَحِكَ الْمَلِكُ وَأَعْطَاهُ جَائِزَةً أُخْرَى.</div>'
+  +'<p class="story">ابْتَسَمَ الْحَكِيمُ مَرَّةً أُخْرَى وَقَالَ: «الزَّيْتُونُ يُثْمِرُ مَرَّةً فِي السَّنَةِ، وَشَجَرَتِي أَثْمَرَتْ <b>مَرَّتَيْنِ</b>». كَافَأَهُ الْمَلِكُ مَرَّةً <b>ثَالِثَةً</b>، ثُمَّ غَادَرَ بِسُرْعَةٍ قَائِلًا: «لَوْ بَقِيتُ مَعَهُ حَتَّى الصَّبَاحِ لَانْتَهَتْ خَزَائِنُ الْمَالِ، وَكَلِمَاتُ الْحَكِيمِ لَا تَنْتَهِي!»</p>'
+  +'<div class="moral"><b>الْمَغْزَى:</b> الْكَلِمَةُ الطَّيِّبَةُ تُثْمِرُ فَوْرًا، وَمَنْ يَغْرِسُ الْيَوْمَ يَنْفَعُ نَفْسَهُ وَمَنْ بَعْدَهُ.</div>',
+  q:"كَمْ مَرَّةً كَافَأَ الْمَلِكُ الْحَكِيمَ؟",
+  opts:["مَرَّةً وَاحِدَةً","مَرَّتَيْنِ","ثَلَاثَ مَرَّاتٍ"],ans:2,
+  ok:"بَطَلٌ! كَافَأَهُ ثَلَاثَ مَرَّاتٍ، لِأَنَّ كُلَّ كَلِمَةٍ طَيِّبَةٍ كَانَتْ ثَمَرَةً جَدِيدَةً.",
+  no:"عُدَّ الْمُكَافَآتِ: الْأُولَى لِكَلَامِهِ، وَالثَّانِيَةُ لِأَنَّ شَجَرَتَهُ أَثْمَرَتِ الْآنَ، وَالثَّالِثَةُ لِأَنَّهَا أَثْمَرَتْ مَرَّتَيْنِ."},
+ {kind:"nursery",tag:"الْمَحَطَّةُ ٤ · نَصُّ الْقِرَاءَةِ: يَوْمُ الشَّجَرَةِ",title:"فِي الْمَشْتَلِ",
+  html:'<p class="story">ذَهَبَ <b>سَلِيمٌ</b> وَأُخْتُهُ <b>عَبِيرُ</b> بِصُحْبَةِ وَالِدَيْهِمَا إِلَى <b>الْمَشْتَلِ</b>، وَهُوَ الْمَكَانُ الَّذِي تَنْمُو فِيهِ النَّبَاتَاتُ الصَّغِيرَةُ.</p>'
+  +'<div class="speech">قَالَ الْأَبُ: «غَدًا الْخَامِسَ عَشَرَ مِنْ شَهْرِ كَانُونَ الثَّانِي، وَهُوَ يَوْمُ الشَّجَرَةِ. أُرِيدُ مِنْ كُلٍّ مِنْكُمَا أَنْ يَخْتَارَ شَتْلَةً يَزْرَعُهَا».</div>',
+  q:"مَتَى يَوْمُ الشَّجَرَةِ فِي النَّصِّ؟",
+  opts:["الْخَامِسَ عَشَرَ مِنْ كَانُونَ الثَّانِي","أَوَّلَ يَوْمٍ فِي السَّنَةِ","فِي مَوْسِمِ الْقِطَافِ"],ans:0,
+  ok:"أَحْسَنْتَ! يَوْمُ الشَّجَرَةِ هُوَ الْخَامِسَ عَشَرَ مِنْ كَانُونَ الثَّانِي (١٥).",
+  no:"قَالَ الْأَبُ: غَدًا الْخَامِسَ عَشَرَ مِنْ كَانُونَ الثَّانِي يَوْمُ الشَّجَرَةِ."},
+ {kind:"plant",tag:"الْمَحَطَّةُ ٥ · نَصُّ الْقِرَاءَةِ: يَوْمُ الشَّجَرَةِ",title:"زَيْتُونَةٌ وَوُرُودٌ",
+  html:'<p class="story">اخْتَارَ سَلِيمٌ <b>شَتْلَةَ زَيْتُونٍ</b>، أَمَّا عَبِيرُ فَقَالَتْ: «سَأَخْتَارُ <b>وُرُودًا</b>». وَفِي يَوْمِ الشَّجَرَةِ زَرَعَ سَلِيمٌ الزَّيْتُونَةَ فِي <b>الْحَقْلِ</b>، وَزَرَعَتْ عَبِيرُ الْوُرُودَ فِي <b>حَدِيقَةِ الْمَنْزِلِ</b>.</p>',
+  q:"أَيْنَ زَرَعَتْ عَبِيرُ الْوُرُودَ؟",
+  opts:["فِي الْحَقْلِ","فِي الْمَشْتَلِ","فِي حَدِيقَةِ الْمَنْزِلِ"],ans:2,
+  ok:"صَحِيحٌ! عَبِيرُ زَرَعَتِ الْوُرُودَ فِي حَدِيقَةِ الْمَنْزِلِ، وَسَلِيمٌ زَرَعَ الزَّيْتُونَةَ فِي الْحَقْلِ.",
+  no:"تَذَكَّرْ: سَلِيمٌ فِي الْحَقْلِ، وَعَبِيرُ فِي حَدِيقَةِ الْمَنْزِلِ."},
+ {kind:"harvest",tag:"الْمَحَطَّةُ ٦ · نَصُّ الْقِرَاءَةِ: يَوْمُ الشَّجَرَةِ",title:"فِي مَوْسِمِ الْقِطَافِ",
+  html:'<p class="story">اعْتَنَتْ عَبِيرُ بِوُرُودِهَا فَكَبِرَتْ وَأَزْهَرَتْ، وَاعْتَنَى سَلِيمٌ بِشَتْلَةِ الزَّيْتُونِ يَسْقِيهَا وَيُتَابِعُ نُمُوَّهَا بِصَبْرٍ.</p>'
+  +'<p class="story">وَفِي <b>مَوْسِمِ الْقِطَافِ</b> أَسْرَعَ سَلِيمٌ إِلَى زَيْتُونَتِهِ، وَبَيْنَمَا كَانَ يُقَلِّبُ أَغْصَانَهَا الصَّغِيرَةَ بِلُطْفٍ صَاحَ فَرِحًا:</p>'
+  +'<div class="speech">«أُمِّي، أَبِي، عَبِيرُ، انْظُرُوا! زَيْتُونَتِي أَثْمَرَتْ، وَعَلَيْهَا بِضْعُ حَبَّاتٍ!»</div>'
+  +'<div class="moral"><b>الْمَغْزَى:</b> مَنْ يَزْرَعُ وَيَعْتَنِي وَيَصْبِرُ، يَفْرَحُ بِثَمَرَةِ عَمَلِهِ.</div>',
+  q:"لِمَاذَا فَرِحَ سَلِيمٌ فِي مَوْسِمِ الْقِطَافِ؟",
+  opts:["لِأَنَّ الْوُرُودَ أَزْهَرَتْ","لِأَنَّ زَيْتُونَتَهُ أَثْمَرَتْ بِضْعَ حَبَّاتٍ","لِأَنَّهُ ذَهَبَ إِلَى الْمَشْتَلِ"],ans:1,
+  ok:"رَائِعٌ! فَرِحَ لِأَنَّ زَيْتُونَتَهُ الصَّغِيرَةَ أَثْمَرَتْ بِضْعَ حَبَّاتٍ بَعْدَ عِنَايَةٍ وَصَبْرٍ.",
+  no:"فَرِحَ سَلِيمٌ لِأَنَّ زَيْتُونَتَهُ أَثْمَرَتْ، وَوَجَدَ عَلَيْهَا بِضْعَ حَبَّاتٍ."}
+];
+
+var vocab=[
+ ["الْمَشْتَلُ","مَكَانٌ تَنْمُو فِيهِ النَّبَاتَاتُ الصَّغِيرَةُ قَبْلَ زِرَاعَتِهَا"],
+ ["الشَّتْلَةُ","نَبَاتٌ صَغِيرٌ جَاهِزٌ لِلْغَرْسِ فِي الْأَرْضِ"],
+ ["يَغْرِسُ","يَضَعُ الشَّتْلَةَ فِي التُّرْبَةِ لِتَنْمُوَ"],
+ ["مُكَافَأَةٌ","جَائِزَةٌ تُعْطَى تَقْدِيرًا لِعَمَلٍ أَوْ كَلَامٍ طَيِّبٍ"],
+ ["أَثْمَرَتْ","أَعْطَتْ ثِمَارًا بَعْدَ نُمُوِّهَا"],
+ ["الْقِطَافُ","جَمْعُ الثِّمَارِ النَّاضِجَةِ مِنَ الشَّجَرَةِ"],
+ ["أَغْصَانٌ","فُرُوعُ الشَّجَرَةِ الَّتِي تَحْمِلُ الْأَوْرَاقَ وَالثِّمَارَ"],
+ ["بِضْعُ","عَدَدٌ قَلِيلٌ، مِنْ ثَلَاثَةٍ إِلَى تِسْعَةٍ تَقْرِيبًا"]
+];
+
+var quiz=[
+ {q:"مَا عُنْوَانُ نَصِّ الِاسْتِمَاعِ فِي هَذَا الدَّرْسِ؟",opts:["الْكَلِمَةُ الطَّيِّبَةُ","يَوْمُ الشَّجَرَةِ","فِي الْمَشْتَلِ"],ans:0},
+ {q:"مَاذَا قَالَ الْحَكِيمُ لِلْمَلِكِ؟",opts:["لَنْ أَزْرَعَ بَعْدَ الْيَوْمِ","غَرَسَ أَجْدَادُنَا فَأَكَلْنَا، وَنَغْرِسُ فَيَأْكُلُ أَحْفَادُنَا","الشَّجَرَةُ لَا فَائِدَةَ مِنْهَا"],ans:1},
+ {q:"لِمَاذَا غَادَرَ الْمَلِكُ الْمَكَانَ بِسُرْعَةٍ؟",opts:["لِأَنَّهُ تَعِبَ مِنَ الْمَشْيِ","لِأَنَّ الْحَكِيمَ غَضِبَ مِنْهُ","لِأَنَّ كَلِمَاتِ الْحَكِيمِ لَا تَنْتَهِي وَخَزَائِنَ الْمَالِ سَتَنْتَهِي"],ans:2},
+ {q:"مَعَ مَنْ ذَهَبَ سَلِيمٌ وَعَبِيرُ إِلَى الْمَشْتَلِ؟",opts:["بِصُحْبَةِ وَالِدَيْهِمَا","مَعَ الْمُعَلِّمَةِ","وَحْدَهُمَا"],ans:0},
+ {q:"مَاذَا اخْتَارَ سَلِيمٌ لِيَزْرَعَهُ؟",opts:["وُرُودًا","شَتْلَةَ زَيْتُونٍ","شَجَرَةَ تِينٍ"],ans:1},
+ {q:"مَا الدَّرْسُ الَّذِي نَتَعَلَّمُهُ مِنَ النَّصَّيْنِ؟",opts:["نَزْرَعُ وَنَعْتَنِي بِصَبْرٍ، وَكَلِمَتُنَا الطَّيِّبَةُ تُثْمِرُ","نَقْطَعُ الْأَشْجَارَ بِسُرْعَةٍ","لَا نَهْتَمُّ بِالنَّبَاتَاتِ"],ans:0}
+];
+
+/* ---------- حَالَةُ الرِّحْلَةِ ---------- */
+var TOTAL=stations.length+3; /* غِلَاف + مَحَطَّات + مُفْرَدَات + اخْتِبَار + شَهَادَة */
+var step=-1, studentName="", stationDone={}, quizPick={}, quizDone=false;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function speak(text){
+ try{
+  if(!("speechSynthesis" in window))return;
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g," "));
+  u.lang="ar-SA";u.rate=.92;
+  var vs=window.speechSynthesis.getVoices();
+  for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.indexOf("ar")===0){u.voice=vs[i];break;}}
+  window.speechSynthesis.speak(u);
+ }catch(e){}
+}
+function chrome(){
+ var labels=["رِحْلَةٌ افْتِرَاضِيَّةٌ"];
+ stations.forEach(function(s,i){labels.push("الْمَحَطَّةُ "+["١","٢","٣","٤","٥","٦"][i]+" مِنْ ٦");});
+ labels.push("كَلِمَاتِي الْجَدِيدَةُ");labels.push("اخْتِبَارُ الْبَطَلِ");labels.push("شَهَادَتِي");
+ $("progLabel").textContent=labels[step+1];
+ var lv="",dt="";
+ for(var i=0;i<TOTAL;i++){
+  lv+='<span class="'+(i<=step+1?"on":"")+'"></span>';
+  dt+='<span class="'+(i===step+1?"on":"")+'"></span>';
+ }
+ $("leaves").innerHTML=lv;$("dots").innerHTML=dt;
+}
+function navBtns(backLabel,nextLabel,nextId,nextDisabled){
+ return '<div class="nav"><button class="btn ghost small" id="backBtn">'+backLabel+'</button>'
+ +'<button class="btn" id="'+nextId+'"'+(nextDisabled?" disabled":"")+'>'+nextLabel+'</button></div>';
+}
+function bindNav(nextFn){
+ var b=$("backBtn");if(b)b.onclick=function(){step--;render();window.scrollTo(0,0);};
+ var n=$("nextBtn");if(n)n.onclick=function(){nextFn();window.scrollTo(0,0);};
+}
+function optBtns(opts,prefix){
+ return '<div class="opts">'+opts.map(function(o,i){
+  return '<button class="opt" data-i="'+i+'" id="'+prefix+i+'">'+o+'</button>';
+ }).join("")+'</div>';
+}
+
+function renderCover(){
+ $("app").innerHTML=scene("cover")
+ +'<div class="pad"><span class="kicker">لُغَتُنَا الْجَمِيلَةُ · الصَّفُّ الثَّالِثُ · الْفَصْلُ الثَّانِي · الدَّرْسُ الثَّانِي</span>'
+ +'<h1>يَوْمُ الشَّجَرَةِ</h1>'
+ +'<p class="sub">أَهْلًا بِكَ يَا بَطَلُ فِي رِحْلَتِنَا الِافْتِرَاضِيَّةِ! سَنَبْدَأُ بِنَصِّ الِاسْتِمَاعِ <b>«الْكَلِمَةُ الطَّيِّبَةُ»</b> مَعَ الْمَلِكِ وَالْحَكِيمِ، ثُمَّ نَنْتَقِلُ إِلَى نَصِّ الْقِرَاءَةِ <b>«يَوْمُ الشَّجَرَةِ»</b> مَعَ سَلِيمٍ وَعَبِيرَ مِنَ الْمَشْتَلِ إِلَى مَوْسِمِ الْقِطَافِ. فِي كُلِّ مَحَطَّةٍ سُؤَالٌ، وَفِي النِّهَايَةِ مُفْرَدَاتٌ وَاخْتِبَارٌ وَشَهَادَةٌ بِاسْمِكَ.</p>'
+ +'<label class="namelab" for="nameIn">اِكْتُبِ اسْمَكَ يَا بَطَلُ:</label>'
+ +'<input class="name" id="nameIn" type="text" placeholder="اِسْمِي..." value="'+esc(studentName)+'" autocomplete="off">'
+ +'<div class="row"><button class="btn" id="startBtn">هَيَّا نَبْدَأُ الرِّحْلَةَ</button>'
+ +'<button class="btn ghost small" id="hearBtn">اِسْتَمِعْ إِلَى الْمُقَدِّمَةِ</button></div></div>';
+ $("startBtn").onclick=function(){
+  studentName=$("nameIn").value.trim();
+  step=0;render();window.scrollTo(0,0);
+ };
+ $("hearBtn").onclick=function(){
+  speak("يَوْمُ الشَّجَرَةِ. أَهْلًا بِكَ يَا بَطَلُ فِي رِحْلَتِنَا الِافْتِرَاضِيَّةِ. سَنَبْدَأُ بِنَصِّ الِاسْتِمَاعِ الْكَلِمَةُ الطَّيِّبَةُ، ثُمَّ نَنْتَقِلُ إِلَى نَصِّ الْقِرَاءَةِ يَوْمُ الشَّجَرَةِ مَعَ سَلِيمٍ وَعَبِيرَ.");
+ };
+}
+
+function renderStation(i){
+ var s=stations[i],done=stationDone[i]!==undefined;
+ $("app").innerHTML=scene(s.kind)
+ +'<div class="pad"><span class="kicker'+(i>=3?" rose":"")+'">'+s.tag+'</span>'
+ +'<h2>'+s.title+'</h2>'+s.html
+ +'<div class="row"><button class="btn ghost small" id="hearBtn">اِسْتَمِعْ إِلَى هَذِهِ الْمَحَطَّةِ</button></div>'
+ +'<div class="qbox"><div class="qtitle">'+s.q+'</div>'+optBtns(s.opts,"so")
+ +'<div class="feedback" id="fb"></div></div>'
+ +navBtns("السَّابِقُ",i===stations.length-1?"إِلَى كَلِمَاتِي الْجَدِيدَةِ":"الْمَحَطَّةُ التَّالِيَةُ","nextBtn",!done)
+ +'</div>';
+ $("hearBtn").onclick=function(){speak(s.title+". "+s.html);};
+ function mark(pick){
+  s.opts.forEach(function(o,j){
+   var b=$("so"+j);b.disabled=true;
+   if(j===s.ans)b.classList.add("good");
+   else if(j===pick)b.classList.add("bad");
+  });
+  var fb=$("fb");
+  fb.className="feedback show "+(pick===s.ans?"ok":"no");
+  fb.textContent=(pick===s.ans?"":"لَيْسَتِ الْإِجَابَةَ الصَّحِيحَةَ. ")+(pick===s.ans?s.ok:s.no);
+  $("nextBtn").disabled=false;
+ }
+ s.opts.forEach(function(o,j){
+  $("so"+j).onclick=function(){stationDone[i]=j;mark(j);};
+ });
+ if(done)mark(stationDone[i]);
+ bindNav(function(){step++;render();});
+}
+
+function renderVocab(){
+ $("app").innerHTML='<div class="pad"><span class="kicker">كَلِمَاتِي الْجَدِيدَةُ</span>'
+ +'<h2>اِقْلِبِ الْبِطَاقَةَ لِتَعْرِفَ الْمَعْنَى</h2>'
+ +'<p class="sub">هَذِهِ كَلِمَاتٌ مِنْ نَصَّيِ الِاسْتِمَاعِ وَالْقِرَاءَةِ. اِضْغَطْ كُلَّ بِطَاقَةٍ لِتَقْلِبَهَا وَتَقْرَأَ مَعْنَاهَا، ثُمَّ حَاوِلْ أَنْ تَضَعَ كُلَّ كَلِمَةٍ فِي جُمْلَةٍ مِنْ عِنْدِكَ.</p>'
+ +'<div class="vocab-grid">'+vocab.map(function(v,i){
+   return '<button class="vcard" id="vc'+i+'" aria-label="'+v[0]+'"><span class="vinner">'
+   +'<span class="vface vfront"><span class="w">'+v[0]+'</span><span class="hint">اِضْغَطْ لِتَعْرِفَ الْمَعْنَى</span></span>'
+   +'<span class="vface vback">'+v[1]+'</span></span></button>';
+  }).join("")+'</div>'
+ +navBtns("السَّابِقُ","إِلَى اخْتِبَارِ الْبَطَلِ","nextBtn",false)+'</div>';
+ vocab.forEach(function(v,i){
+  $("vc"+i).onclick=function(){this.classList.toggle("flip");speak(v[0]+": "+v[1]);};
+ });
+ bindNav(function(){step++;render();});
+}
+
+function quizScore(){
+ var n=0;quiz.forEach(function(q,i){if(quizPick[i]===q.ans)n++;});return n;
+}
+function renderQuiz(){
+ var answered=Object.keys(quizPick).length;
+ $("app").innerHTML='<div class="pad"><span class="kicker rose">اخْتِبَارُ الْبَطَلِ</span>'
+ +'<h2>مَاذَا تَذَكَّرْتَ مِنَ الرِّحْلَةِ؟</h2>'
+ +'<div class="scorebar"><span>نِقَاطِي: <span id="scoreNum">'+["٠","١","٢","٣","٤","٥","٦"][quizScore()]+'</span> مِنْ ٦</span>'
+ +'<div class="track"><div class="fill" id="scoreFill" style="width:'+(quizScore()/6*100)+'%"></div></div></div>'
+ +quiz.map(function(q,qi){
+   return '<div class="qbox"><div class="qtitle">'+["١","٢","٣","٤","٥","٦"][qi]+" ـ "+q.q+'</div>'
+   +optBtns(q.opts,"q"+qi+"o")+'<div class="feedback" id="qfb'+qi+'"></div></div>';
+  }).join("")
+ +navBtns("السَّابِقُ","إِلَى شَهَادَتِي","nextBtn",answered<quiz.length)+'</div>';
+ quiz.forEach(function(q,qi){
+  function mark(pick){
+   q.opts.forEach(function(o,j){
+    var b=$("q"+qi+"o"+j);b.disabled=true;
+    if(j===q.ans)b.classList.add("good");
+    else if(j===pick)b.classList.add("bad");
+   });
+   var fb=$("qfb"+qi);
+   fb.className="feedback show "+(pick===q.ans?"ok":"no");
+   fb.textContent=pick===q.ans?"إِجَابَةٌ صَحِيحَةٌ، أَحْسَنْتَ يَا بَطَلُ!":"الْإِجَابَةُ الصَّحِيحَةُ مُظَلَّلَةٌ بِالْأَخْضَرِ، تَذَكَّرْهَا جَيِّدًا.";
+  }
+  q.opts.forEach(function(o,j){
+   $("q"+qi+"o"+j).onclick=function(){
+    quizPick[qi]=j;mark(j);
+    $("scoreNum").textContent=["٠","١","٢","٣","٤","٥","٦"][quizScore()];
+    $("scoreFill").style.width=(quizScore()/6*100)+"%";
+    if(Object.keys(quizPick).length===quiz.length)$("nextBtn").disabled=false;
+   };
+  });
+  if(quizPick[qi]!==undefined)mark(quizPick[qi]);
+ });
+ bindNav(function(){step++;render();});
+}
+
+function starsFor(n){return n>=6?"★★★":n>=4?"★★☆":n>=2?"★☆☆":"☆☆☆";}
+function renderCert(){
+ var n=quizScore(),name=studentName||"بَطَلُ يَوْمِ الشَّجَرَةِ";
+ $("app").innerHTML=scene("harvest")
+ +'<div class="pad"><span class="kicker">نِهَايَةُ الرِّحْلَةِ</span>'
+ +'<h2>أَحْسَنْتَ يَا بَطَلُ!</h2>'
+ +'<p class="sub">أَكْمَلْتَ رِحْلَةَ «يَوْمِ الشَّجَرَةِ»: اسْتَمَعْتَ إِلَى «الْكَلِمَةِ الطَّيِّبَةِ»، وَقَرَأْتَ قِصَّةَ سَلِيمٍ وَعَبِيرَ، وَتَعَلَّمْتَ كَلِمَاتٍ جَدِيدَةً. نَتِيجَتُكَ فِي الِاخْتِبَارِ: <b>'+["٠","١","٢","٣","٤","٥","٦"][n]+' مِنْ ٦</b>.</p>'
+ +'<div class="cert"><div class="seal">🌿</div><h3>شَهَادَةُ بَطَلِ يَوْمِ الشَّجَرَةِ</h3>'
+ +'<p>تُقَدَّمُ هَذِهِ الشَّهَادَةُ إِلَى الْبَطَلِ</p><div class="who">'+esc(name)+'</div>'
+ +'<div class="stars">'+starsFor(n)+'</div>'
+ +'<p>لِإِتْمَامِهِ رِحْلَةَ دَرْسِ «يَوْمِ الشَّجَرَةِ» فِي لُغَتِنَا الْجَمِيلَةِ، الصَّفِّ الثَّالِثِ، الْفَصْلِ الثَّانِي،<br>وَتَعَلُّمِهِ أَنَّ الْكَلِمَةَ الطَّيِّبَةَ تُثْمِرُ، وَأَنَّ مَنْ يَزْرَعُ وَيَعْتَنِي بِصَبْرٍ يَفْرَحُ بِالثَّمَرَةِ.</p>'
+ +'<p>مِنَصَّةُ مَدَى التَّعْلِيمِيَّةُ · إعداد الأستاذ محمد أحمد أبو عرة</p></div>'
+ +'<div class="row"><button class="btn" id="dlBtn">حَمِّلْ شَهَادَتِي صُورَةً</button>'
+ +'<button class="btn ghost" id="againBtn">أُعِيدُ الرِّحْلَةَ مِنْ جَدِيدٍ</button></div>'
+ +navBtns("السَّابِقُ","اِنْتَهَتِ الرِّحْلَةُ","nextBtn",true)+'</div>';
+ $("againBtn").onclick=function(){
+  step=-1;stationDone={};quizPick={};render();window.scrollTo(0,0);
+ };
+ $("dlBtn").onclick=function(){downloadCert(name,n);};
+ bindNav(function(){});
+}
+function downloadCert(name,n){
+ var c=document.createElement("canvas");c.width=1200;c.height=850;
+ var x=c.getContext("2d");
+ x.fillStyle="#fffdf4";x.fillRect(0,0,1200,850);
+ x.strokeStyle="#7a9a3d";x.lineWidth=10;x.strokeRect(28,28,1144,794);
+ x.strokeStyle="#f6b73c";x.lineWidth=3;x.strokeRect(52,52,1096,746);
+ x.textAlign="center";x.direction="rtl";
+ x.fillStyle="#1b5e20";x.font="800 58px 'Baloo Bhaijaan 2', sans-serif";
+ x.fillText("شَهَادَةُ بَطَلِ يَوْمِ الشَّجَرَةِ",600,150);
+ x.font="34px 'Noto Naskh Arabic', serif";x.fillStyle="#4a5a3e";
+ x.fillText("تُقَدَّمُ هَذِهِ الشَّهَادَةُ إِلَى الْبَطَلِ",600,225);
+ x.font="700 64px 'Noto Naskh Arabic', serif";x.fillStyle="#26331f";
+ x.fillText(name,600,330);
+ x.font="52px sans-serif";x.fillStyle="#f6b73c";
+ x.fillText(starsFor(n),600,420);
+ x.font="34px 'Noto Naskh Arabic', serif";x.fillStyle="#4a5a3e";
+ x.fillText("لِإِتْمَامِهِ رِحْلَةَ دَرْسِ «يَوْمِ الشَّجَرَةِ» فِي لُغَتِنَا الْجَمِيلَةِ",600,500);
+ x.fillText("الصَّفِّ الثَّالِثِ · الْفَصْلِ الثَّانِي · نَتِيجَةُ الِاخْتِبَارِ: "+["٠","١","٢","٣","٤","٥","٦"][n]+" مِنْ ٦",600,560);
+ x.fillText("الْكَلِمَةُ الطَّيِّبَةُ تُثْمِرُ، وَمَنْ يَزْرَعُ بِصَبْرٍ يَفْرَحُ بِالثَّمَرَةِ",600,630);
+ x.font="30px 'Noto Naskh Arabic', serif";x.fillStyle="#1b5e20";
+ x.fillText("مِنَصَّةُ مَدَى التَّعْلِيمِيَّةُ · إعداد الأستاذ محمد أحمد أبو عرة",600,740);
+ var a=document.createElement("a");
+ a.download="شهادة-يوم-الشجرة.png";a.href=c.toDataURL("image/png");a.click();
+}
+
+function render(){
+ chrome();
+ if(step===-1)renderCover();
+ else if(step<stations.length)renderStation(step);
+ else if(step===stations.length)renderVocab();
+ else if(step===stations.length+1)renderQuiz();
+ else renderCert();
+}
+render();
+</script>
+</body>
+</html>
