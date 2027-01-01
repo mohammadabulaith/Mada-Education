@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلسلة الألعاب التعليمية - الرياضيات للصف الثاني</title>
+    <!-- Tailwind CSS CDN -->
+<!-- Google Fonts: Cairo & Tajawal -->
+
+<!-- FontAwesome icons -->
+
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        palestine: {
+                            red: '#EE2A35',
+                            green: '#007A3D',
+                            black: '#000000',
+                            gold: '#FFD700',
+                        },
+                        brand: {
+                            purple: '#6C5CE7',
+                            pink: '#FD79A8',
+                            blue: '#0984E3',
+                            yellow: '#FDCB6E',
+                            teal: '#00CEC9',
+                            mint: '#55E6C1'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f6f8fd 0%, #e1eec7 100%);
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-bounce {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-bounce:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+        .btn-bounce:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .pulse-slow {
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Custom Confetti Effect Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .badge-glow {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+    </style>
+
+<style id="mada-offline-css">
+*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote{margin:0;font-size:inherit;font-weight:inherit}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent}
+button{cursor:pointer}
+img,svg,canvas,video{max-width:100%;height:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:inherit}
+.fa-solid,.fa-regular,.fa-brands{font-style:normal;display:inline-block;line-height:1}
+@keyframes madaBounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+@keyframes madaPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes madaSpin{to{transform:rotate(360deg)}}
+@keyframes madaPing{75%,100%{transform:scale(2);opacity:0}}
+@keyframes madaFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html,body{overflow-x:hidden;max-width:100%}
+div,section,header,footer,main,article,aside,nav{min-width:0}
+button{min-height:44px}
+.mada-credit{text-align:center;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.9;
+ background:rgba(0,0,0,.08);color:inherit;position:relative;z-index:5}
+@media(max-width:640px){
+ .wheel-container{width:min(320px,86vw)!important;height:auto!important;aspect-ratio:1}
+ .board{grid-template-columns:1fr!important}
+ h1{overflow-wrap:break-word}
+}
+
+.-rotate-1{rotate:-1deg}
+.-translate-y-1\/2{--tw-ty:-50.0000%;translate:var(--tw-tx,0) var(--tw-ty,0)}
+.absolute{position:absolute}
+.animate-bounce{animation:madaBounce 1s infinite}
+.animate-fade-in{animation:madaFadeIn .5s ease both}
+.backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bg-amber-100{background-color:#fef3c7}
+.bg-amber-50{background-color:#fffbeb}
+.bg-amber-500{background-color:#f59e0b}
+.bg-blue-500{background-color:#3b82f6}
+.bg-brand-purple{background-color:#6C5CE7}
+.bg-brand-purple\/10{background-color:rgba(108,92,231,0.1)}
+.bg-emerald-500{background-color:#10b981}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-gray-100{background-color:#f3f4f6}
+.bg-gray-200{background-color:#e5e7eb}
+.bg-green-100{background-color:#dcfce7}
+.bg-indigo-100{background-color:#e0e7ff}
+.bg-indigo-50{background-color:#eef2ff}
+.bg-indigo-50\/50{background-color:rgba(238,242,255,0.5)}
+.bg-indigo-600{background-color:#4f46e5}
+.bg-pink-600{background-color:#db2777}
+.bg-purple-50{background-color:#faf5ff}
+.bg-red-100{background-color:#fee2e2}
+.bg-white{background-color:#ffffff}
+.bg-white\/20{background-color:rgba(255,255,255,0.2)}
+.bg-white\/80{background-color:rgba(255,255,255,0.8)}
+.bg-white\/95{background-color:rgba(255,255,255,0.95)}
+.block{display:block}
+.border{border-width:1px;border-style:solid}
+.border-2{border-width:2px;border-style:solid}
+.border-4{border-width:4px;border-style:solid}
+.border-amber-200{border-color:#fde68a}
+.border-amber-400{border-color:#fbbf24}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-b-4{border-bottom-width:4px;border-bottom-style:solid}
+.border-brand-purple{border-color:#6C5CE7}
+.border-brand-purple\/20{border-color:rgba(108,92,231,0.2)}
+.border-brand-purple\/40{border-color:rgba(108,92,231,0.4)}
+.border-dashed{border-style:dashed}
+.border-gray-100{border-color:#f3f4f6}
+.border-gray-800{border-color:#1f2937}
+.border-indigo-100{border-color:#e0e7ff}
+.border-indigo-200{border-color:#c7d2fe}
+.border-r-8{border-right-width:8px;border-right-style:solid}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-white\/30{border-color:rgba(255,255,255,0.3)}
+.decoration-wavy{text-decoration-style:wavy}
+.decoration-white{text-decoration-color:#ffffff}
+.drop-shadow-md{filter:drop-shadow(0 4px 3px rgba(0,0,0,.07))}
+.duration-500{transition-duration:500ms}
+.fa-arrow-left::before{content:"⬅"}
+.fa-arrow-right::before{content:"➡"}
+.fa-graduation-cap::before{content:"🎓"}
+.fa-grid-2::before{content:"▦"}
+.fa-house::before{content:"🏠"}
+.fa-play::before{content:"▶️"}
+.fa-rotate-right::before{content:"↻"}
+.fa-school::before{content:"🏫"}
+.fa-star::before{content:"⭐"}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-grow{flex-grow:1}
+.flex-wrap{flex-wrap:wrap}
+.focus\:border-brand-purple:focus{border-color:#6C5CE7}
+.focus\:ring-4:focus{box-shadow:0 0 0 4px var(--tw-ring,rgba(59,130,246,.5))}
+.focus\:ring-brand-purple\/20:focus{--tw-ring:rgba(108,92,231,0.2)}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-semibold{font-weight:600}
+.from-amber-400{--tw-from:#fbbf24}
+.from-blue-50{--tw-from:#eff6ff}
+.from-brand-purple{--tw-from:#6C5CE7}
+.from-green-500{--tw-from:#22c55e}
+.from-indigo-50{--tw-from:#eef2ff}
+.from-indigo-500{--tw-from:#6366f1}
+.from-purple-600{--tw-from:#9333ea}
+.gap-1{gap:0.25rem}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1.0rem}
+.gap-6{gap:1.5rem}
+.gap-8{gap:2.0rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h-12{height:3.0rem}
+.h-16{height:4.0rem}
+.h-3{height:0.75rem}
+.h-full{height:100%}
+.hidden{display:none}
+.hover\:bg-amber-600:hover{background-color:#d97706}
+.hover\:bg-brand-purple\/5:hover{background-color:rgba(108,92,231,0.05)}
+.hover\:bg-gray-200:hover{background-color:#e5e7eb}
+.hover\:bg-indigo-100:hover{background-color:#e0e7ff}
+.hover\:bg-purple-700:hover{background-color:#7e22ce}
+.hover\:bg-red-200:hover{background-color:#fecaca}
+.hover\:border-brand-purple:hover{border-color:#6C5CE7}
+.hover\:from-green-600:hover{--tw-from:#16a34a}
+.hover\:from-purple-700:hover{--tw-from:#7e22ce}
+.hover\:shadow-md:hover{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.hover\:text-indigo-800:hover{color:#3730a3}
+.hover\:to-emerald-700:hover{--tw-to:#047857}
+.hover\:to-indigo-700:hover{--tw-to:#4338ca}
+.hover\:to-pink-600:hover{--tw-to:#db2777}
+.inline-block{display:inline-block}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.leading-snug{line-height:1.375}
+.left-4{left:1.0rem}
+@media(min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.max-w-2xl{max-width:42rem}
+.max-w-5xl{max-width:64rem}
+.max-w-6xl{max-width:72rem}
+.max-w-md{max-width:28rem}
+.max-w-xs{max-width:20rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1.0rem}
+.mb-6{margin-bottom:1.5rem}
+@media(min-width:768px){.md\:flex-row{flex-direction:row}}
+@media(min-width:768px){.md\:p-10{padding:2.5rem}}
+@media(min-width:768px){.md\:p-8{padding:2.0rem}}
+@media(min-width:768px){.md\:text-2xl{font-size:1.5rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-3xl{font-size:1.875rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-4xl{font-size:2.25rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-base{font-size:1rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-right{text-align:right}}
+.min-h-\[140px\]{min-height:140px}
+.min-h-screen{min-height:100vh}
+.min-w-\[150px\]{min-width:150px}
+.min-w-\[160px\]{min-width:160px}
+.ml-0\.5{margin-left:0.125rem}
+.ml-1{margin-left:0.25rem}
+.mr-2{margin-right:0.5rem}
+.mt-2{margin-top:0.5rem}
+.mt-3{margin-top:0.75rem}
+.mt-4{margin-top:1.0rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+.my-4{margin-top:1.0rem;margin-bottom:1.0rem}
+.my-6{margin-top:1.5rem;margin-bottom:1.5rem}
+.opacity-90{opacity:0.9}
+.outline-none{outline:2px solid transparent;outline-offset:2px}
+.overflow-hidden{overflow:hidden}
+.overflow-x-hidden{overflow-x:hidden}
+.p-1\.5{padding:0.375rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1.0rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-1{padding-bottom:0.25rem}
+.pb-2{padding-bottom:0.5rem}
+.pl-12{padding-left:3.0rem}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.pt-4{padding-top:1.0rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2.0rem;padding-right:2.0rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-4{padding-top:1.0rem;padding-bottom:1.0rem}
+.py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+.relative{position:relative}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-md{border-radius:.375rem}
+.rounded-xl{border-radius:.75rem}
+.shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1)}
+.shadow-inner{box-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+@media(min-width:640px){.sm\:flex-row{flex-direction:row}}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.space-y-3>*+*{margin-top:0.75rem}
+.space-y-4>*+*{margin-top:1.0rem}
+.space-y-6>*+*{margin-top:1.5rem}
+.space-y-8>*+*{margin-top:2.0rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:1.35}
+.text-3xl{font-size:1.875rem;line-height:1.35}
+.text-4xl{font-size:2.25rem;line-height:1.35}
+.text-5xl{font-size:3rem;line-height:1.35}
+.text-6xl{font-size:3.75rem;line-height:1.35}
+.text-\[11px\]{font-size:11px}
+.text-amber-400{color:#fbbf24}
+.text-amber-500{color:#f59e0b}
+.text-amber-600{color:#d97706}
+.text-amber-700{color:#b45309}
+.text-amber-800{color:#92400e}
+.text-base{font-size:1rem;line-height:1.35}
+.text-brand-purple{color:#6C5CE7}
+.text-center{text-align:center}
+.text-gray-300{color:#d1d5db}
+.text-gray-400{color:#9ca3af}
+.text-gray-500{color:#6b7280}
+.text-gray-600{color:#4b5563}
+.text-gray-700{color:#374151}
+.text-gray-800{color:#1f2937}
+.text-gray-900{color:#111827}
+.text-green-600{color:#16a34a}
+.text-green-700{color:#15803d}
+.text-indigo-500{color:#6366f1}
+.text-indigo-600{color:#4f46e5}
+.text-indigo-700{color:#4338ca}
+.text-indigo-900{color:#312e81}
+.text-lg{font-size:1.125rem;line-height:1.35}
+.text-red-500{color:#ef4444}
+.text-red-600{color:#dc2626}
+.text-right{text-align:right}
+.text-sm{font-size:.875rem;line-height:1.35}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.35}
+.text-xs{font-size:.75rem;line-height:1.35}
+.to-brand-pink{--tw-to:#FD79A8}
+.to-emerald-600{--tw-to:#059669}
+.to-indigo-50{--tw-to:#eef2ff}
+.to-indigo-600{--tw-to:#4f46e5}
+.to-pink-500{--tw-to:#ec4899}
+.to-purple-50{--tw-to:#faf5ff}
+.top-0{top:0.0rem}
+.top-1\/2{top:50.0000%}
+.tracking-wide{letter-spacing:0.025em}
+.tracking-wider{letter-spacing:0.05em}
+.tracking-widest{letter-spacing:0.1em}
+.transition{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.underline{text-decoration-line:underline}
+.uppercase{text-transform:uppercase}
+.via-orange-400{--tw-via:#fb923c}
+.via-purple-500{--tw-via:#a855f7}
+.w-12{width:3.0rem}
+.w-16{width:4.0rem}
+.w-full{width:100%}
+.z-10{z-index:10}
+.z-30{z-index:30}
+.z-40{z-index:40}</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen relative overflow-x-hidden">
+<!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="bg-white/80 backdrop-blur-md border-b-4 border-brand-purple sticky top-0 z-40 px-4 py-3 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-purple to-brand-pink flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                    🧮
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black text-brand-purple tracking-wide">
+                        رياضيات المبدعين للصغار
+                    </h1>
+                    <p class="text-xs font-bold text-gray-500">الصف الثاني الأساسي - فلسطين 🇵🇸</p>
+                </div>
+            </div>
+
+            <!-- Student Profile / Top Info -->
+            <div id="nav-student-info" class="hidden flex items-center gap-3 bg-brand-purple/10 px-4 py-2 rounded-2xl border border-brand-purple/20">
+                <span class="text-2xl">👦</span>
+                <div>
+                    <span id="display-student-name" class="font-bold text-brand-purple text-base"></span>
+                    <div class="text-xs text-amber-600 font-bold flex items-center gap-1">
+                        <i class="mada-icon mada-ic-star text-amber-400"></i>
+                        <span id="total-stars-count">٠ نجوم</span>
+                    </div>
+                </div>
+                <button onclick="logoutStudent()" class="text-xs bg-red-100 hover:bg-red-200 text-red-600 font-bold py-1 px-3 rounded-lg transition mr-2">
+                    تغيير الاسم
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- STEP 1: LOGIN / WELCOME SCREEN -->
+        <section id="screen-welcome" class="glass-card rounded-3xl p-6 md:p-10 text-center max-w-2xl mx-auto my-4 transition-all">
+            <div class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 mb-4 animate-bounce">
+                <i class="mada-icon mada-ic-graduation-cap text-5xl"></i>
+            </div>
+            
+            <h2 class="text-2xl md:text-4xl font-black text-gray-800 mb-2 leading-snug">
+                أهلاً بكم في سلسلة الألعاب التعليمية التفاعلية
+            </h2>
+            <p class="text-gray-600 font-bold mb-6 text-sm md:text-base">
+                رحلة ممتعة وشيقة لتعلم مادة الرياضيات للصف الثاني الأساسي
+            </p>
+
+            <!-- Teacher Info Box -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-6 text-right shadow-inner">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-3xl">👨‍🏫</span>
+                    <div>
+                        <h3 class="font-black text-indigo-900 text-base">إعداد وتصميم المعلم:</h3>
+                        <p class="font-bold text-indigo-700 text-lg">أ. محمد أحمد أبو عره</p>
+                    </div>
+                </div>
+                <p class="text-xs font-semibold text-gray-600 border-t border-indigo-100 pt-2">
+                    <i class="mada-icon mada-ic-school text-indigo-500 ml-1"></i> مديرية التربية والتعليم / طوباس - فلسطين
+                </p>
+                <div class="mt-2 text-[11px] font-bold text-gray-500 flex items-center gap-1 bg-white/80 p-1.5 rounded-lg inline-block border">
+                    <span>رخصة الاستخدام:</span>
+                    <span class="text-brand-purple font-black">CC BY-NC-ND (مشاع إبداعي)</span>
+                </div>
+            </div>
+
+            <!-- Name Input Form -->
+            <form id="form-start" onsubmit="handleStart(event)" class="space-y-4">
+                <div class="text-right">
+                    <label for="input-student-name" class="block font-black text-gray-700 mb-1 text-sm">
+                        اكتب اسمك الثلاثي لتبدأ اللعب والتحدي: <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="input-student-name" required placeholder="مثال: أحمد محمود علي" 
+                            class="w-full px-5 py-4 text-lg font-bold rounded-2xl border-2 border-brand-purple/40 focus:border-brand-purple focus:ring-4 focus:ring-brand-purple/20 transition outline-none pl-12">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl">✏️</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-purple to-brand-pink hover:from-purple-700 hover:to-pink-600 text-white font-black text-xl py-4 rounded-2xl shadow-xl btn-bounce flex items-center justify-center gap-3">
+                    <span>ابدأ رحلة التعلم واللعب</span>
+                    <i class="mada-icon mada-ic-arrow-left"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- STEP 2: DASHBOARD / LESSON SELECTION HUB -->
+        <section id="screen-dashboard" class="hidden transition-all space-y-6">
+            
+            <!-- Banner Greeting -->
+            <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="z-10 text-center md:text-right">
+                    <span class="bg-white/20 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">
+                        منهاج دولة فلسطين
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-black mb-1">
+                        مرحباً بك يا بطل الرياضيات: <span id="dash-student-name" class="underline decoration-wavy decoration-white"></span>! 🌟
+                    </h2>
+                    <p class="text-sm font-bold opacity-90">اختر الدرس واللعبة وابدأ بجمع النجوم والتفوق!</p>
+                </div>
+                <div class="z-10 bg-white/20 backdrop-blur-md rounded-2xl p-4 text-center border border-white/30 min-w-[160px]">
+                    <div class="text-xs font-bold opacity-90">إجمالي التقدم</div>
+                    <div id="overall-progress-text" class="text-3xl font-black my-1">٠ / ١٠</div>
+                    <div class="text-xs font-semibold">دروس مكتملة</div>
+                </div>
+            </div>
+
+            <!-- Lessons Grid Categories -->
+            <div id="lessons-container" class="space-y-8">
+                <!-- Dynamically generated units and lesson cards -->
+            </div>
+        </section>
+
+        <!-- STEP 3: GAME / LESSON ARENA -->
+        <section id="screen-game" class="hidden transition-all">
+            
+            <!-- Game Top Header Bar -->
+            <div class="glass-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3 border-b-4 border-brand-purple">
+                <button onclick="backToDashboard()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-4 py-2 rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="mada-icon mada-ic-house"></i>
+                    <span>الرئيسية</span>
+                </button>
+
+                <div class="text-center flex-1">
+                    <div id="game-lesson-unit" class="text-xs font-black text-brand-purple">الوحدة الأولى</div>
+                    <h2 id="game-lesson-title" class="text-lg md:text-2xl font-black text-gray-800">عنوان الدرس التفاعلي</h2>
+                </div>
+
+                <div class="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
+                    <span class="text-xl">⭐️</span>
+                    <span id="game-score-display" class="font-black text-amber-700 text-lg">النقاط: ٠</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-6 md:p-8 relative">
+                
+                <!-- Progress & Level Bar -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center text-sm font-black text-gray-600 mb-2">
+                        <span id="question-number-badge" class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">
+                            السؤال 💡 (١ من ١٠)
+                        </span>
+                        <span id="difficulty-badge" class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+                            المستوى الأول 🌱
+                        </span>
+                    </div>
+                    <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+                        <div id="game-progress-bar" class="bg-gradient-to-r from-brand-purple to-brand-pink h-full transition-all duration-500" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Interactive Large Title Banner -->
+                <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white rounded-2xl p-4 mb-6 text-center shadow-lg transform -rotate-1">
+                    <h2 id="interactive-lesson-banner" class="text-xl md:text-3xl font-black drop-shadow-md">
+                        عنوان الدرس التفاعلي الكبير
+                    </h2>
+                </div>
+
+                <!-- Main Question Display -->
+                <div class="text-center my-6">
+                    <div id="question-text" class="text-xl md:text-2xl font-black text-gray-800 mb-4 leading-relaxed">
+                        نص السؤال هنا...
+                    </div>
+
+                    <!-- Question Visual Graphic (SVG / Abacus / Shapes / Illustration) -->
+                    <div id="question-visual-box" class="my-6 min-h-[140px] flex items-center justify-center bg-indigo-50/50 rounded-2xl p-4 border-2 border-dashed border-indigo-200">
+                        <!-- Dynamic SVG or Graphic inserted here -->
+                    </div>
+                </div>
+
+                <!-- Multiple Choice Options -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                    <!-- Dynamic option buttons -->
+                </div>
+
+                <!-- Hint Button & Box -->
+                <div class="mt-4 border-t pt-4 flex flex-col items-center">
+                    <button id="btn-show-hint" onclick="toggleHint()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-xl transition flex items-center gap-2">
+                        <span>💡 تحتاج مساعدة؟ اضغط لإظهار التلميح</span>
+                    </button>
+                    <div id="hint-box" class="hidden mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-sm font-bold text-center max-w-md animate-fade-in">
+                        <!-- Hint text -->
+                    </div>
+                </div>
+
+                <!-- Feedback Banner Modal Overlay -->
+                <div id="feedback-modal" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center justify-center text-center z-30 transition-all">
+                    <div id="feedback-icon" class="text-6xl mb-3 animate-bounce">
+                        🎉
+                    </div>
+                    <h3 id="feedback-title" class="text-2xl md:text-3xl font-black mb-2">إجابة رائعة!</h3>
+                    <p id="feedback-message" class="text-gray-700 font-bold text-base max-w-md mb-6 leading-relaxed">
+                        التغذية الراجعة...
+                    </p>
+                    <button id="btn-next-question" onclick="nextQuestion()" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-black text-lg px-8 py-3 rounded-2xl shadow-lg btn-bounce flex items-center gap-2">
+                        <span>السؤال التالي</span>
+                        <i class="mada-icon mada-ic-arrow-left"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STEP 4: LESSON EVALUATION / RESULTS SCREEN -->
+        <section id="screen-result" class="hidden glass-card rounded-3xl p-6 md:p-10 text-center max-w-2xl mx-auto my-4 transition-all">
+            
+            <div class="text-6xl mb-4">🏆</div>
+            <h2 class="text-2xl md:text-3xl font-black text-gray-800 mb-2">
+                مبارك النجاح والإنجاز المتميز!
+            </h2>
+            <p class="text-gray-600 font-bold mb-6">
+                البطل/ة: <span id="result-student-name" class="text-brand-purple font-black"></span>
+            </p>
+
+            <!-- Star Rating Display -->
+            <div id="result-stars-box" class="flex justify-center items-center gap-3 text-4xl text-amber-400 mb-6">
+                <!-- Stars rendered via JS -->
+            </div>
+
+            <!-- Score Summary Card -->
+            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 border-2 border-indigo-100 mb-6 space-y-3">
+                <div class="flex justify-between items-center text-base font-bold border-b pb-2">
+                    <span class="text-gray-600">الدرس:</span>
+                    <span id="result-lesson-name" class="text-gray-900 font-black"></span>
+                </div>
+                <div class="flex justify-between items-center text-base font-bold border-b pb-2">
+                    <span class="text-gray-600">الإجابات الصحيحة:</span>
+                    <span id="result-correct-count" class="text-green-600 font-black"></span>
+                </div>
+                <div class="flex justify-between items-center text-base font-bold">
+                    <span class="text-gray-600">التقييم النهائـي:</span>
+                    <span id="result-badge-text" class="text-brand-purple font-black">ممتاز جداً 🌟</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="retryCurrentLesson()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-black py-3 rounded-2xl shadow-md btn-bounce flex items-center justify-center gap-2">
+                    <i class="mada-icon mada-ic-rotate-right"></i>
+                    <span>إعادة اللعبة</span>
+                </button>
+                <button onclick="backToDashboard()" class="flex-1 bg-brand-purple hover:bg-purple-700 text-white font-black py-3 rounded-2xl shadow-md btn-bounce flex items-center justify-center gap-2">
+                    <i class="mada-icon mada-ic-grid-2"></i>
+                    <span>قائمة الدروس</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white/80 border-t py-4 px-4 text-center text-xs font-bold text-gray-600">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                جميع الحقوق محفوظة © ٢٠٢٦ | إعداد المعلم: <span class="text-brand-purple font-black">محمد أحمد أبو عره</span> - مديرية التربية والتعليم / طوباس
+            </div>
+            <div class="bg-gray-100 px-2.5 py-1 rounded-md text-[11px] border">
+                رخصة المادة: <strong class="text-gray-800">CC BY-NC-ND 4.0</strong>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        /* ===================================================
+           HELPER UTILITIES: EASTERN ARABIC NUMERALS & AUDIO
+           =================================================== */
+        const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        
+        function toArabicDigits(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[0-9]/g, function (w) {
+                return ARABIC_DIGITS[+w];
+            });
+        }
+
+        // Web Audio API Sound Effects (Synthesizer Tones)
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSound(type) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    // Cheerful High Pitch Chime
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3); // A5
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'wrong') {
+                    // Soft Low Tone
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                    osc.frequency.exponentialRampToValueAtTime(146.83, audioCtx.currentTime + 0.4); // D3
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+                } else if (type === 'win') {
+                    // Fanfare flourish
+                    const now = audioCtx.currentTime;
+                    const freqs = [523.25, 659.25, 783.99, 1046.50];
+                    freqs.forEach((f, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(f, now + i * 0.1);
+                        g.gain.setValueAtTime(0.15, now + i * 0.1);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.3);
+                        o.start(now + i * 0.1);
+                        o.stop(now + i * 0.1 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        /* ===================================================
+           CURRICULUM DATA: UNITS, LESSONS & 10 QUESTIONS EACH
+           =================================================== */
+        const UNITS_DATA = [
+            {
+                unitId: "unit1",
+                unitTitle: "الوحدة الأولى: الأعداد ضمن ٩٩",
+                lessons: [
+                    {
+                        id: "u1_l1",
+                        title: "الدرس الأول: المقارنة بين عددين ضمن ٩٩",
+                        bannerText: "🔍 لَعِبَةُ المَقَارَنَةِ بَيْنَ الأَعْدَادِ 🔍",
+                        questions: [
+                            {
+                                question: "قَارِنْ بَيْنَ العَدَدَيْنِ ٧٠ و ٦٥ ثُمَّ اخْتَرْ الإِشَارَةَ المُنَاسِبَةَ:",
+                                visualType: "comparison_boxes",
+                                num1: 70, num2: 65,
+                                options: [">", "<", "="],
+                                correctIndex: 0,
+                                hint: "قَارِنْ بَيْنَ مَنْزِلَةِ العَشَرَاتِ أَوَّلاً (٧ عَشَرَاتٍ أُكْبَرُ مِنْ ٦ عَشَرَاتٍ).",
+                                feedback: "أَحْسَنْتَ! ٧٠ أَكْبَرُ مِنْ ٦٥ لِأَنَّ ٧ عَشَرَاتٍ أَكْبَرُ مِنْ ٦ عَشَرَاتٍ."
+                            },
+                            {
+                                question: "أيُّ العَدَدَيْنِ أُصْغَرُ: ٣٢ أمْ ٢٩؟",
+                                visualType: "two_numbers",
+                                num1: 32, num2: 29,
+                                options: ["٣٢", "٢٩", "مُتَسَاوِيَانِ"],
+                                correctIndex: 1,
+                                hint: "انْظُرْ إلى مَنْزِلَةِ العَشَرَاتِ: ٢ عَشَرَاتٍ أُصْغَرُ مِنْ ٣ عَشَرَاتٍ.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! العَدَدُ ٢٩ هُوَ الأَصْغَرُ."
+                            },
+                            {
+                                question: "اخْتَرْ الإِشَارَةَ الصَّحِيحَةَ: ٤٣ ... ٤٧",
+                                visualType: "comparison_boxes",
+                                num1: 43, num2: 47,
+                                options: ["<", ">", "="],
+                                correctIndex: 0,
+                                hint: "العَشَرَاتُ مُتَسَاوِيَةٌ (٤)، لِذَلِكَ نُقَارِنُ الآحَادَ (٣ أصْغَرُ مِنْ ٧).",
+                                feedback: "رَائِعٌ! ٤٣ أُصْغَرُ مِنْ ٤٧."
+                            },
+                            {
+                                question: "يُبيِّنُ المِعْدَادُ عَدَدَيْنِ، أيُّ جُمْلَةِ مَقَارَنَةٍ صَحِيحَةٍ؟",
+                                visualType: "abacus_compare",
+                                val1: 54, val2: 54,
+                                options: ["٥٤ > ٥٤", "٥٤ < ٥٤", "٥٤ = ٥٤"],
+                                correctIndex: 2,
+                                hint: "العَدَدَانِ مُتَسَاوِيَانِ تَمَاماً فِي الآحَادِ وَالعَشَرَاتِ.",
+                                feedback: "مُمْتَازٌ! ٥٤ يُسَاوِي ٥٤."
+                            },
+                            {
+                                question: "اخْتَرْ العَدَدَ الأكْبَرَ مِنْ بَيْنِ الأَعْدَادِ التَّالِيَةِ: ٣٨ ، ٨٠ ، ٧٧",
+                                visualType: "number_cards",
+                                cards: [38, 80, 77],
+                                options: ["٣٨", "٨٠", "٧٧"],
+                                correctIndex: 1,
+                                hint: "العَدَدُ ٨٠ يَحْتَوِي عَلَى ٨ عَشَرَاتٍ وَهُوَ الأَكْبَرُ.",
+                                feedback: "بَطَلٌ! ٨٠ هُوَ العَدَدُ الأَكْبَرُ."
+                            },
+                            {
+                                question: "اخْتَرْ العَدَدَ الأصْغَرَ مِنْ بَيْنِ الأَعْدَادِ: ٤٢ ، ٣٠ ، ٥٠",
+                                visualType: "number_cards",
+                                cards: [42, 30, 50],
+                                options: ["٣٠", "٤٢", "٥٠"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ ٣٠ يَحْتَوِي عَلَى ٣ عَشَرَاتٍ وَهُوَ الأَصْغَرُ.",
+                                feedback: "أَحْسَنْتَ! ٣٠ هُوَ العَدَدُ الأَصْغَرُ."
+                            },
+                            {
+                                question: "مَا هِيَ الإِشَارَةُ المُنَاسِبَةُ لِلْمُقَارَنَةِ: ٦ عَشَرَاتٍ وَ ٢ آحَادٍ ... ٦٢",
+                                visualType: "text_compare",
+                                expr1: "٦٢", expr2: "٦٢",
+                                options: ["=", ">", "<"],
+                                correctIndex: 0,
+                                hint: "٦ عَشَرَاتٍ وَ ٢ آحَادٍ تُسَاوِي ٦٢.",
+                                feedback: "إِجَابَةٌ دَقِيقَةٌ! المِقْدَارَانِ مُتَسَاوِيَانِ."
+                            },
+                            {
+                                question: "اشْتَرَى مَحْمُودٌ لُعْبَةً بِـ ٥٨ قِرْشاً، وَاشْتَرَى خَالِدٌ لُعْبَةً بِـ ٦٣ قِرْشاً. أَيُّهُمَا دَفَعَ أكْثَرَ؟",
+                                visualType: "story_kids",
+                                options: ["خَالِدٌ", "مَحْمُودٌ", "كِلاَهُمَا دَفَعَا نَفْسَ المَبْلَغِ"],
+                                correctIndex: 0,
+                                hint: "٦٣ قِرْشاً أُكْبَرُ مِنْ ٥٨ قِرْشاً.",
+                                feedback: "أَحْسَنْتَ! خَالِدٌ دَفَعَ ٦٣ قِرْشاً وَهُوَ الأَكْثَرُ."
+                            },
+                            {
+                                question: "مَا هِيَ الإِشَارَةُ المُنَاسِبَةُ: ٣ آحَادٍ وَ ٤ عَشَرَاتٍ ... ٤٣",
+                                visualType: "text_compare",
+                                expr1: "٤٣", expr2: "٤٣",
+                                options: ["=", ">", "<"],
+                                correctIndex: 0,
+                                hint: "٣ آحَادٍ وَ ٤ عَشَرَاتٍ تُكْوِّنُ العَدَدَ ٤٣.",
+                                feedback: "رَائِعٌ جداً! الإِشَارَةُ الصَّحِيحَةُ هِيَ (=)."
+                            },
+                            {
+                                question: "أَيُّ الجُمَلِ التَّالِيَةِ صَحِيحَةٌ؟",
+                                visualType: "multi_statements",
+                                options: ["٩١ > ٩٤", "٩٤ > ٩١", "٩١ = ٩٤"],
+                                correctIndex: 1,
+                                hint: "الآحَادُ ٤ أكْبَرُ مِنْ ١ عِنْدَ تَسَاوِي العَشَرَاتِ.",
+                                feedback: "مُمْتَازٌ! ٩٤ أكْبَرُ مِنْ ٩١."
+                            }
+                        ]
+                    },
+                    {
+                        id: "u1_l2",
+                        title: "الدرس الثاني: ترتيب الأعداد والعدد السابق والتالي",
+                        bannerText: "🚀 قَاطِرَةُ الأَعْدَادِ وَالتَّرْتِيبِ 🚀",
+                        questions: [
+                            {
+                                question: "مَا هُوَ العَدَدُ السَّابِقُ لِلْعَدَدِ ٣٨؟",
+                                visualType: "prev_next_box",
+                                target: 38, type: "prev",
+                                options: ["٣٧", "٣٩", "٣٦"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ السَّابِقُ يَقِلُّ بِمِقْدَارِ 🌟 واحِدٍ عَنِ العَدَدِ.",
+                                feedback: "أَحْسَنْتَ! العَدَدُ السَّابِقُ لِلْعَدَدِ ٣٨ هُوَ ٣٧."
+                            },
+                            {
+                                question: "مَا هُوَ العَدَدُ التَّالِي لِلْعَدَدِ ٣٨؟",
+                                visualType: "prev_next_box",
+                                target: 38, type: "next",
+                                options: ["٣٩", "٣٧", "٤٠"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ التَّالِي يَزِيدُ بِمِقْدَارِ 🌟 واحِدٍ عَنِ العَدَدِ.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! العَدَدُ التَّالِي لِلْعَدَدِ ٣٨ هُوَ ٣٩."
+                            },
+                            {
+                                question: "أَكْمِلْ العَدَّ التَّصَاعُدِيَّ: ٣٠ ، ٣١ ، ٣٢ ، ...",
+                                visualType: "sequence",
+                                seq: ["٣٠", "٣١", "٣٢", "؟"],
+                                options: ["٣٣", "٣٤", "٢٩"],
+                                correctIndex: 0,
+                                hint: "نَزِيدُ وَاحِداً فِي كُلِّ مَرَّةٍ.",
+                                feedback: "رَائِعٌ! العَدَدُ النَّاقِصُ هُوَ ٣٣."
+                            },
+                            {
+                                question: "أَكْمِلْ العَدَّ التَّنَازُلِيَّ: ٨٠ ، ٧٩ ، ٧٨ ، ...",
+                                visualType: "sequence",
+                                seq: ["٨٠", "٧٩", "٧٨", "؟"],
+                                options: ["٧٧", "٧٦", "٨١"],
+                                correctIndex: 0,
+                                hint: "نَنْتَقِلُ لِلْأَصْغَرِ بِمِقْدَارِ واحِدٍ.",
+                                feedback: "مُمْتَازٌ! العَدَدُ النَّاقِصُ هُوَ ٧٧."
+                            },
+                            {
+                                question: "رَتِّبْ الأَعْدَادَ التَّالِيَةَ تَصَاعُدِيّاً (مِنَ الأَصْغَرِ إلى الأَكْبَرِ): ٢٥ ، ١٨ ، ٤٧",
+                                visualType: "order_cards",
+                                cards: [25, 18, 47],
+                                options: ["١٨ ، ٢٥ ، ٤٧", "٤٧ ، ٢٥ ، ١٨", "٢٥ ، ١٨ ، ٤٧"],
+                                correctIndex: 0,
+                                hint: "ابْدَأْ بِالعَدَدِ الَّذِي لَهُ أَقَلُّ عَشَرَاتٍ (١٨).",
+                                feedback: "أَحْسَنْتَ جِدّاً! التَّرْتِيبُ التَّصَاعُدِيُّ الصَّحِيحُ: ١٨ ، ٢٥ ، ٤٧."
+                            },
+                            {
+                                question: "رَتِّبْ الأَعْدَادَ تَ نَازُلِيّاً (مِنَ الأَكْبَرِ إلى الأَصْغَرِ): ٦٩ ، ٧٨ ، ٣٦",
+                                visualType: "order_cards",
+                                cards: [69, 78, 36],
+                                options: ["٧٨ ، ٦٩ ، ٣٦", "٣٦ ، ٦٩ ، ٧٨", "٦٩ ، ٧٨ ، ٣٦"],
+                                correctIndex: 0,
+                                hint: "ابْدَأْ بِالعَدَدِ الأَكْبَرِ (٧٨).",
+                                feedback: "رَائِعٌ! التَّرْتِيبُ التَّنَازُلِيُّ هُوَ: ٧٨ ، ٦٩ ، ٣٦."
+                            },
+                            {
+                                question: "ثَمَنُ الكِتَابِ ٤٧ قِرْشاً، مَا هُوَ العَدَدُ التَّالِي لِثَمَنِ الكِتَابِ؟",
+                                visualType: "price_tag",
+                                val: 47,
+                                options: ["٤٨", "٤٦", "٥٠"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ التَّالِي لِـ ٤٧ هُوَ ٤٧ + ١.",
+                                feedback: "إِجَابَةٌ بَاهِرَةٌ! العَدَدُ التَّالِي هُوَ ٤٨."
+                            },
+                            {
+                                question: "مَا هُوَ العَدَدُ السَّابِقُ لِلْعَدَدِ ٩٠؟",
+                                visualType: "prev_next_box",
+                                target: 90, type: "prev",
+                                options: ["٨٩", "٩١", "٨٠"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ الَّذِي يَسْبِقُ ٩٠ مُبَاشَرَةً هُوَ ٨٩.",
+                                feedback: "مُمْتَازٌ! العَدَدُ السَّابِقُ هُوَ ٨٩."
+                            },
+                            {
+                                question: "مَا هُوَ العَدَدُ التَّالِي لِلْعَدَدِ ٩٩؟",
+                                visualType: "prev_next_box",
+                                target: 99, type: "next",
+                                options: ["١٠٠", "٩٨", "٩٠"],
+                                correctIndex: 0,
+                                hint: "بَعْدَ العَدَدِ ٩٩ يَأْتِي العَدَدُ مِئَة.",
+                                feedback: "أَحْسَنْتَ! العَدَدُ التَّالِي لِـ ٩٩ هُوَ ١٠٠."
+                            },
+                            {
+                                question: "إِذَا كَانَ عَدَدُ الدَنَانِيرِ فِي حَصَّالَةِ أَحْمَدَ اليَوْمَ ٤٠ دِينَاراً، كَمْ كَانَ فِيهَا أَمْسِ (العَدَدُ السَّابِقُ)؟",
+                                visualType: "money_piggy",
+                                val: 40,
+                                options: ["٣٩", "٤١", "٣٠"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ السَّابِقُ لِـ ٤٠ هُوَ ٣٩.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! أَمْسِ كَانَ فِيهَا ٣٩ دِينَاراً."
+                            }
+                        ]
+                    },
+                    {
+                        id: "u1_l3",
+                        title: "الدرس الثالث: القيمة المنزلية ضمن ٩٩",
+                        bannerText: "🏠 لُعْبَةُ مَنَازِلِ الأَعْدَادِ (آحَادٌ وَعَشَرَاتٌ) 🏠",
+                        questions: [
+                            {
+                                question: "مَا هِيَ القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ المُلَوَّنِ بِالأَحْمَرِ فِي العَدَدِ ٦٣؟",
+                                visualType: "highlight_number",
+                                numStr: "<u>٦</u>٣",
+                                options: ["٦٠", "٦", "٣"],
+                                correctIndex: 0,
+                                hint: "الرَّقْمُ ٦ يَقَعُ فِي مَنْزِلَةِ العَشَرَاتِ.",
+                                feedback: "أَحْسَنْتَ! القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٦ هِيَ ٦٠."
+                            },
+                            {
+                                question: "العَدَدُ الَّذِي يَتَكَوَّنُ مِنْ ٦ آحَادٍ وَ ٤ عَشَرَاتٍ هُوَ:",
+                                visualType: "place_value_table",
+                                ones: 6, tens: 4,
+                                options: ["٤٦", "٦٤", "٦٠"],
+                                correctIndex: 0,
+                                hint: "الآحَادُ عَلَى اليَمِينِ (٦) وَالعَشَرَاتُ عَلَى اليَسَارِ (٤).",
+                                feedback: "رَائِعٌ! العَدَدُ هُوَ ٤٦."
+                            },
+                            {
+                                question: "مَا هِيَ القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٨ فِي العَدَدِ ١٨؟",
+                                visualType: "highlight_number",
+                                numStr: "١<u>٨</u>",
+                                options: ["٨", "٨٠", "١٠"],
+                                correctIndex: 0,
+                                hint: "الرَّقْمُ ٨ يَقَعُ فِي مَنْزِلَةِ الآحَادِ.",
+                                feedback: "مُمْتَازٌ! القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٨ هِيَ ٨."
+                            },
+                            {
+                                question: "الصُّورَةُ المُوَسَّعَةُ لِلْعَدَدِ ٨٥ هِيَ:",
+                                visualType: "expanded_form",
+                                val: 85,
+                                options: ["٥ + ٨٠", "٥ + ٨", "٥٠ + ٨"],
+                                correctIndex: 0,
+                                hint: "٨٥ هِيَ ٥ آحَادٍ + ٨٠ (ثَمَانُونَ).",
+                                feedback: "أَحْسَنْتَ! ٨٥ = ٥ + ٨٠."
+                            },
+                            {
+                                question: "٧ عَشَرَاتٍ تُسَاوِي:",
+                                visualType: "tens_blocks",
+                                count: 7,
+                                options: ["٧٠", "٧", "٧٧"],
+                                correctIndex: 0,
+                                hint: "كُلُّ عَشَرَةٍ تُسَاوِي ١٠ (٧ × ١٠ = ٧٠).",
+                                feedback: "بَارَكَ اللهُ فِيكَ! ٧ عَشَرَاتٍ = ٧٠."
+                            },
+                            {
+                                question: "مَا هُوَ العَدَدُ الَّذِي مَنْزِلَةُ آحَادِهِ ٩ وَمَنْزِلَةُ عَشَرَاتِهِ ٥؟",
+                                visualType: "place_value_table",
+                                ones: 9, tens: 5,
+                                options: ["٥٩", "٩٥", "٥٠"],
+                                correctIndex: 0,
+                                hint: "نَكْتُبُ ٩ فِي الآحَادِ وَ ٥ فِي العَشَرَاتِ.",
+                                feedback: "رَائِعٌ! العَدَدُ هُوَ ٥٩."
+                            },
+                            {
+                                question: "مَا هِيَ القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٧ فِي العَدَدِ ٧٣؟",
+                                visualType: "highlight_number",
+                                numStr: "<u>٧</u>٣",
+                                options: ["٧٠", "٧", "٣٠"],
+                                correctIndex: 0,
+                                hint: "الرَّقْمُ ٧ يَقَعُ فِي مَنْزِلَةِ العَشَرَاتِ.",
+                                feedback: "أَحْسَنْتَ! القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٧ هِيَ ٧٠."
+                            },
+                            {
+                                question: "العَدَدُ 'أَرْبَعٌ وَخَمْسُونَ' بِالرُّمُوزِ يُكْتَبُ:",
+                                visualType: "words_to_num",
+                                words: "أَرْبَعٌ وَخَمْسُونَ",
+                                options: ["٥٤", "٤٥", "٥٠"],
+                                correctIndex: 0,
+                                hint: "أَرْبَعٌ (آحَادٌ) وَخَمْسُونَ (عَشَرَاتٌ).",
+                                feedback: "مُمْتَازٌ! أَرْبَعٌ وَخَمْسُونَ = ٥٤."
+                            },
+                            {
+                                question: "عَدَدٌ يَقَعُ بَيْنَ ٣٨ وَ ٤٨ وَرَقْمُ آحَادِهِ يُسَاوِي رَقْمَ عَشَرَاتِهِ؟",
+                                visualType: "puzzle_think",
+                                options: ["٤٤", "٤٠", "٣٣"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ فِي الأَرْبَعِينَاتِ وَرَقْمَا آحَادِهِ وَعَشَرَاتِهِ ٤.",
+                                feedback: "بَطَلٌ! العَدَدُ هُوَ ٤٤."
+                            },
+                            {
+                                question: "عَدَدٌ يَقَعُ بَيْنَ ٧٧ وَ ٨٨ وَرَقْمُ آحَادِهِ يُسَاوِي صِفْراً؟",
+                                visualType: "puzzle_think",
+                                options: ["٨٠", "٧٠", "٩٠"],
+                                correctIndex: 0,
+                                hint: "العَدَدُ يَقَعُ بَيْنَ ٧٧ وَ ٨٨ وَآحَادُهُ ٠.",
+                                feedback: "أَحْسَنْتَ! العَدَدُ هُوَ ٨٠."
+                            }
+                        ]
+                    },
+                    {
+                        id: "u1_l4",
+                        title: "الدرس الرابع: العدد الزوجي والعدد الفردي",
+                        bannerText: "🎈 لُعْبَةُ الأَعْدَادِ الزَّوْجِيَّةِ وَالفَرْدِيَّةِ 🎈",
+                        questions: [
+                            {
+                                question: "إِذَا حَصَرْنَا عَنَاصِرَ مَجْمُوعَةٍ (اثْنَيْنِ اثْنَيْنِ) وَلَمْ يَبْقَ أَيُّ عُنْصُرٍ، يُمَثِّلُ العَدَدُ:",
+                                visualType: "pairs_grouping",
+                                count: 6, paired: true,
+                                options: ["عَدَداً زَوْجِيّاً", "عَدَداً فَرْدِيّاً", "صِفْراً"],
+                                correctIndex: 0,
+                                hint: "تَكْوِينُ أَزْوَاجٍ كَامِلَةٍ يَعْنِي أَنَّ العَدَدَ زَوْجِيٌّ.",
+                                feedback: "أَحْسَنْتَ! يُسَمَّى العَدَدُ زَوْجِيّاً."
+                            },
+                            {
+                                question: "إِذَا حَصَرْنَا العَنَاصِرَ اثْنَيْنِ اثْنَيْنِ وَبَقِيَ عُنْصُرٌ واحِدٌ دُونَ حَصْرٍ، يَكُونُ العَدَدُ:",
+                                visualType: "pairs_grouping",
+                                count: 7, paired: false,
+                                options: ["عَدَداً فَرْدِيّاً", "عَدَداً زَوْجِيّاً", "عَشَرَةً"],
+                                correctIndex: 0,
+                                hint: "بَقَاءُ وَاحِدٍ مُفْرَدٍ يَعْنِي أَنَّ العَدَدَ فَرْدِيٌّ.",
+                                feedback: "رَائِعٌ! يُسَمَّى العَدَدُ فَرْدِيّاً."
+                            },
+                            {
+                                question: "أيُّ الأَعْدَادِ التَّالِيَةِ هُوَ عَدَدٌ زَوْجِيٌّ؟",
+                                visualType: "number_choice",
+                                options: ["٨", "٧", "٥"],
+                                correctIndex: 0,
+                                hint: "الأَعْدَادُ الزَّوْجِيَّةُ آحَادُهَا: ٠ ، ٢ ، ٤ ، ٦ ، ٨.",
+                                feedback: "مُمْتَازٌ! ٨ عَدَدٌ زَوْجِيٌّ."
+                            },
+                            {
+                                question: "أيُّ الأَعْدَادِ التَّالِيَةِ هُوَ عَدَدٌ فَرْدِيٌّ؟",
+                                visualType: "number_choice",
+                                options: ["٩", "٤", "٦"],
+                                correctIndex: 0,
+                                hint: "الأَعْدَادُ الفَرْدِيَّةُ آحَادُهَا: ١ ، ٣ ، ٥ ، ٧ ، ٩.",
+                                feedback: "أَحْسَنْتَ! ٩ عَدَدٌ فَرْدِيٌّ."
+                            },
+                            {
+                                question: "العَدَدُ ١٤ لَهُ مُكَوِّنَانِ مُتَسَاوِيَانِ هُمَا (٧ + ٧)، لِذَلِك العَدَدُ ١٤ هُوَ:",
+                                visualType: "equal_components",
+                                val: 14, comp: 7,
+                                options: ["عَدَدٌ زَوْجِيٌّ", "عَدَدٌ فَرْدِيٌّ", "لاَ زَوْجِيٌّ وَلاَ فَرْدِيٌّ"],
+                                correctIndex: 0,
+                                hint: "الَّذِي لَهُ مُكَوِّنَانِ مُتَسَاوِيَانِ هُوَ عَدَدٌ زَوْجِيٌّ.",
+                                feedback: "رَائِعٌ! ١٤ عَدَدٌ زَوْجِيٌّ."
+                            },
+                            {
+                                question: "رَقْمُ الآحَادِ فِي العَدَدِ الزَّوْجِيِّ يُمْكِنُ أَنْ يَكُونَ:",
+                                visualType: "rule_box",
+                                options: ["٤", "٣", "٥"],
+                                correctIndex: 0,
+                                hint: "أَرْقَامُ الآحَادِ الزَّوْجِيَّةِ هِيَ: ٠، ٢، ٤، ٦، ٨.",
+                                feedback: "أَحْسَنْتَ! الرَّقْمُ ٤ زَوْجِيٌّ."
+                            },
+                            {
+                                question: "رَقْمُ الآحَادِ فِي العَدَدِ الفَرْدِيِّ يُمْكِنُ أَنْ يَكُونَ:",
+                                visualType: "rule_box",
+                                options: ["٧", "٢", "٦"],
+                                correctIndex: 0,
+                                hint: "أَرْقَامُ الآحَادِ الفَرْدِيَّةِ هِيَ: ١، ٣، ٥، ٧، ٩.",
+                                feedback: "مُمْتَازٌ! الرَّقْمُ ٧ فَرْدِيٌّ."
+                            },
+                            {
+                                question: "العَدَدُ ٤٦ هُوَ عَدَدٌ:",
+                                visualType: "number_badge",
+                                val: 46,
+                                options: ["زَوْجِيٌّ", "فَرْدِيٌّ", "صِفْرٌ"],
+                                correctIndex: 0,
+                                hint: "انْظُرْ لِلآحَادِ (٦): الرَّقْمُ ٦ زَوْجِيٌّ.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! ٤٦ عَدَدٌ زَوْجِيٌّ."
+                            },
+                            {
+                                question: "العَدَدُ ٣٥ هُوَ عَدَدٌ:",
+                                visualType: "number_badge",
+                                val: 35,
+                                options: ["فَرْدِيٌّ", "زَوْجِيٌّ", "عَشَرَةٌ"],
+                                correctIndex: 0,
+                                hint: "انْظُرْ لِلآحَادِ (٥): الرَّقْمُ ٥ فَرْدِيٌّ.",
+                                feedback: "أَحْسَنْتَ! ٣٥ عَدَدٌ فَرْدِيٌّ."
+                            },
+                            {
+                                question: "عَدَدٌ فَرْدِيٌّ أَكْبَرُ مِنْ ٧٠ وَأَصْغَرُ مِنْ ٨٠ وَرَقْمُ آحَادِهِ يُسَاوِي رَقْمَ عَشَرَاتِهِ؟",
+                                visualType: "puzzle_think",
+                                options: ["٧٧", "٧٥", "٧٨"],
+                                correctIndex: 0,
+                                hint: "رَقْمُ العَشَرَاتِ ٧ لِذَلِكَ رَقْمُ الآحَادِ ٧ أيضاً.",
+                                feedback: "بَطَلٌ المَاهِرُ! العَدَدُ هُوَ ٧٧."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitId: "unit2",
+                unitTitle: "الوحدة الثانية: الجمع والطرح ضمن ٩٩",
+                lessons: [
+                    {
+                        id: "u2_l1",
+                        title: "الدرس الأول: الجمع دون حمل ضمن ٩٩",
+                        bannerText: "➕ لُعْبَةُ جَمْعِ الأَعْدَادِ الدُّونِ حَمْلٍ ➕",
+                        questions: [
+                            {
+                                question: "أَجِدُ نَاتِجَ الجَمْعِ: ٣٤ + ٢٣ =",
+                                visualType: "addition_vertical",
+                                num1: 34, num2: 23,
+                                options: ["٥٧", "٥٥", "٦٧"],
+                                correctIndex: 0,
+                                hint: "نَجْمَعُ الآحَادَ مَعَ الآحَادِ (٤+٣=٧) وَالعَشَرَاتِ مَعَ العَشَرَاتِ (٣+٢=٥).",
+                                feedback: "أَحْسَنْتَ! ٣٤ + ٢٣ = ٥٧."
+                            },
+                            {
+                                question: "جَمَعَ مُعَاذٌ ١٠ دَنَانِيرَ وَسَامِحٌ ٢٠ دِينَاراً. كَمْ دِينَاراً جَمَعَ الاثْنَانِ مَعاً؟",
+                                visualType: "coins_sum",
+                                c1: 10, c2: 20,
+                                options: ["٣٠ دِينَاراً", "٢٠ دِينَاراً", "٤٠ دِينَاراً"],
+                                correctIndex: 0,
+                                hint: "١٠ + ٢٠ = ٣٠ دِينَاراً.",
+                                feedback: "رَائِعٌ! جَمَعَ الاثْنَانِ ٣٠ دِينَاراً."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ الجَمْعِ أُفُقِيّاً: ٥٠ + ٢٠ =",
+                                visualType: "math_expr",
+                                expr: "٥٠ + ٢٠ = ؟",
+                                options: ["٧٠", "٦٠", "٨٠"],
+                                correctIndex: 0,
+                                hint: "٥ عَشَرَاتٍ + ٢ عَشَرَاتٍ = ٧ عَشَرَاتٍ (٧٠).",
+                                feedback: "مُمْتَازٌ! ٥٠ + ٢٠ = ٧٠."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ جَمْعِ: ٤١ + ٣٥ =",
+                                visualType: "math_expr",
+                                expr: "٤١ + ٣٥ = ؟",
+                                options: ["٧٦", "٧٥", "٨٦"],
+                                correctIndex: 0,
+                                hint: "الآحَادُ: ١ + ٥ = ٦ ، العَشَرَاتُ: ٤ + ٣ = ٧.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! النَّاتِجُ ٧٦."
+                            },
+                            {
+                                question: "جَمَعَ طُلاَّبُ الصَّفِّ فِي اليَوْمِ الأَوَّلِ ١٤ دِينَاراً وَفِي اليَوْمِ الثَّانِي ٣٢ دِينَاراً. كَمْ جَمَعُوا فِي اليَوْمَيْنِ؟",
+                                visualType: "story_box",
+                                options: ["٤٦ دِينَاراً", "٤٥ دِينَاراً", "٥٦ دِينَاراً"],
+                                correctIndex: 0,
+                                hint: "١٤ + ٣٢ = ٤٦ دِينَاراً.",
+                                feedback: "أَحْسَنْتَ! ١٤ + ٣٢ = ٤٦ دِينَاراً."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ جَمْعِ ثَلاَثَةِ أَعْدَادٍ: ٢١ + ٣٥ + ٣٢ =",
+                                visualType: "three_addends",
+                                a1: 21, a2: 35, a3: 32,
+                                options: ["٨٨", "٨٧", "٩٨"],
+                                correctIndex: 0,
+                                hint: "نَجْمَعُ الآحَادَ: ١+٥+٢ = ٨، العَشَرَاتُ: ٢+٣+٣ = ٨.",
+                                feedback: "بَطَلٌ! النَّاتِجُ ٨٨."
+                            },
+                            {
+                                question: "فِي البُسْتَانِ ٢١ شَجَرَةَ زَيْتُونٍ وَ ٣٥ شَجَرَةَ تِينٍ وَ ٣٢ شَجَرَةَ لَوْزٍ. كَمْ عَدَدُ الأَشْجَارِ كُلِّهَا؟",
+                                visualType: "trees_graphic",
+                                options: ["٨٨ شَجَرَةً", "٧٨ شَجَرَةً", "٨٥ شَجَرَةً"],
+                                correctIndex: 0,
+                                hint: "٢١ + ٣٥ + ٣٢ = ٨٨.",
+                                feedback: "رَائِعٌ جِدّاً! مَجْمُوعُ الأَشْجَارِ ٨٨ شَجَرَةً."
+                            },
+                            {
+                                question: "أَكْمِلْ الجُمْلَةَ: ٤٠ + ... = ٩٠",
+                                visualType: "missing_number",
+                                expr: "٤٠ + 🔑 = ٩٠",
+                                options: ["٥٠", "٤٠", "٦٠"],
+                                correctIndex: 0,
+                                hint: "٩٠ - ٤٠ = ٥٠.",
+                                feedback: "مُمْتَازٌ! العَدَدُ المَفْقُودُ هُوَ ٥٠."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ الجَمْعِ: ٦٢ + ١٥ =",
+                                visualType: "math_expr",
+                                expr: "٦٢ + ١٥ = ؟",
+                                options: ["٧٧", "٧٦", "٨٧"],
+                                correctIndex: 0,
+                                hint: "٢+٥ = ٧ فِي الآحَادِ ، ٦+١ = ٧ فِي العَشَرَاتِ.",
+                                feedback: "أَحْسَنْتَ! ٦٢ + ١٥ = ٧٧."
+                            },
+                            {
+                                question: "اشْتَرَى حَسَّانٌ ٥٠ طَابَعاً وَعُمَرُ ٢٠ طَابَعاً. كَمْ طَابَعاً اشْتَرَى الاثْنَانِ؟",
+                                visualType: "stamps_graphic",
+                                options: ["٧٠ طَابَعاً", "٦٠ طَابَعاً", "٨٠ طَابَعاً"],
+                                correctIndex: 0,
+                                hint: "٥٠ + ٢٠ = ٧٠ طَابَعاً.",
+                                feedback: "إِجَابَةٌ صَحِيحَةٌ! ٧٠ طَابَعاً."
+                            }
+                        ]
+                    },
+                    {
+                        id: "u2_l2",
+                        title: "الدرس الثاني: طرح عددين ضمن ٩٩ دون استلاف",
+                        bannerText: "➖ لُعْبَةُ الطَّرْحِ الدُّونِ اسْتِلاَفٍ ➖",
+                        questions: [
+                            {
+                                question: "أَجِدُ نَاتِجَ الطَّرْحِ: ٤٥ - ١٤ =",
+                                visualType: "subtraction_blocks",
+                                num1: 45, num2: 14,
+                                options: ["٣١", "٣٠", "٢١"],
+                                correctIndex: 0,
+                                hint: "نَطْرَحُ الآحَادَ (٥-٤=١) وَالعَشَرَاتِ (٤-١=٣).",
+                                feedback: "أَحْسَنْتَ! ٤٥ - ١٤ = ٣١."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ الطَّرْحِ: ٧٨ - ٢٥ =",
+                                visualType: "math_expr",
+                                expr: "٧٨ - ٢٥ = ؟",
+                                options: ["٥٣", "٥٢", "٦٣"],
+                                correctIndex: 0,
+                                hint: "الآحَادُ: ٨ - ٥ = ٣ ، العَشَرَاتُ: ٧ - ٢ = ٥.",
+                                feedback: "رَائِعٌ! النَّاتِجُ ٥٣."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ الطَّرْحِ باستِخْدَامِ العَشَرَاتِ: ٥٠ - ٢٠ =",
+                                visualType: "math_expr",
+                                expr: "٥٠ - ٢٠ = ؟",
+                                options: ["٣٠", "٤٠", "٢٠"],
+                                correctIndex: 0,
+                                hint: "٥ عَشَرَاتٍ - ٢ عَشَرَاتٍ = ٣ عَشَرَاتٍ (٣٠).",
+                                feedback: "مُمْتَازٌ! ٥٠ - ٢٠ = ٣٠."
+                            },
+                            {
+                                question: "اشْتَرَى تَاجِرٌ دَرَّاجَةً بِـ ٩٥ دِينَاراً وَبَاعَهَا بِـ ٩٩ دِينَاراً. كَمْ دِينَاراً رَبِحَ التَّاجِرُ؟",
+                                visualType: "story_box",
+                                options: ["٤ دَنَانِيرَ", "٥ دَنَانِيرَ", "٦ دَنَانِيرَ"],
+                                correctIndex: 0,
+                                hint: "نَطْرَحُ ثَمَنَ الشِّرَاءِ مِنَ البَيْعِ: ٩٩ - ٩٥ = ٤.",
+                                feedback: "أَحْسَنْتَ! رَبِحَ التَّاجِرُ ٤ دَنَانِيرَ."
+                            },
+                            {
+                                question: "حَافِلَةٌ كَانَ فِيهَا ٤٣ رَاكِباً، نَزَلَ مِنْهَا عَدَدٌ فَبَقِيَ ٣١ رَاكِباً. كَمْ رَاكِباً نَزَلَ؟",
+                                visualType: "bus_graphic",
+                                options: ["١٢ رَاكِباً", "١١ رَاكِباً", "١٣ رَاكِباً"],
+                                correctIndex: 0,
+                                hint: "٤٣ - ٣١ = ١٢.",
+                                feedback: "رَائِعٌ! نَزَلَ ١٢ رَاكِباً."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ الطَّرْحِ: ٦٣ - ٢٣ =",
+                                visualType: "math_expr",
+                                expr: "٦٣ - ٢٣ = ؟",
+                                options: ["٤٠", "٣٠", "٥٠"],
+                                correctIndex: 0,
+                                hint: "الآحَادُ: ٣ - ٣ = ٠ ، العَشَرَاتُ: ٦ - ٢ = ٤.",
+                                feedback: "مُمْتَازٌ! ٦٣ - ٢٣ = ٤٠."
+                            },
+                            {
+                                question: "كَمْ يَزِيدُ ثَمَنُ الخَلَوِيِّ (٩٧ دِينَاراً) عَنْ ثَمَنِ العِطْرِ (٧٠ دِينَاراً)؟",
+                                visualType: "shopping_items",
+                                options: ["٢٧ دِينَاراً", "١٧ دِينَاراً", "٣٧ دِينَاراً"],
+                                correctIndex: 0,
+                                hint: "٩٧ - ٧٠ = ٢٧.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! يَزِيدُ بِمِقْدَارِ ٢٧ دِينَاراً."
+                            },
+                            {
+                                question: "لِلتَّحَقُّقِ مِنْ صِحَّةِ الطَّرْحِ: ٥٧ - ٢١ = ٣٦، نَجْمَعُ:",
+                                visualType: "check_subtraction",
+                                options: ["٣٦ + ٢١", "٥٧ + ٢١", "٥٧ + ٣٦"],
+                                correctIndex: 0,
+                                hint: "نَتَحَقَّقُ بِجَمْعِ النَّاتِجِ مَعَ المَطْرُوحِ (٣٦ + ٢١ = ٥٧).",
+                                feedback: "أَحْسَنْتَ! نَجْمَعُ ٣٦ + ٢١."
+                            },
+                            {
+                                question: "أَكْمِلْ النَّمَطَ التَّنَازُلِيَّ: ٩٤ ، ٨٤ ، ٧٤ ، ...",
+                                visualType: "sequence",
+                                seq: ["٩٤", "٨٤", "٧٤", "؟"],
+                                options: ["٦٤", "٥٤", "٨٠"],
+                                correctIndex: 0,
+                                hint: "نَطْرَحُ ١٠ فِي كُلِّ مَرَّةٍ.",
+                                feedback: "رَائِعٌ! العَدَدُ التَّالِي هُوَ ٦٤."
+                            },
+                            {
+                                question: "أَجِدُ نَاتِجَ الطَّرْحِ: ٨٩ - ١٣ =",
+                                visualType: "math_expr",
+                                expr: "٨٩ - ١٣ = ؟",
+                                options: ["٧٦", "٧٥", "٨٦"],
+                                correctIndex: 0,
+                                hint: "٩ - ٣ = ٦ فِي الآحَادِ ، ٨ - ١ = ٧ فِي العَشَرَاتِ.",
+                                feedback: "مُمْتَازٌ! النَّاتِجُ ٧٦."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitId: "unit3",
+                unitTitle: "الوحدة الثالثة: الأعداد ضمن ٩٩٩",
+                lessons: [
+                    {
+                        id: "u3_l1",
+                        title: "الدرس الأول: الأعداد ضمن ٩٩٩ والقيمة المنزلية",
+                        bannerText: "🏛️ لُعْبَةُ المِئَاتِ وَالقِيمَةِ المَنْزِلِيَّةِ 🏛️",
+                        questions: [
+                            {
+                                question: "١٠ عَشَرَاتٍ تُسَاوِي:",
+                                visualType: "hundred_grid",
+                                options: ["١٠٠ (مِئَة)", "١٠", "١٠٠٠"],
+                                correctIndex: 0,
+                                hint: "١٠ عَشَرَاتٍ هِيَ مِئَةٌ وَاحِدَةٌ (١٠٠).",
+                                feedback: "أَحْسَنْتَ! ١٠ عَشَرَاتٍ = ١٠٠."
+                            },
+                            {
+                                question: "العَدَدُ المُمَثَّلُ: ٣ مِئَاتٍ وَ ٤ عَشَرَاتٍ وَ ٢ آحَادٍ هُوَ:",
+                                visualType: "place_value_3digits",
+                                h: 3, t: 4, o: 2,
+                                options: ["٣٤٢", "٢٤٣", "٣٢٤"],
+                                correctIndex: 0,
+                                hint: "نَقْرَأُ المِئَاتِ ثُمَّ الآحَادِ ثُمَّ العَشَرَاتِ (ثَلاَثُمِئَةٍ وَاثْنَانِ وَأَرْبَعُونَ).",
+                                feedback: "رَائِعٌ! العَدَدُ هُوَ ٣٤٢."
+                            },
+                            {
+                                question: "مَا هِيَ القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٥ فِي العَدَدِ ٢٥٨؟",
+                                visualType: "highlight_number",
+                                numStr: "٢<u>٥</u>٨",
+                                options: ["٥٠", "٥", "٥٠٠"],
+                                correctIndex: 0,
+                                hint: "الرَّقْمُ ٥ يَقَعُ فِي مَنْزِلَةِ العَشَرَاتِ.",
+                                feedback: "مُمْتَازٌ! القِيمَةُ المَنْزِلِيَّةُ هِيَ ٥٠."
+                            },
+                            {
+                                question: "مَا هِيَ القِيمَةُ المَنْزِلِيَّةُ لِلرَّقْمِ ٣ فِي العَدَدِ ٣٤٩؟",
+                                visualType: "highlight_number",
+                                numStr: "<u>٣</u>٤٩",
+                                options: ["٣٠٠", "٣٠", "٣"],
+                                correctIndex: 0,
+                                hint: "الرَّقْمُ ٣ يَقَعُ فِي مَنْزِلَةِ المِئَاتِ.",
+                                feedback: "أَحْسَنْتَ! القِيمَةُ المَنْزِلِيَّةُ هِيَ ٣٠٠."
+                            },
+                            {
+                                question: "الصُّورَةُ المُوَسَّعَةُ لِلْعَدَدِ ٦٤٥ هِيَ:",
+                                visualType: "expanded_form_3",
+                                val: 645,
+                                options: ["٥ + ٤٠ + ٦٠٠", "٥ + ٤ + ٦", "٥٠ + ٤٠ + ٦٠٠"],
+                                correctIndex: 0,
+                                hint: "آحَادٌ (٥) + عَشَرَاتٌ (٤٠) + مِئَاتٌ (٦٠٠).",
+                                feedback: "بَارَكَ اللهُ فِيكَ! ٦٤٥ = ٥ + ٤٠ + ٦٠٠."
+                            },
+                            {
+                                question: "كَمْ عَشَرَةً فِي العَدَدِ ٣٦٠؟",
+                                visualType: "tens_in_number",
+                                val: 360,
+                                options: ["٣٦ عَشَرَةً", "٣ عَشَرَاتٍ", "٦ عَشَرَاتٍ"],
+                                correctIndex: 0,
+                                hint: "نُخْفِي مَنْزِلَةَ الآحَادِ فَيَبْقَى ٣٦ عَشَرَةً.",
+                                feedback: "أَحْسَنْتَ! ٣٦٠ = ٣٦ عَشَرَةً."
+                            },
+                            {
+                                question: "العَدَدُ 'سِتُّمِئَةٍ وَخَمْسَةٌ وَتِسْعُونَ' بِالرُّمُوزِ:",
+                                visualType: "words_to_num",
+                                words: "سِتُّمِئَةٍ وَخَمْسَةٌ وَتِسْعُونَ",
+                                options: ["٦٩٥", "٥٩٦", "٦٥٩"],
+                                correctIndex: 0,
+                                hint: "٦٠٠ فِي المِئَاتِ ، ٥ فِي الآحَادِ ، ٩٠ فِي العَشَرَاتِ.",
+                                feedback: "مُمْتَازٌ! يُكْتَبُ ٦٩٥."
+                            },
+                            {
+                                question: "قَارِنْ بَيْنَ العَدَدَيْنِ: ٣٥١ ... ٢٨٩",
+                                visualType: "comparison_3digits",
+                                num1: 351, num2: 289,
+                                options: [">", "<", "="],
+                                correctIndex: 0,
+                                hint: "نَبْدَأُ بِمُقَارَنَةِ المِئَاتِ: ٣ مِئَاتٍ أَكْبَرُ مِنْ مِئَتَيْنِ.",
+                                feedback: "رَائِعٌ! ٣٥١ أَكْبَرُ مِنْ ٢٨٩."
+                            },
+                            {
+                                question: "رَتِّبْ الأَعْدَادَ تَصَاعُدِيّاً: ٣١٩ ، ٢٧١ ، ٥٢٣",
+                                visualType: "order_3digits",
+                                options: ["٢٧١ ، ٣١٩ ، ٥٢٣", "٥٢٣ ، ٣١٩ ، ٢٧١", "٣١٩ ، ٢٧١ ، ٥٢٣"],
+                                correctIndex: 0,
+                                hint: "نَبْدَأُ بِالعَدَدِ ذِي المِئَاتِ الأَقَلِّ (٢٧١).",
+                                feedback: "أَحْسَنْتَ! التَّرْتِيبُ الصَّحِيحُ: ٢٧١ ، ٣١٩ ، ٥٢٣."
+                            },
+                            {
+                                question: "أيُّ الأَعْدَادِ التَّالِيَةِ عَدَدٌ زَوْجِيٌّ؟",
+                                visualType: "even_odd_3",
+                                options: ["٨٠٦", "١٧٣", "٨٢٩"],
+                                correctIndex: 0,
+                                hint: "انْظُرْ إِلى آحَادِ العَدَدِ (٦ زَوْجِيٌّ).",
+                                feedback: "مُمْتَازٌ! ٨٠٦ عَدَدٌ زَوْجِيٌّ."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitId: "unit4",
+                unitTitle: "الوحدة الرابعة: الهندسة والقياس",
+                lessons: [
+                    {
+                        id: "u4_l1",
+                        title: "الدرس الأول: الأشكال الهندسية والخطوط",
+                        bannerText: "📐 لُعْبَةُ الأَشْكَالِ وَالهَنْدَسَةِ 📐",
+                        questions: [
+                            {
+                                question: "شَكْلٌ هَنْدَسِيٌّ لَهُ ٤ أُضْلاَعٍ مُتَسَاوِيَةٍ فِي الطُّولِ وَ ٤ رُؤُوسٍ، مَا هُوَ؟",
+                                visualType: "svg_shape",
+                                shape: "square",
+                                options: ["المُرَبَّعُ", "المُسْتَطِيلُ", "المُثَلَّثُ"],
+                                correctIndex: 0,
+                                hint: "أَضْلاَعُهُ الأَرْبَعَةُ مُتَسَاوِيَةٌ تَمَاماً.",
+                                feedback: "أَحْسَنْتَ! هُوَ المُرَبَّعُ."
+                            },
+                            {
+                                question: "شَكْلٌ هَنْدَسِيٌّ لَهُ ٣ أَضْلاَعٍ وَ ٣ رُؤُوسٍ، مَا هُوَ؟",
+                                visualType: "svg_shape",
+                                shape: "triangle",
+                                options: ["المُثَلَّثُ", "المُرَبَّعُ", "الدَّائِرَةُ"],
+                                correctIndex: 0,
+                                hint: "يَحْتَوِي عَلَى ثَلاَثَةِ أَضْلاَعٍ.",
+                                feedback: "رَائِعٌ! هُوَ المُثَلَّثُ."
+                            },
+                            {
+                                question: "شَكْلٌ مُغْلَقٌ لَيْسَ لَهُ أَضْلاَعٌ وَلاَ رُؤُوسٌ، مَا هُوَ؟",
+                                visualType: "svg_shape",
+                                shape: "circle",
+                                options: ["الدَّائِرَةُ", "المُسْتَطِيلُ", "المُرَبَّعُ"],
+                                correctIndex: 0,
+                                hint: "شَكْلٌ مُنْحَنٍ مُنْتَظَمٌ لَيْسَ فِيهِ زَوَايَا.",
+                                feedback: "مُمْتَازٌ! هِيَ الدَّائِرَةُ."
+                            },
+                            {
+                                question: "شَكْلٌ هَنْدَسِيٌّ لَهُ ٤ أَضْلاَعٍ كُلُّ ضِلْعَيْنِ مُتَقَابِلَيْنِ مُتَسَاوِيَانِ، مَا هُوَ؟",
+                                visualType: "svg_shape",
+                                shape: "rectangle",
+                                options: ["المُسْتَطِيلُ", "المُثَلَّثُ", "الدَّائِرَةُ"],
+                                correctIndex: 0,
+                                hint: "فِيهِ ضِلْعَانِ طَوِيلاَنِ وَضِلْعَانِ قَصِيرَانِ.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! هُوَ المُسْتَطِيلُ."
+                            },
+                            {
+                                question: "مَا نَوْعُ الخَطِّ الَّذِي لَهُ نُقْطَةُ بِدَايَةٍ وَنُقْطَةُ نِهَايَةٍ وَيُرْسَمُ بِالمِصْطَرَةِ؟",
+                                visualType: "line_type",
+                                line: "straight",
+                                options: ["قِطْعَةٌ مُسْتَقِيمَةٌ", "خَطٌّ مُنْحَنٍ", "دَائِرَةٌ"],
+                                correctIndex: 0,
+                                hint: "يُقَاسُ طُولُهُ بِالمِصْطَرَةِ وَمُسْتَقِيمٌ.",
+                                feedback: "أَحْسَنْتَ! هِيَ قِطْعَةٌ مُسْتَقِيمَةٌ."
+                            },
+                            {
+                                question: "مَا نَوْعُ الخَطِّ فِي المَوَّاجِ وَحَبْلِ الغَسِيلِ المَرْخِيِّ؟",
+                                visualType: "line_type",
+                                line: "curved",
+                                options: ["خَطٌّ مُنْحَنٍ", "قِطْعَةٌ مُسْتَقِيمَةٌ", "مُرَبَّعٌ"],
+                                correctIndex: 0,
+                                hint: "خَطٌّ غَيْرُ مُسْتَقِيمٍ.",
+                                feedback: "رَائِعٌ! هُوَ خَطٌّ مُنْحَنٍ."
+                            },
+                            {
+                                question: "كَمْ عَدَدُ رُؤُوسِ المُرَبَّعِ؟",
+                                visualType: "shape_nodes",
+                                shape: "square",
+                                options: ["٤ رُؤُوسٍ", "٣ رُؤُوسٍ", "٥ رُؤُوسٍ"],
+                                correctIndex: 0,
+                                hint: "لِلْمُرَبَّعِ ٤ زَوَايَا وَ ٤ رُؤُوسٍ.",
+                                feedback: "مُمْتَازٌ! لِلْمُرَبَّعِ ٤ رُؤُوسٍ."
+                            },
+                            {
+                                question: "كَمْ عَدَدُ أُضْلاَعِ المُثَلَّثِ؟",
+                                visualType: "shape_nodes",
+                                shape: "triangle",
+                                options: ["٣ أَضْلاَعٍ", "٤ أَضْلاَعٍ", "لاَ يُوجَدُ"],
+                                correctIndex: 0,
+                                hint: "المُثَلَّثُ لَهُ ٣ أَضْلاَعٍ.",
+                                feedback: "أَحْسَنْتَ! لَهُ ٣ أَضْلاَعٍ."
+                            },
+                            {
+                                question: "أَيُّ الصُّوَرِ التَّالِيَةِ تُعَبِّرُ عَنْ قِطْعَةٍ مُسْتَقِيمَةٍ؟",
+                                visualType: "line_choice",
+                                options: ["سِلْكُ الكَهْرَبَاءِ المَشْدُودُ", "حَبْلُ القَفْزِ الدَّائِرِيُّ", "طَرِيقٌ جَبَلِيٌّ مُلْتَوٍ"],
+                                correctIndex: 0,
+                                hint: "السِّلْكُ المَشْدُودُ يُشَكِّلُ خَطّاً مُسْتَقِيماً.",
+                                feedback: "بَطَلٌ! السِّلْكُ المَشْدُودُ هُوَ قِطْعَةٌ مُسْتَقِيمَةٌ."
+                            },
+                            {
+                                question: "كَمْ عَدَدُ أُضْلاَعِ الدَّائِرَةِ؟",
+                                visualType: "shape_nodes",
+                                shape: "circle",
+                                options: ["٠ (لاَ يُوجَدُ)", "١", "٤"],
+                                correctIndex: 0,
+                                hint: "الدَّائِرَةُ خَطٌّ مُنْحَنٍ مُغْلَقٌ دُونَ أَضْلاَعٍ.",
+                                feedback: "إِجَابَةٌ رَائِعَةٌ! ٠ أُضْلاَعٍ."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitId: "unit5",
+                unitTitle: "الوحدة الخامسة: البيانات والتمثيل بالصور",
+                lessons: [
+                    {
+                        id: "u5_l1",
+                        title: "الدرس الأول: البيانات والتمثيل بالصور",
+                        bannerText: "📊 لُعْبَةُ جَمْعِ البَيَانَاتِ وَالرَّسْمِ المَبْنِيِّ 📊",
+                        questions: [
+                            {
+                                question: "يُمَثِّلُ الجَدْوَلُ الفَوَاكِهَ المُفَضَّلَةَ لِلطُّلاَّبِ. كَمْ طَالِباً يُفَضِّلُ التُّفَّاحَ؟ (كُلُّ صُورَةٍ = طَالِبَيْنِ)",
+                                visualType: "pictograph_fruits",
+                                target: "apple", countPics: 3, valPerPic: 2,
+                                options: ["٦ طُلاَّبٍ", "٣ طُلاَّبٍ", "٤ طُلاَّبٍ"],
+                                correctIndex: 0,
+                                hint: "٣ صُوَرٍ × ٢ = ٦ طُلاَّبٍ.",
+                                feedback: "أَحْسَنْتَ! ٣ × ٢ = ٦ طُلاَّبٍ."
+                            },
+                            {
+                                question: "فِي جَدْوَلِ المَوَاهِبِ: كُرَةُ القَدَمِ (٣٧ طَالِباً)، الحَاسُوبُ (٣٢ طَالِباً). أَيُّ الهِوَايَتَيْنِ أكْثَرُ تَفْضِيلاً؟",
+                                visualType: "data_table_compare",
+                                options: ["كُرَةُ القَدَمِ", "أَلْعَابُ الحَاسُوبِ", "مُتَسَاوِيَانِ"],
+                                correctIndex: 0,
+                                hint: "٣٧ أَكْبَرُ مِنْ ٣٢.",
+                                feedback: "رَائِعٌ! كُرَةُ القَدَمِ هِيَ الأَكْثَرُ تَفْضِيلاً."
+                            },
+                            {
+                                question: "إِذَا كَانَتْ كُلُّ نَجْمَةٍ ⭐ تُمَثِّلُ طَالِباً واحِداً، وَلَدَيْنَا ٥ نُجُومٍ، كَمْ عَدَدُ الطُّلاَّبِ؟",
+                                visualType: "star_count",
+                                count: 5,
+                                options: ["٥ طُلاَّبٍ", "١٠ طُلاَّبٍ", "١", "٢"],
+                                correctIndex: 0,
+                                hint: "٥ نُجُومٍ = ٥ طُلاَّبٍ.",
+                                feedback: "مُمْتَازٌ! عَدَدُهُمْ ٥ طُلاَّبٍ."
+                            },
+                            {
+                                question: "إِذَا كَانَتْ صُورَةُ الوَرْدَةِ 🌹 تُمَثِّلُ زَهَرَتَيْنِ، كَمْ زَهَرَةً تُعَبِّرُ عَنْهَا ٤ وَرَدَاتٍ؟",
+                                visualType: "flower_pictograph",
+                                countPics: 4, valPerPic: 2,
+                                options: ["٨ زَهَرَاتٍ", "٤ زَهَرَاتٍ", "٦ زَهَرَاتٍ"],
+                                correctIndex: 0,
+                                hint: "٤ × ٢ = ٨ زَهَرَاتٍ.",
+                                feedback: "بَارَكَ اللهُ فِيكَ! ٨ زَهَرَاتٍ."
+                            },
+                            {
+                                question: "أيُّ الأَيَّامِ سَجَّلَ أَعْلَى دَرَجَةِ حَرَارَةٍ: الأَحَدُ (٣٠°)، الإِثْنَيْنِ (٣٥°)، الثُّلاَثَاءُ (٢٨°)؟",
+                                visualType: "temp_chart",
+                                options: ["يَوْمُ الإِثْنَيْنِ", "يَوْمُ الأَحَدِ", "يَوْمُ الثُّلاَثَاءِ"],
+                                correctIndex: 0,
+                                hint: "٣٥° هِيَ أَعْلَى دَرَجَةٍ.",
+                                feedback: "أَحْسَنْتَ! يَوْمُ الإِثْنَيْنِ 🌟."
+                            },
+                            {
+                                question: "كَمْ يَزِيدُ عَدَدُ طُلاَّبِ كُرَةِ القَدَمِ (٣٧) عَنْ طُلاَّبِ التِّلْفَازِ (٢٩)؟",
+                                visualType: "math_expr",
+                                expr: "٣٧ - ٢٩ = ؟",
+                                options: ["٨ طُلاَّبٍ", "٩ طُلاَّبٍ", "٧ طُلاَّبٍ"],
+                                correctIndex: 0,
+                                hint: "٣٧ - ٢٩ = ٨.",
+                                feedback: "رَائِعٌ! يَزِيدُ بِمِقْدَارِ ٨ طُلاَّبٍ."
+                            },
+                            {
+                                question: "فِي جَدْوَلِ الأَلْعَابِ: إِذَا كَانَتْ لُعْبَةُ السَّيَّارَاتِ ٥ صُوَرٍ (كُلُّ صُورَةٍ = ١)، كَمْ سَيَّارَةً لَدَيْنَا؟",
+                                visualType: "cars_count",
+                                count: 5,
+                                options: ["٥ سَيَّارَاتٍ", "١٠ سَيَّارَاتٍ", "٣ سَيَّارَاتٍ"],
+                                correctIndex: 0,
+                                hint: "٥ × ١ = ٥ سَيَّارَاتٍ.",
+                                feedback: "مُمْتَازٌ! ٥ سَيَّارَاتٍ."
+                            },
+                            {
+                                question: "مَا هِيَ العَمَلِيَّةُ المُنَاسِبَةُ لِمَعْرِفَةِ المَجْمُوعِ الكُلِّيِّ لِلْبَيَانَاتِ؟",
+                                visualType: "text_concept",
+                                options: ["الجَمْعُ (+)", "الطَّرْحُ (-)", "الذَّاكِرَةُ"],
+                                correctIndex: 0,
+                                hint: "نَسْتَخْدِمُ الجَمْعَ لِمَعْرِفَةِ المَجْمُوعِ الكُلِّيِّ.",
+                                feedback: "أَحْسَنْتَ! عَمَلِيَّةُ الجَمْعِ (+)."
+                            },
+                            {
+                                question: "إِذَا كَانَ عَدَدُ طُلاَّبِ الصَّفِّ ٣٠ وَحَضَرَ ٢٥ طَالِباً، كَمْ عَدَدُ الغَائِبِينَ؟",
+                                visualType: "math_expr",
+                                expr: "٣٠ - ٢٥ = ؟",
+                                options: ["٥ طُلاَّبٍ", "٦ طُلاَّبٍ", "٤ طُلاَّبٍ"],
+                                correctIndex: 0,
+                                hint: "٣٠ - ٢٥ = ٥.",
+                                feedback: "بَطَلٌ! عَدَدُ الغَائِبِينَ ٥ طُلاَّبٍ."
+                            },
+                            {
+                                question: "فِي المَفْتَاحِ: 'كُلُّ صُورَةٍ تُمَثِّلُ طَالِبَيْنِ'. كَمْ صُورَةً نَحْتَاجُ لِتَمْثِيلِ ٤ طُلاَّبٍ؟",
+                                visualType: "reverse_key",
+                                options: ["صُورَتَيْنِ (٢)", "٤ صُوَرٍ", "صُورَةٌ وَاحِدَةٌ"],
+                                correctIndex: 0,
+                                hint: "٤ ÷ ٢ = صُورَتَيْنِ.",
+                                feedback: "إِجَابَةٌ بَاهِرَةٌ! نَحْتَاجُ صُورَتَيْنِ (٢)."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /* ===================================================
+           APPLICATION STATE & PERSISTENCE
+           =================================================== */
+        let studentName = "";
+        let currentLesson = null;
+        let currentQuestionIdx = 0;
+        let gameScore = 0;
+        let lessonScores = {}; // { lessonId: { score: number, stars: number, total: 10 } }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            renderDashboardLessons();
+        });
+
+        function loadSavedState() {
+            const savedName = localStorage.getItem('grade2_student_name');
+            const savedScores = localStorage.getItem('grade2_lesson_scores');
+            
+            if (savedName) {
+                studentName = savedName;
+                document.getElementById('input-student-name').value = savedName;
+                updateStudentUI();
+            }
+
+            if (savedScores) {
+                try {
+                    lessonScores = JSON.parse(savedScores);
+                } catch(e) {
+                    lessonScores = {};
+                }
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('grade2_student_name', studentName);
+            localStorage.setItem('grade2_lesson_scores', JSON.stringify(lessonScores));
+        }
+
+        function handleStart(e) {
+            e.preventDefault();
+            const input = document.getElementById('input-student-name').value.trim();
+            if (!input) {
+                alert('الرجاء كتابة اسمك أولاً لتبدأ اللعب!');
+                return;
+            }
+            studentName = input;
+            saveState();
+            updateStudentUI();
+
+            // Switch to Dashboard
+            showScreen('screen-dashboard');
+            playSound('win');
+        }
+
+        function logoutStudent() {
+            if (confirm('هل تريد تغيير الاسم والعودة لشاشة البداية؟')) {
+                studentName = "";
+                localStorage.removeItem('grade2_student_name');
+                showScreen('screen-welcome');
+            }
+        }
+
+        function updateStudentUI() {
+            document.getElementById('display-student-name').innerText = studentName;
+            document.getElementById('dash-student-name').innerText = studentName;
+            document.getElementById('nav-student-info').classList.remove('hidden');
+
+            // Calculate total stars & overall lessons completed
+            let totalStars = 0;
+            let completedCount = 0;
+            
+            Object.values(lessonScores).forEach(res => {
+                if (res && res.stars) {
+                    totalStars += res.stars;
+                    if (res.stars > 0) completedCount++;
+                }
+            });
+
+            document.getElementById('total-stars-count').innerText = toArabicDigits(totalStars) + " نجوم";
+            document.getElementById('overall-progress-text').innerText = toArabicDigits(completedCount) + " / ١٠";
+        }
+
+        function showScreen(screenId) {
+            const screens = ['screen-welcome', 'screen-dashboard', 'screen-game', 'screen-result'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ===================================================
+           DASHBOARD GENERATOR
+           =================================================== */
+        function renderDashboardLessons() {
+            const container = document.getElementById('lessons-container');
+            container.innerHTML = '';
+
+            UNITS_DATA.forEach(unit => {
+                const unitBox = document.createElement('div');
+                unitBox.className = 'glass-card rounded-3xl p-6 shadow-md border-r-8 border-brand-purple';
+
+                let lessonsHTML = '';
+                unit.lessons.forEach(lesson => {
+                    const saved = lessonScores[lesson.id] || { stars: 0, score: 0 };
+                    const starsHTML = getStarsSVG(saved.stars);
+
+                    lessonsHTML += `
+                        <div class="bg-white rounded-2xl p-4 border-2 border-gray-100 hover:border-brand-purple transition shadow-sm hover:shadow-md flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex justify-between items-start gap-2 mb-2">
+                                    <span class="bg-indigo-50 text-brand-purple text-xs font-black px-2.5 py-1 rounded-lg">
+                                        ١٠ أسئلة
+                                    </span>
+                                    <div class="flex items-center text-amber-400 text-sm">
+                                        ${starsHTML}
+                                    </div>
+                                </div>
+                                <h4 class="font-black text-gray-800 text-base leading-snug mb-1">
+                                    ${lesson.title}
+                                </h4>
+                                <p class="text-xs text-gray-500 font-bold">
+                                    النتيجة السابقة: ${toArabicDigits(saved.score)} / ١٠
+                                </p>
+                            </div>
+                            
+                            <button onclick="startLesson('${lesson.id}')" class="w-full bg-gradient-to-r from-brand-purple to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-black text-sm py-2.5 rounded-xl shadow btn-bounce flex items-center justify-center gap-2">
+                                <span>ابدأ اللعبة الآن</span>
+                                <i class="mada-icon mada-ic-play text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                unitBox.innerHTML = `
+                    <h3 class="text-xl font-black text-brand-purple mb-4 flex items-center gap-2">
+                        <span>📚</span>
+                        <span>${unit.unitTitle}</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${lessonsHTML}
+                    </div>
+                `;
+
+                container.appendChild(unitBox);
+            });
+        }
+
+        function getStarsSVG(count) {
+            let html = '';
+            for (let i = 1; i <= 3; i++) {
+                if (i <= count) {
+                    html += `<i class="mada-icon mada-ic-star text-amber-400 ml-0.5"></i>`;
+                } else {
+                    html += `<i class="mada-icon mada-ic-star text-gray-300 ml-0.5"></i>`;
+                }
+            }
+            return html;
+        }
+
+        function backToDashboard() {
+            renderDashboardLessons();
+            updateStudentUI();
+            showScreen('screen-dashboard');
+        }
+
+        /* ===================================================
+           GAME ENGINE & QUESTION RENDERER
+           =================================================== */
+        function startLesson(lessonId) {
+            // Find lesson
+            for (let u of UNITS_DATA) {
+                for (let l of u.lessons) {
+                    if (l.id === lessonId) {
+                        currentLesson = l;
+                        currentLesson.unitTitle = u.unitTitle;
+                        break;
+                    }
+                }
+            }
+
+            if (!currentLesson) return;
+
+            currentQuestionIdx = 0;
+            gameScore = 0;
+
+            document.getElementById('game-lesson-unit').innerText = currentLesson.unitTitle;
+            document.getElementById('game-lesson-title').innerText = currentLesson.title;
+            document.getElementById('interactive-lesson-banner').innerText = currentLesson.bannerText;
+
+            showScreen('screen-game');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = currentLesson.questions[currentQuestionIdx];
+            const total = currentLesson.questions.length;
+
+            // Update Progress Bar & Badges
+            document.getElementById('game-score-display').innerText = "النقاط: " + toArabicDigits(gameScore);
+            document.getElementById('question-number-badge').innerText = `السؤال 💡 (${toArabicDigits(currentQuestionIdx + 1)} من ${toArabicDigits(total)})`;
+            
+            let difficultyText = "المستوى الأول 🌱";
+            if (currentQuestionIdx >= 3 && currentQuestionIdx < 7) difficultyText = "المستوى الثاني 🌿";
+            if (currentQuestionIdx >= 7) difficultyText = "المستوى الثالث التحدي 🌳";
+            document.getElementById('difficulty-badge').innerText = difficultyText;
+
+            const progressPct = ((currentQuestionIdx + 1) / total) * 100;
+            document.getElementById('game-progress-bar').style.width = `${progressPct}%`;
+
+            // Reset Feedback & Hint Modals
+            document.getElementById('feedback-modal').classList.add('hidden');
+            document.getElementById('hint-box').classList.add('hidden');
+
+            // Render Text
+            document.getElementById('question-text').innerText = q.question;
+
+            // Render Question Visual Graphic
+            renderVisualGraphic(q);
+
+            // Render Options
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "bg-white hover:bg-brand-purple/5 border-2 border-indigo-100 hover:border-brand-purple text-gray-800 font-black text-xl py-4 px-6 rounded-2xl shadow-sm hover:shadow-md btn-bounce transition text-center flex items-center justify-center gap-3";
+                
+                // Format option with Eastern Arabic Digits if string contains standard numbers
+                const formattedOpt = toArabicDigits(optText);
+                btn.innerHTML = `<span>${formattedOpt}</span>`;
+                btn.onclick = () => handleAnswer(idx);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        /* Dynamic SVG & Visual Graphic Generator for Grade 2 Mathematics */
+        function renderVisualGraphic(q) {
+            const visualBox = document.getElementById('question-visual-box');
+            visualBox.innerHTML = '';
+
+            const vt = q.visualType;
+
+            if (vt === "comparison_boxes") {
+                visualBox.innerHTML = `
+                    <div class="flex items-center justify-center gap-6 text-3xl font-black">
+                        <div class="bg-indigo-600 text-white px-6 py-4 rounded-2xl shadow-lg">${toArabicDigits(q.num1)}</div>
+                        <div class="w-16 h-16 rounded-2xl border-4 border-dashed border-amber-400 bg-amber-50 flex items-center justify-center text-amber-600">؟</div>
+                        <div class="bg-pink-600 text-white px-6 py-4 rounded-2xl shadow-lg">${toArabicDigits(q.num2)}</div>
+                    </div>
+                `;
+            } else if (vt === "two_numbers") {
+                visualBox.innerHTML = `
+                    <div class="flex items-center justify-center gap-8 text-3xl font-black">
+                        <div class="bg-emerald-500 text-white p-5 rounded-2xl shadow-md">${toArabicDigits(q.num1)}</div>
+                        <div class="text-gray-400">أمْ</div>
+                        <div class="bg-blue-500 text-white p-5 rounded-2xl shadow-md">${toArabicDigits(q.num2)}</div>
+                    </div>
+                `;
+            } else if (vt === "number_cards" || vt === "order_cards" || vt === "order_3digits") {
+                let cardsHTML = '';
+                const cards = q.cards || [38, 80, 77];
+                cards.forEach(c => {
+                    cardsHTML += `<div class="bg-gradient-to-tr from-purple-600 to-pink-500 text-white text-2xl font-black px-5 py-3 rounded-2xl shadow-md">${toArabicDigits(c)}</div>`;
+                });
+                visualBox.innerHTML = `<div class="flex flex-wrap items-center justify-center gap-4">${cardsHTML}</div>`;
+            } else if (vt === "prev_next_box") {
+                const target = q.target;
+                if (q.type === 'prev') {
+                    visualBox.innerHTML = `
+                        <div class="flex items-center justify-center gap-4 text-2xl font-black">
+                            <div class="w-16 h-16 rounded-2xl border-4 border-dashed border-brand-purple bg-purple-50 text-brand-purple flex items-center justify-center">؟</div>
+                            <i class="mada-icon mada-ic-arrow-right text-gray-400"></i>
+                            <div class="bg-brand-purple text-white px-6 py-4 rounded-2xl shadow-md">${toArabicDigits(target)}</div>
+                        </div>
+                    `;
+                } else {
+                    visualBox.innerHTML = `
+                        <div class="flex items-center justify-center gap-4 text-2xl font-black">
+                            <div class="bg-brand-purple text-white px-6 py-4 rounded-2xl shadow-md">${toArabicDigits(target)}</div>
+                            <i class="mada-icon mada-ic-arrow-left text-gray-400"></i>
+                            <div class="w-16 h-16 rounded-2xl border-4 border-dashed border-brand-purple bg-purple-50 text-brand-purple flex items-center justify-center">؟</div>
+                        </div>
+                    `;
+                }
+            } else if (vt === "sequence") {
+                let seqHTML = '';
+                q.seq.forEach(s => {
+                    seqHTML += `<div class="bg-white border-2 border-indigo-200 text-indigo-900 font-black text-2xl px-5 py-3 rounded-2xl shadow-sm">${toArabicDigits(s)}</div>`;
+                });
+                visualBox.innerHTML = `<div class="flex flex-wrap items-center justify-center gap-3">${seqHTML}</div>`;
+            } else if (vt === "place_value_table") {
+                visualBox.innerHTML = `
+                    <div class="bg-white rounded-2xl border-2 border-brand-purple overflow-hidden max-w-xs mx-auto w-full shadow-md">
+                        <div class="grid grid-cols-2 bg-brand-purple text-white text-center font-black py-2">
+                            <div>عَشَرَاتٌ</div>
+                            <div>آحَادٌ</div>
+                        </div>
+                        <div class="grid grid-cols-2 text-center text-3xl font-black py-4 text-gray-800">
+                            <div>${toArabicDigits(q.tens)}</div>
+                            <div>${toArabicDigits(q.ones)}</div>
+                        </div>
+                    </div>
+                `;
+            } else if (vt === "highlight_number") {
+                visualBox.innerHTML = `
+                    <div class="text-5xl font-black text-brand-purple bg-white px-8 py-4 rounded-3xl border-2 border-indigo-100 shadow-md">
+                        ${toArabicDigits(q.numStr)}
+                    </div>
+                `;
+            } else if (vt === "svg_shape") {
+                let svgContent = '';
+                if (q.shape === 'square') {
+                    svgContent = `<rect x="20" y="20" width="100" height="100" rx="8" fill="#6C5CE7" stroke="#4834D4" stroke-width="4"/>`;
+                } else if (q.shape === 'triangle') {
+                    svgContent = `<polygon points="70,15 125,115 15,115" fill="#FD79A8" stroke="#E84393" stroke-width="4"/>`;
+                } else if (q.shape === 'circle') {
+                    svgContent = `<circle cx="70" cy="70" r="55" fill="#00CEC9" stroke="#00B894" stroke-width="4"/>`;
+                } else if (q.shape === 'rectangle') {
+                    svgContent = `<rect x="10" y="30" width="120" height="70" rx="8" fill="#FDCB6E" stroke="#E1B12C" stroke-width="4"/>`;
+                }
+                visualBox.innerHTML = `<svg width="140" height="140">${svgContent}</svg>`;
+            } else if (vt === "addition_vertical") {
+                visualBox.innerHTML = `
+                    <div class="bg-white rounded-2xl border-2 border-indigo-200 p-4 font-black text-3xl text-gray-800 tracking-widest text-center min-w-[150px] shadow-sm">
+                        <div>${toArabicDigits(q.num1)}</div>
+                        <div class="border-b-4 border-gray-800 pb-1">+ ${toArabicDigits(q.num2)}</div>
+                        <div class="text-brand-purple pt-1">؟</div>
+                    </div>
+                `;
+            } else {
+                // Default fallback nice icon banner
+                visualBox.innerHTML = `
+                    <div class="text-4xl text-brand-purple">
+                        🧮 ⭐ 📐
+                    </div>
+                `;
+            }
+        }
+
+        function toggleHint() {
+            const hintBox = document.getElementById('hint-box');
+            const q = currentLesson.questions[currentQuestionIdx];
+            hintBox.innerText = "💡 تَلْمِيحٌ: " + q.hint;
+            hintBox.classList.toggle('hidden');
+        }
+
+        function handleAnswer(selectedIdx) {
+            const q = currentLesson.questions[currentQuestionIdx];
+            const isCorrect = (selectedIdx === q.correctIndex);
+
+            const modal = document.getElementById('feedback-modal');
+            const iconEl = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const msgEl = document.getElementById('feedback-message');
+
+            if (isCorrect) {
+                gameScore++;
+                playSound('correct');
+                triggerConfetti();
+
+                iconEl.innerText = "🌟";
+                titleEl.innerText = "إِجَابَةٌ رَائِعَةٌ وَصَحِيحَةٌ!";
+                titleEl.className = "text-2xl md:text-3xl font-black mb-2 text-green-600";
+                msgEl.innerText = q.feedback;
+            } else {
+                playSound('wrong');
+
+                iconEl.innerText = "💡";
+                titleEl.innerText = "حَاوِلْ مَرَّةً أُخْرَى يَا بَطَلُ!";
+                titleEl.className = "text-2xl md:text-3xl font-black mb-2 text-amber-600";
+                msgEl.innerText = "التَّغْذِيَةُ الرَّاجِعَةُ: " + q.feedback;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < currentLesson.questions.length) {
+                loadQuestion();
+            } else {
+                finishLessonGame();
+            }
+        }
+
+        /* ===================================================
+           FINISH LESSON & EVALUATION SYSTEM
+           =================================================== */
+        function finishLessonGame() {
+            playSound('win');
+            triggerConfetti();
+
+            const total = currentLesson.questions.length;
+            let stars = 1;
+            let badgeText = "جَيِّدٌ 🌟";
+
+            if (gameScore >= 9) {
+                stars = 3;
+                badgeText = "ممتاز جداً بطل الرياضيات! 🌟🌟🌟";
+            } else if (gameScore >= 7) {
+                stars = 2;
+                badgeText = "جيد جداً ومتميز! 🌟🌟";
+            } else {
+                stars = 1;
+                badgeText = "استمر في التدرب وسوف تتفوق! 🌟";
+            }
+
+            // Save Lesson Score
+            lessonScores[currentLesson.id] = {
+                score: gameScore,
+                stars: stars,
+                total: total
+            };
+            saveState();
+
+            // Populate Result Screen
+            document.getElementById('result-student-name').innerText = studentName;
+            document.getElementById('result-lesson-name').innerText = currentLesson.title;
+            document.getElementById('result-correct-count').innerText = `${toArabicDigits(gameScore)} مِنْ ${toArabicDigits(total)}`;
+            document.getElementById('result-badge-text').innerText = badgeText;
+
+            // Render Stars
+            const starsBox = document.getElementById('result-stars-box');
+            starsBox.innerHTML = getStarsSVG(stars);
+
+            showScreen('screen-result');
+        }
+
+        function retryCurrentLesson() {
+            if (currentLesson) {
+                startLesson(currentLesson.id);
+            }
+        }
+
+        /* ===================================================
+           CONFETTI PARTICLE SYSTEM
+           =================================================== */
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#6C5CE7', '#FD79A8', '#00CEC9', '#FDCB6E', '#007A3D', '#EE2A35'];
+
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: Math.random() * 5 + 2,
+                    vx: Math.random() * 4 - 2
+                });
+            }
+
+            let animationFrame;
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (particles.some(p => p.y < canvas.height)) {
+                    animationFrame = requestAnimationFrame(render);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            render();
+        }
+    </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

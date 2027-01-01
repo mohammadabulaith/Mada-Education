@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خزنة الأعداد - جمع عددين ضمن 999 بدون حمل</title>
+    <style>
+        :root {
+            --primary-bg: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #780206 100%);
+            --vault-color: linear-gradient(145deg, #6a11cb, #2575fc);
+            --vault-door: #4e54c8;
+            --gold-color: #ffd700;
+            --btn-hover: #ff9f43;
+            --success-color: #2ed573;
+            --error-color: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            background: #0f172a;
+            background-image: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* Header & Progress Bar */
+        .header {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 2rem;
+            margin: 5px 0;
+            color: #f1c40f;
+            text-shadow: 0 4px 10px rgba(241, 196, 15, 0.3), 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .stats-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .stat-item {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.1);
+            height: 14px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        /* Main Game Layout */
+        .game-container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Question Box */
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e293b;
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border: 3px solid #f1c40f;
+            position: relative;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            direction: rtl;
+            display: inline-block;
+        }
+
+        .display-answer {
+            display: inline-block;
+            min-width: 100px;
+            height: 45px;
+            background: #e2e8f0;
+            border-bottom: 4px solid #3b82f6;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-size: 1.8rem;
+            color: #0f172a;
+            line-height: 45px;
+            vertical-align: middle;
+            padding: 0 10px;
+            letter-spacing: 2px;
+        }
+
+        /* 3D Vault Area */
+        .vault-wrapper {
+            perspective: 1000px;
+            width: 260px;
+            height: 240px;
+            margin: 5px 0;
+            position: relative;
+        }
+
+        .vault {
+            width: 100%;
+            height: 100%;
+            background: var(--vault-color);
+            border-radius: 25px;
+            position: relative;
+            box-shadow: 
+                0 20px 35px rgba(0, 0, 0, 0.6),
+                inset 0 2px 5px rgba(255, 255, 255, 0.4),
+                inset 0 -5px 15px rgba(0, 0, 0, 0.5);
+            border: 4px solid #a855f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Inside Treasure */
+        .treasure-inside {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.3s;
+            z-index: 1;
+        }
+
+        .treasure-icon {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 15px #ffd700);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .treasure-text {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px #000;
+            margin-top: 5px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); }
+            100% { transform: scale(1.08); }
+        }
+
+        /* Vault Door */
+        .vault-door {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 20px;
+            border: 6px solid #60a5fa;
+            top: 0;
+            right: 0;
+            transform-origin: right center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .vault-door.open {
+            transform: rotateY(-110deg);
+        }
+
+        /* Vault Dial Wheel */
+        .dial-wheel {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #cbd5e1 0%, #64748b 100%);
+            border: 6px solid #334155;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.8);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease;
+        }
+
+        .dial-center {
+            width: 35px;
+            height: 35px;
+            background: #1e293b;
+            border-radius: 50%;
+            border: 3px solid #f1c40f;
+        }
+
+        .dial-handle {
+            position: absolute;
+            width: 80px;
+            height: 12px;
+            background: #475569;
+            border-radius: 6px;
+        }
+
+        .dial-handle:nth-child(2) { transform: rotate(45deg); }
+        .dial-handle:nth-child(3) { transform: rotate(90deg); }
+        .dial-handle:nth-child(4) { transform: rotate(135deg); }
+
+        .keyhole {
+            width: 12px;
+            height: 20px;
+            background: #0f172a;
+            margin-top: 15px;
+            border-radius: 6px 6px 2px 2px;
+            border: 1px solid #94a3b8;
+        }
+
+        /* Numpad Keypad */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 320px;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .key-btn {
+            background: linear-gradient(180deg, #38bdf8, #0284c7);
+            color: white;
+            font-size: 1.6rem;
+            font-weight: bold;
+            padding: 12px 0;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0369a1, 0 5px 10px rgba(0,0,0,0.3);
+            transition: all 0.1s ease;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .key-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #0369a1, 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .key-btn.clear {
+            background: linear-gradient(180deg, #f43f5e, #be123c);
+            box-shadow: 0 4px 0 #9f1239, 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        .key-btn.confirm {
+            background: linear-gradient(180deg, #22c55e, #15803d);
+            box-shadow: 0 4px 0 #166534, 0 5px 10px rgba(0,0,0,0.3);
+            grid-column: span 3;
+            font-size: 1.4rem;
+            margin-top: 5px;
+        }
+
+        /* Toast / Feedback Messages */
+        .feedback-message {
+            min-height: 48px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            width: 100%;
+        }
+
+        .feedback-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feedback-message.correct {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+            border: 1px solid #2ed573;
+        }
+
+        .feedback-message.wrong {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            border: 1px solid #ff4757;
+        }
+
+        /* Final Result Overlay Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .result-card {
+            background: #1e293b;
+            border: 3px solid #f1c40f;
+            border-radius: 25px;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .result-card {
+            transform: scale(1);
+        }
+
+        .result-title {
+            font-size: 2rem;
+            color: #f1c40f;
+            margin-bottom: 10px;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            color: #38ef7d;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(217, 119, 6, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer Credits */
+        .footer {
+            margin-top: 15px;
+            text-align: center;
+            width: 100%;
+            font-size: 0.95rem;
+            padding: 10px;
+        }
+
+        .teacher-credit {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0,0,0,0.8);
+            margin-bottom: 4px;
+        }
+
+        .license {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-height: 700px) {
+            .vault-wrapper { height: 180px; width: 200px; }
+            .dial-wheel { width: 70px; height: 70px; }
+            .question-card { padding: 10px; }
+            .question-text { font-size: 1.4rem; }
+            .key-btn { padding: 8px 0; font-size: 1.3rem; }
+        }
+    </style>
+
+<style>
+
+/* ===== إصلاحات منصة مدى: أوفلاين، RTL، لمس، فيض ===== */
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Noto Naskh Arabic',Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+button{min-height:44px!important;min-width:44px;touch-action:manipulation}
+input{min-height:44px!important}
+img,svg,canvas,video{max-width:100%}
+i[class*="fa-"]{font-style:normal;display:inline-block;line-height:1}
+.mada-credit{position:relative;z-index:5;text-align:center;padding:14px 12px 18px;font-weight:800;font-size:15px;line-height:1.9;color:#fde68a;background:rgba(2,6,23,.92);border-top:3px solid #f59e0b}
+.mada-credit .mada-platform{color:#5eead4}
+.mada-credit .mada-license{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;direction:ltr;unicode-bidi:embed}
+@media(max-width:640px){
+  .min-w-\[950px\]{min-width:0!important;padding:1rem!important}
+  .grid-cols-10{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .w-64{width:min(16rem,78vw)!important}.h-64{height:min(16rem,78vw)!important}
+  .w-48{width:min(12rem,70vw)!important}.h-48{height:min(12rem,70vw)!important}
+  .avatar-card{padding-left:.25rem!important;padding-right:.25rem!important;overflow:hidden}
+  .avatar-card span,.avatar-card div{font-size:13px!important;white-space:nowrap}
+}
+
+
+</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body>
+<div class="header">
+        <h1 class="title">🔐 خزنة الأعداد</h1>
+        <div class="subtitle">الرياضيات - للصف الثالث الأساسي: جمع عددين ضمن 999 بدون حمل</div>
+        
+        <div class="stats-card">
+            <div class="stat-item">السؤال: <span id="current-q">١</span> / <span id="total-q">١٠</span></div>
+            <div class="stat-item" style="color: #ffd700;">النقاط: <span id="score">٠</span> 🏆</div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <!-- Question Display Card -->
+        <div class="question-card">
+            <span class="question-text" id="question-text">...</span>
+            <div class="display-answer" id="user-input"></div>
+        </div>
+
+        <!-- 3D Digital Vault -->
+        <div class="vault-wrapper">
+            <div class="vault">
+                <div class="treasure-inside">
+                    <div class="treasure-icon" id="treasure-icon">🏆</div>
+                    <div class="treasure-text">أحسنت! الكنز لك</div>
+                </div>
+                <div class="vault-door" id="vault-door">
+                    <div class="dial-wheel" id="dial-wheel">
+                        <div class="dial-handle"></div>
+                        <div class="dial-handle"></div>
+                        <div class="dial-handle"></div>
+                        <div class="dial-handle"></div>
+                        <div class="dial-center"></div>
+                    </div>
+                    <div class="keyhole"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Toast Message -->
+        <div class="feedback-message" id="feedback"></div>
+
+        <!-- On-Screen Keypad -->
+        <div class="keypad">
+            <button class="key-btn" onclick="appendNum('7')">٧</button>
+            <button class="key-btn" onclick="appendNum('8')">٨</button>
+            <button class="key-btn" onclick="appendNum('9')">٩</button>
+            <button class="key-btn" onclick="appendNum('4')">٤</button>
+            <button class="key-btn" onclick="appendNum('5')">٥</button>
+            <button class="key-btn" onclick="appendNum('6')">٦</button>
+            <button class="key-btn" onclick="appendNum('1')">١</button>
+            <button class="key-btn" onclick="appendNum('2')">٢</button>
+            <button class="key-btn" onclick="appendNum('3')">٣</button>
+            <button class="key-btn clear" onclick="clearInput()">مسح ✖</button>
+            <button class="key-btn" onclick="appendNum('0')">٠</button>
+            <button class="key-btn confirm" onclick="checkAnswer()">تأكيد الإجابة 🔓</button>
+        </div>
+    </div>
+
+    <!-- Modal for End Game Result -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="result-card">
+            <div style="font-size: 4rem;">🎉</div>
+            <h2 class="result-title">ممتاز! أنهيت التحدي</h2>
+            <p style="font-size: 1.2rem; color: #cbd5e1;">لقد قمت بفتح جميع الخزائن بنجاح!</p>
+            <div class="result-score" id="final-score">٠ / ١٠</div>
+            <button class="restart-btn" onclick="resetGame()">ابدأ من جديد 🔄</button>
+        </div>
+    </div>
+
+    <!-- Teacher Credit & License Footer -->
+    <footer class="footer">
+        <div class="teacher-credit">إعداد المعلم: محمد أحمد ابو عره - مدرسة ذكور ابن الهيثم الأساسية</div>
+        <div class="license">مرخص بموجب رخصة المشاع الإبداعي (CC BY-NC-ND 4.0)</div>
+    </footer>
+
+    <script>
+        /**
+         * قائمة الأسئلة القابلة للتعديل
+         * تنبيه: جميع العمليات الحسابية تُمثّل "جمع عددين ضمن 999 بدون حمل"
+         */
+        const questionsList = [
+            { num1: 123, num2: 452, answer: 575, hint: "اجمع الآحاد مع الآحاد، والعشرات مع العشرات، والمئات مع المئات." },
+            { num1: 304, num2: 165, answer: 469, hint: "٤ + ٥ = ٩ في الآحاد." },
+            { num1: 512, num2: 243, answer: 755, hint: "٢ + ٣ = ٥ في الآحاد، و١ + ٤ = ٥ في العشرات." },
+            { num1: 620, num2: 158, answer: 778, hint: "٠ + ٨ = ٨ في منزل الآحاد." },
+            { num1: 431, num2: 325, answer: 756, hint: "تأكد من جمع المئات: ٤ + ٣ = ٧." },
+            { num1: 205, num2: 571, answer: 776, hint: "٥ + ١ = ٦ في الآحاد." },
+            { num1: 710, num2: 186, answer: 896, hint: "١ + ٨ = ٩ في منزل العشرات." },
+            { num1: 333, num2: 444, answer: 777, hint: "اجمع كل منزلة على حدة: ٣ + ٤ = ٧." },
+            { num1: 501, num2: 293, answer: 794, hint: "١ + ٣ = ٤ في الآحاد." },
+            { num1: 814, num2: 132, answer: 946, hint: "٤ + ٢ = ٦ في الآحاد." }
+        ];
+
+        // رموز الكنوز المفاجئة داخل الخزنة
+        const treasures = ["🪙", "💰", "💎", "👑", "🏆", "🌟", "🪙", "👑", "💎", "🏆"];
+
+        // تحويل الأرقام الإنجليزية إلى أرقام عربية هندية للعرض
+        const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        function toArabicDigits(num) {
+            return num.toString().replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        // تحويل الأرقام العربية الهندية إلى إنجليزية للعمليات الحسابية
+        function toEnglishDigits(str) {
+            return str.replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+        }
+
+        // حالة اللعبة الحالية
+        let currentIndex = 0;
+        let score = 0;
+        let currentInput = "";
+        let isLocked = false; // لمنع الإدخال أثناء حركة فتح الخزنة
+
+        // عناصر الواجهة
+        const questionTextEl = document.getElementById("question-text");
+        const userInputEl = document.getElementById("user-input");
+        const currentQEl = document.getElementById("current-q");
+        const totalQEl = document.getElementById("total-q");
+        const scoreEl = document.getElementById("score");
+        const progressBarEl = document.getElementById("progress-bar");
+        const vaultDoorEl = document.getElementById("vault-door");
+        const dialWheelEl = document.getElementById("dial-wheel");
+        const feedbackEl = document.getElementById("feedback");
+        const resultModalEl = document.getElementById("result-modal");
+        const finalScoreEl = document.getElementById("final-score");
+        const treasureIconEl = document.getElementById("treasure-icon");
+        const treasureInsideEl = document.querySelector(".treasure-inside");
+
+        // تهيئة اللعبة عند التحميل
+        window.onload = function() {
+            totalQEl.textContent = toArabicDigits(questionsList.length);
+            loadQuestion();
+        };
+
+        // تحميل السؤال الحالي
+        function loadQuestion() {
+            isLocked = false;
+            currentInput = "";
+            userInputEl.textContent = "";
+            feedbackEl.className = "feedback-message";
+            feedbackEl.textContent = "";
+            
+            // إغلاق الخزنة
+            vaultDoorEl.classList.remove("open");
+            treasureInsideEl.style.opacity = "0";
+
+            const q = questionsList[currentIndex];
+            questionTextEl.textContent = `${toArabicDigits(q.num1)} + ${toArabicDigits(q.num2)} = `;
+            currentQEl.textContent = toArabicDigits(currentIndex + 1);
+
+            // تحديث شريط التقدم
+            const progress = (currentIndex / questionsList.length) * 100;
+            progressBarEl.style.width = `${progress}%`;
+        }
+
+        // إضافة رقم من لوحة الأرقام
+        function appendNum(numStr) {
+            if (isLocked) return;
+            if (currentInput.length < 4) { // أقصى عدد منازل
+                currentInput += numStr;
+                userInputEl.textContent = toArabicDigits(currentInput);
+            }
+        }
+
+        // مسح المدخلات
+        function clearInput() {
+            if (isLocked) return;
+            currentInput = "";
+            userInputEl.textContent = "";
+        }
+
+        // التحقق من الإجابة
+        function checkAnswer() {
+            if (isLocked || currentInput === "") return;
+
+            const q = questionsList[currentIndex];
+            const userNum = parseInt(currentInput, 10);
+
+            if (userNum === q.answer) {
+                // إجابة صحيحة
+                isLocked = true;
+                score++;
+                scoreEl.textContent = toArabicDigits(score);
+
+                // اختيار كنز عشوائي أو بحسب السؤال
+                treasureIconEl.textContent = treasures[currentIndex % treasures.length];
+
+                // حركة فتح الخزنة
+                dialWheelEl.style.transform = "rotate(360deg)";
+                setTimeout(() => {
+                    vaultDoorEl.classList.add("open");
+                    treasureInsideEl.style.opacity = "1";
+                }, 400);
+
+                // إظهار رسالة نجاح
+                feedbackEl.textContent = "إجابة صحيحة! أحسنت يا بطل 🌟";
+                feedbackEl.className = "feedback-message show correct";
+
+                // الانتقال للسؤال التالي بعد وقت قصير
+                setTimeout(() => {
+                    currentIndex++;
+                    dialWheelEl.style.transform = "rotate(0deg)";
+                    if (currentIndex < questionsList.length) {
+                        loadQuestion();
+                    } else {
+                        showFinalResult();
+                    }
+                }, 2200);
+
+            } else {
+                // إجابة خاطئة
+                feedbackEl.textContent = `فكر جيداً ثم حاول مرة أخرى! 💡 (تلميح: ${q.hint})`;
+                feedbackEl.className = "feedback-message show wrong";
+                
+                // تأثير اهتزاز بسيط للخزنة للتعبير عن الخطأ
+                vaultDoorEl.style.transform = "translateX(-8px)";
+                setTimeout(() => vaultDoorEl.style.transform = "translateX(8px)", 100);
+                setTimeout(() => vaultDoorEl.style.transform = "translateX(0)", 200);
+            }
+        }
+
+        // عرض النتيجة النهائية
+        function showFinalResult() {
+            progressBarEl.style.width = "100%";
+            finalScoreEl.textContent = `${toArabicDigits(score)} / ${toArabicDigits(questionsList.length)}`;
+            resultModalEl.classList.add("active");
+        }
+
+        // إعادة تشغيل اللعبة
+        function resetGame() {
+            currentIndex = 0;
+            score = 0;
+            scoreEl.textContent = toArabicDigits(0);
+            resultModalEl.classList.remove("active");
+            loadQuestion();
+        }
+    </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

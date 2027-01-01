@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سباق الغواصات الذكية: رحلة الأعماق</title>
+  <!-- استدعاء خط عربي واضح ومقروء للأطفال والسبورة الذكية -->
+
+
+
+
+<style>
+    /* ==========================================================================
+       الإعدادات العامة والمتغيرات البصرية
+       ========================================================================== */
+    :root {
+      --font-main: 'Cairo', system-ui, -apple-system, sans-serif;
+      --ui-scale: 1;
+      --btn-padding: 0.75rem 1rem;
+      --question-size: 1.25rem;
+      --option-size: 1.1rem;
+      --sub-size: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-main);
+      background: #041e3a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* تكيف الأحجام حسب نوع الجهاز المختار من المعلم */
+    body.device-smartboard {
+      --btn-padding: 1rem 1.25rem;
+      --question-size: 1.45rem;
+      --option-size: 1.25rem;
+      --sub-size: 76px;
+    }
+    body.device-desktop {
+      --btn-padding: 0.7rem 1rem;
+      --question-size: 1.2rem;
+      --option-size: 1.05rem;
+      --sub-size: 66px;
+    }
+    body.device-tablet {
+      --btn-padding: 0.75rem 0.9rem;
+      --question-size: 1.15rem;
+      --option-size: 1rem;
+      --sub-size: 60px;
+    }
+    body.device-mobile {
+      --btn-padding: 0.55rem 0.75rem;
+      --question-size: 1rem;
+      --option-size: 0.92rem;
+      --sub-size: 52px;
+    }
+
+    /* ==========================================================================
+       مشهد المحيط شبه ثلاثي الأبعاد الخفيف والمتدرج
+       ========================================================================== */
+    .ocean-lane {
+      background: linear-gradient(
+        180deg,
+        #38bdf8 0%,
+        #0284c7 18%,
+        #0369a1 40%,
+        #075985 65%,
+        #0c4a6e 85%,
+        #06233b 100%
+      );
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* أشعة شمس خفيفة في أعلى الماء */
+    .sun-rays {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 32%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 75%);
+      pointer-events: none;
+    }
+
+    /* فقاعات الماء الهادئة */
+    .bubble {
+      position: absolute;
+      bottom: -20px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.15));
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-480px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* تمايل الأعشاب البحرية في القاع */
+    .seaweed {
+      transform-origin: bottom center;
+      animation: swaySeaweed 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes swaySeaweed {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(6deg); }
+    }
+
+    /* ==========================================================================
+       حركات الغواصة والانغماس والسونار والكنز
+       ========================================================================== */
+    .submarine-wrapper {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: var(--sub-size);
+      height: var(--sub-size);
+      transition: top 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+      will-change: top, transform;
+    }
+
+    /* طفو خفيف أثناء الانتظار */
+    .submarine-idle {
+      animation: subHover 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes subHover {
+      0% { transform: translateY(-3px) rotate(-1.5deg); }
+      100% { transform: translateY(4px) rotate(1.5deg); }
+    }
+
+    /* اندفاع الغواصة عند الغوص */
+    .submarine-diving {
+      animation: subDiveTilt 2.5s ease-in-out forwards;
+    }
+
+    @keyframes subDiveTilt {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(16deg) scale(1.06); }
+      75% { transform: rotate(12deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* اهتزاز عند الإجابة الخاطئة */
+    .submarine-shake {
+      animation: subShake 0.55s ease-in-out;
+    }
+
+    @keyframes subShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-4deg); }
+      40% { transform: translateX(8px) rotate(4deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(2deg); }
+    }
+
+    /* نبضة السونار الدائرية */
+    .sonar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sonar-active .sonar-ring {
+      animation: sonarPulse 1.3s ease-out 2;
+    }
+
+    @keyframes sonarPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3.4);
+        opacity: 0;
+      }
+    }
+
+    /* توهج الكنز في القاع */
+    .treasure-glow {
+      animation: treasurePulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes treasurePulse {
+      0% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.45)); transform: scale(1); }
+      100% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)); transform: scale(1.06); }
+    }
+
+    .treasure-opened {
+      filter: drop-shadow(0 0 22px var(--team-glow, #facc15)) !important;
+      transform: scale(1.18) !important;
+      transition: all 0.6s ease;
+    }
+
+    /* ==========================================================================
+       وضع تقليل الحركة (Reduce Motion)
+       ========================================================================== */
+    body.reduce-motion .bubble,
+    body.reduce-motion .seaweed,
+    body.reduce-motion .submarine-idle,
+    body.reduce-motion .treasure-glow {
+      animation: none !important;
+    }
+    body.reduce-motion .bubble {
+      display: none !important;
+    }
+    body.reduce-motion .sonar-ring {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       تنسيق الطرح العمودي والبطاقات التفاعلية
+       ========================================================================== */
+    .vertical-math-box {
+      direction: ltr;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-family: 'Cairo', monospace;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      padding: 0.55rem 1.25rem;
+      border-radius: 0.9rem;
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      line-height: 1.25;
+    }
+
+    .vertical-math-line {
+      width: 100%;
+      height: 3px;
+      background-color: #0f172a;
+      margin: 4px 0;
+      border-radius: 2px;
+    }
+
+    .option-btn {
+      padding: var(--btn-padding);
+      font-size: var(--option-size);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .question-text {
+      font-size: var(--question-size);
+    }
+
+    /* شريط التمرير اللطيف عند الحاجة على الشاشات الصغيرة */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+
+<style>
+
+/* بديل محلي كامل لأدوات التنسيق — يعمل دون اتصال */
+*,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Kufi Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote{margin:0}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+button,input,select,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}
+button{cursor:pointer;background:transparent;background-image:none;text-transform:none}
+button:disabled{cursor:default;opacity:.65}
+img,svg,video,canvas{display:block;vertical-align:middle;max-width:100%}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:inherit}
+table{border-collapse:collapse}
+@keyframes mada-spin{to{transform:rotate(360deg)}}
+@keyframes mada-ping{75%,100%{transform:scale(2);opacity:0}}
+@keyframes mada-pulse{50%{opacity:.5}}
+@keyframes mada-bounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+@keyframes mada-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.animate-float{animation:mada-float 4s ease-in-out infinite}
+.fa-solid,.fa-regular,.fa-brands,.fas,.far,.fab{font-style:normal;display:inline-block;line-height:1}
+
+.absolute{position:absolute}
+.accent-amber-400{accent-color:#fbbf24}
+.accent-emerald-400{accent-color:#34d399}
+.animate-bounce{animation:mada-bounce 1s infinite}
+.backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.backdrop-blur-sm{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.bg-amber-400\/20{background-color:rgba(251,191,36,0.2)}
+.bg-amber-500{background-color:#f59e0b}
+.bg-amber-500\/20{background-color:rgba(245,158,11,0.2)}
+.bg-amber-500\/30{background-color:rgba(245,158,11,0.3)}
+.bg-clip-text{-webkit-background-clip:text;background-clip:text}
+.bg-cyan-400\/20{background-color:rgba(34,211,238,0.2)}
+.bg-cyan-500\/20{background-color:rgba(6,182,212,0.2)}
+.bg-emerald-500{background-color:#10b981}
+.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
+.bg-emerald-500\/25{background-color:rgba(16,185,129,0.25)}
+.bg-emerald-600{background-color:#059669}
+.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-g-from,transparent),var(--tw-g-via,var(--tw-g-from,transparent)),var(--tw-g-to,transparent))}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-g-from,transparent),var(--tw-g-via,var(--tw-g-from,transparent)),var(--tw-g-to,transparent))}
+.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-g-from,transparent),var(--tw-g-via,var(--tw-g-from,transparent)),var(--tw-g-to,transparent))}
+.bg-rose-500\/20{background-color:rgba(244,63,94,0.2)}
+.bg-rose-500\/25{background-color:rgba(244,63,94,0.25)}
+.bg-rose-600{background-color:#e11d48}
+.bg-sky-500{background-color:#0ea5e9}
+.bg-sky-500\/20{background-color:rgba(14,165,233,0.2)}
+.bg-sky-950\/80{background-color:rgba(8,47,73,0.8)}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-800\/70{background-color:rgba(30,41,59,0.7)}
+.bg-slate-800\/75{background-color:rgba(30,41,59,0.75)}
+.bg-slate-800\/90{background-color:rgba(30,41,59,0.9)}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-900\/85{background-color:rgba(15,23,42,0.85)}
+.bg-slate-900\/90{background-color:rgba(15,23,42,0.9)}
+.bg-slate-900\/95{background-color:rgba(15,23,42,0.95)}
+.bg-slate-950{background-color:#020617}
+.bg-slate-950\/80{background-color:rgba(2,6,23,0.8)}
+.bg-slate-950\/85{background-color:rgba(2,6,23,0.85)}
+.bg-slate-950\/92{background-color:rgba(2,6,23,0.92)}
+.block{display:block}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-amber-300{border-color:#fcd34d}
+.border-amber-400{border-color:#fbbf24}
+.border-amber-400\/40{border-color:rgba(251,191,36,0.4)}
+.border-amber-400\/50{border-color:rgba(251,191,36,0.5)}
+.border-amber-400\/60{border-color:rgba(251,191,36,0.6)}
+.border-amber-400\/70{border-color:rgba(251,191,36,0.7)}
+.border-b{border-bottom-width:1px}
+.border-cyan-300{border-color:#67e8f9}
+.border-cyan-400\/30{border-color:rgba(34,211,238,0.3)}
+.border-cyan-400\/40{border-color:rgba(34,211,238,0.4)}
+.border-cyan-400\/50{border-color:rgba(34,211,238,0.5)}
+.border-cyan-400\/60{border-color:rgba(34,211,238,0.6)}
+.border-cyan-400\/70{border-color:rgba(34,211,238,0.7)}
+.border-emerald-300{border-color:#6ee7b7}
+.border-emerald-400{border-color:#34d399}
+.border-emerald-400\/50{border-color:rgba(52,211,153,0.5)}
+.border-emerald-400\/70{border-color:rgba(52,211,153,0.7)}
+.border-purple-400\/70{border-color:rgba(192,132,252,0.7)}
+.border-rose-300{border-color:#fda4af}
+.border-rose-400{border-color:#fb7185}
+.border-rose-400\/50{border-color:rgba(251,113,133,0.5)}
+.border-rose-400\/70{border-color:rgba(251,113,133,0.7)}
+.border-sky-400\/30{border-color:rgba(56,189,248,0.3)}
+.border-sky-400\/40{border-color:rgba(56,189,248,0.4)}
+.border-sky-400\/50{border-color:rgba(56,189,248,0.5)}
+.border-sky-500\/30{border-color:rgba(14,165,233,0.3)}
+.border-sky-500\/50{border-color:rgba(14,165,233,0.5)}
+.border-slate-600{border-color:#475569}
+.border-slate-700{border-color:#334155}
+.border-slate-700\/80{border-color:rgba(51,65,85,0.8)}
+.border-t{border-top-width:1px}
+.border-white\/15{border-color:rgba(255,255,255,0.15)}
+.border-white\/20{border-color:rgba(255,255,255,0.2)}
+.bottom-0{bottom:0}
+.col-span-4{grid-column:span 4 / span 4}
+.col-span-8{grid-column:span 8 / span 8}
+.cursor-pointer{cursor:pointer}
+.drop-shadow{filter:drop-shadow(0 1px 2px rgba(0,0,0,.1))}
+.drop-shadow-lg{filter:drop-shadow(0 10px 8px rgba(0,0,0,.04))}
+.duration-500{transition-duration:500ms}
+.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-semibold{font-weight:600}
+.from-amber-300{--tw-g-from:#fcd34d}
+.from-amber-400{--tw-g-from:#fbbf24}
+.from-amber-500\/25{--tw-g-from:rgba(245,158,11,0.25)}
+.from-cyan-400{--tw-g-from:#22d3ee}
+.from-cyan-500{--tw-g-from:#06b6d4}
+.from-emerald-400{--tw-g-from:#34d399}
+.from-orange-500{--tw-g-from:#f97316}
+.from-sky-900{--tw-g-from:#0c4a6e}
+.from-slate-800\/90{--tw-g-from:rgba(30,41,59,0.9)}
+.from-slate-950{--tw-g-from:#020617}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h-10{height:2.5rem}
+.h-11{height:2.75rem}
+.h-14{height:3.5rem}
+.h-2\.5{height:0.625rem}
+.h-5{height:1.25rem}
+.h-full{height:100%}
+.hidden{display:none}
+.inline-flex{display:inline-flex}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.inset-x-0{left:0;right:0}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-none{line-height:1}
+.leading-snug{line-height:1.375}
+.leading-tight{line-height:1.25}
+.max-w-4xl{max-width:56rem}
+.max-w-5xl{max-width:64rem}
+.max-w-\[1920px\]{max-width:1920px}
+.max-w-md{max-width:28rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.min-h-0{min-height:0}
+.min-h-\[340px\]{min-height:340px}
+.min-h-screen{min-height:100vh}
+.mt-1{margin-top:0.25rem}
+.mt-3{margin-top:0.75rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+.my-auto{margin-top:auto;margin-bottom:auto}
+.opacity-50{opacity:.5}
+.overflow-hidden{overflow:hidden}
+.overflow-visible{overflow:visible}
+.overflow-y-auto{overflow-y:auto}
+.p-1{padding:0.25rem}
+.p-1\.5{padding:0.375rem}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-0\.5{padding-bottom:0.125rem}
+.pb-2{padding-bottom:0.5rem}
+.pointer-events-none{pointer-events:none}
+.pt-0\.5{padding-top:0.125rem}
+.pt-2{padding-top:0.5rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2rem;padding-right:2rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.relative{position:relative}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.scale-\[1\.02\]{--tw-sc:1.02;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.select-none{user-select:none}
+.shadow{box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06)}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.shadow-inner{box-shadow:inset 0 2px 4px rgba(0,0,0,.06)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+.shrink-0{flex-shrink:0}
+.space-y-1>:not([hidden])~:not([hidden]){margin-top:0.25rem}
+.space-y-2>:not([hidden])~:not([hidden]){margin-top:0.5rem}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-5xl{font-size:3rem;line-height:1}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-amber-200{color:#fde68a}
+.text-amber-300{color:#fcd34d}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-cyan-200{color:#a5f3fc}
+.text-cyan-300{color:#67e8f9}
+.text-emerald-200{color:#a7f3d0}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-400{color:#34d399}
+.text-emerald-500\/80{color:rgba(16,185,129,0.8)}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-purple-300{color:#d8b4fe}
+.text-right{text-align:right}
+.text-rose-200{color:#fecdd3}
+.text-rose-300{color:#fda4af}
+.text-rose-400{color:#fb7185}
+.text-sky-200{color:#bae6fd}
+.text-sky-200\/90{color:rgba(186,230,253,0.9)}
+.text-sky-300{color:#7dd3fc}
+.text-sky-400{color:#38bdf8}
+.text-sky-700{color:#0369a1}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-950{color:#020617}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-teal-400\/80{color:rgba(45,212,191,0.8)}
+.text-transparent{color:transparent}
+.text-white{color:#fff}
+.text-white\/85{color:rgba(255,255,255,0.85)}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.to-amber-400{--tw-g-to:#fbbf24}
+.to-amber-500{--tw-g-to:#f59e0b}
+.to-amber-500\/25{--tw-g-to:rgba(245,158,11,0.25)}
+.to-sky-300{--tw-g-to:#7dd3fc}
+.to-slate-900{--tw-g-to:#0f172a}
+.to-slate-950{--tw-g-to:#020617}
+.to-teal-300{--tw-g-to:#5eead4}
+.to-teal-400{--tw-g-to:#2dd4bf}
+.to-yellow-300{--tw-g-to:#fde047}
+.tracking-normal{letter-spacing:0}
+.tracking-wider{letter-spacing:.05em}
+.transform{transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.transition{transition-property:all;transition-duration:.15s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.transition-all{transition-property:all;transition-duration:.15s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.underline{text-decoration:underline}
+.via-blue-950{--tw-g-via:#172554}
+.via-yellow-200{--tw-g-via:#fef08a}
+.via-yellow-400{--tw-g-via:#facc15}
+.via-yellow-400\/25{--tw-g-via:rgba(250,204,21,0.25)}
+.w-11{width:2.75rem}
+.w-5{width:1.25rem}
+.w-6{width:1.5rem}
+.w-full{width:100%}
+.whitespace-pre-line{white-space:pre-line}
+.z-10{z-index:10}
+.z-30{z-index:30}
+.z-50{z-index:50}
+.shadow-amber-500\/25{box-shadow:0 10px 25px -5px rgba(245,158,11,0.25),0 8px 10px -6px rgba(245,158,11,0.25)}
+.active\:scale-95:active{--tw-sc:0.95;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.focus\:border-amber-400:focus{border-color:#fbbf24}
+.focus\:border-cyan-400:focus{border-color:#22d3ee}
+.focus\:outline-none:focus{outline:none}
+.hover\:bg-amber-400:hover{background-color:#fbbf24}
+.hover\:bg-emerald-400:hover{background-color:#34d399}
+.hover\:bg-sky-400:hover{background-color:#38bdf8}
+.hover\:bg-sky-900\/80:hover{background-color:rgba(12,74,110,0.8)}
+.hover\:bg-slate-700:hover{background-color:#334155}
+.hover\:border-amber-300:hover{border-color:#fcd34d}
+.hover\:from-amber-300:hover{--tw-g-from:#fcd34d}
+.hover\:from-emerald-300:hover{--tw-g-from:#6ee7b7}
+.hover\:to-teal-300:hover{--tw-g-to:#5eead4}
+.hover\:to-yellow-300:hover{--tw-g-to:#fde047}
+@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:768px){.md\:inline{display:inline}}
+@media (min-width:640px){.sm\:col-span-4{grid-column:span 4 / span 4}}
+@media (min-width:640px){.sm\:col-span-8{grid-column:span 8 / span 8}}
+@media (min-width:640px){.sm\:flex-row{flex-direction:row}}
+@media (min-width:640px){.sm\:gap-2{gap:0.5rem}}
+@media (min-width:640px){.sm\:gap-3{gap:0.75rem}}
+@media (min-width:640px){.sm\:h-11{height:2.75rem}}
+@media (min-width:640px){.sm\:inline-block{display:inline-block}}
+@media (min-width:640px){.sm\:min-h-\[390px\]{min-height:390px}}
+@media (min-width:640px){.sm\:p-2\.5{padding:0.625rem}}
+@media (min-width:640px){.sm\:p-3{padding:0.75rem}}
+@media (min-width:640px){.sm\:p-3\.5{padding:0.875rem}}
+@media (min-width:640px){.sm\:p-6{padding:1.5rem}}
+@media (min-width:640px){.sm\:p-7{padding:1.75rem}}
+@media (min-width:640px){.sm\:p-8{padding:2rem}}
+@media (min-width:640px){.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}}
+@media (min-width:640px){.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}}
+@media (min-width:640px){.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}
+@media (min-width:640px){.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}
+@media (min-width:640px){.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}}
+@media (min-width:640px){.sm\:text-6xl{font-size:3.75rem;line-height:1}}
+@media (min-width:640px){.sm\:text-base{font-size:1rem;line-height:1.5rem}}
+@media (min-width:640px){.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}
+@media (min-width:640px){.sm\:text-right{text-align:right}}
+@media (min-width:640px){.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}
+@media (min-width:640px){.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+@media (min-width:640px){.sm\:text-xs{font-size:.75rem;line-height:1rem}}
+@media (min-width:640px){.sm\:w-12{width:3rem}}
+@media (min-width:640px){.sm\:w-auto{width:auto}}
+</style>
+<style>
+/* إصلاحات مدى: فيض الهاتف، لمس، فوتر موحد */
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Noto Kufi Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,Arial,sans-serif!important}
+*{font-family:'Noto Kufi Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+img,canvas,svg,video{max-width:100%}
+button,select,input[type="text"],input[type="number"]{min-height:44px}
+button{touch-action:manipulation}
+.mada-footer{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;align-items:center;justify-content:center;text-align:center;padding:.9rem 1rem 1.2rem;font-weight:800;font-size:.95rem;line-height:1.7}
+.mada-footer .mada-license{unicode-bidi:isolate;letter-spacing:.02em}
+.vertical-math-box{direction:rtl!important}
+.mada-vrow{display:flex;direction:rtl;align-items:center;justify-content:flex-start;width:100%}
+.mada-vsign{width:1.3em;flex:0 0 1.3em;text-align:center;font-weight:900}
+.mada-vnum{display:flex;direction:ltr;unicode-bidi:isolate;flex:1;justify-content:flex-end;gap:.55em}
+.mada-vdigit{min-width:.72em;text-align:center}
+#t1QuestionNumberBadge,#t2QuestionNumberBadge,#t1QuestionTypeBadge,#t2QuestionTypeBadge,#question-counter{white-space:nowrap}
+#stage-title-badge{max-width:64%}
+@media (max-width:640px){
+  body{overflow-x:hidden}
+  .min-w-\[900px\]{min-width:0!important;width:100%!important}
+  .wheel-container{width:min(320px,92vw)!important;height:min(320px,92vw)!important}
+  .wheel-container-3d{max-width:calc(100vw - 2rem)!important}
+  .wheel-container-3d canvas{width:100%!important;height:auto!important}
+  #spinBtnLarge{max-width:calc(100vw - 2rem);white-space:normal}
+  canvas{height:auto}
+  button,select{max-width:100%}
+}
+</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body class="device-smartboard flex flex-col min-h-screen">
+<!-- ========================================================================
+       1. شاشة إعدادات المعلم قبل بدء اللعب (START SCREEN)
+       ======================================================================== -->
+  <div id="setupScreen" class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-b from-sky-900 via-blue-950 to-slate-950 p-3 sm:p-6 flex items-center justify-center">
+    <div class="w-full max-w-5xl bg-slate-900/90 border-2 border-sky-400/40 rounded-3xl shadow-2xl p-4 sm:p-7 backdrop-blur-md my-auto">
+      
+      <!-- ترويسة شاشة الإعدادات -->
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2 bg-sky-500/20 border border-sky-400/40 text-sky-200 px-4 py-1 rounded-full text-xs sm:text-sm font-bold mb-2">
+          <span>🎓 الصف الثالث الأساسي</span>
+          <span>•</span>
+          <span>📐 الرياضيات: الطرح مع استلاف ضمن 9999</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-200 to-sky-300 drop-shadow">
+          🌊 سباق الغواصات الذكية: رحلة الأعماق 🤿
+        </h1>
+        <p class="text-sky-200/90 text-xs sm:text-base mt-1 font-semibold">
+          منافسة جماعية متزامنة بين فريقين لاستكشاف قاع المحيط والوصول إلى الكنز المعرفي!
+        </p>
+      </div>
+
+      <!-- خيارات الجهاز والمستوى والإعدادات العامة -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5 bg-slate-800/70 p-4 rounded-2xl border border-slate-700">
+        <!-- اختيار نوع الجهاز -->
+        <div>
+          <label class="block text-xs sm:text-sm font-bold text-sky-300 mb-1.5">🖥️ نوع جهاز العرض:</label>
+          <select id="deviceSelect" class="w-full bg-slate-900 border-2 border-sky-500/50 rounded-xl px-3 py-2 text-white font-bold text-sm focus:outline-none focus:border-amber-400">
+            <option value="smartboard" selected>سبورة ذكية (أزرار كبيرة ولمس مريح)</option>
+            <option value="desktop">حاسوب / لابتوب</option>
+            <option value="tablet">جهاز لوحي (آيباد / تابلت)</option>
+            <option value="mobile">هاتف ذكي</option>
+          </select>
+        </div>
+
+        <!-- مستوى الصعوبة / الفئة -->
+        <div>
+          <label class="block text-xs sm:text-sm font-bold text-sky-300 mb-1.5">📊 مستوى الأسئلة (الصف الثالث):</label>
+          <select id="difficultySelect" class="w-full bg-slate-900 border-2 border-sky-500/50 rounded-xl px-3 py-2 text-white font-bold text-sm focus:outline-none focus:border-amber-400">
+            <option value="progressive" selected>متدرج (من السهل إلى التحدي - موصى به)</option>
+            <option value="easy">سهل (استلاف بسيط وصياغة قصيرة)</option>
+            <option value="medium">متوسط (استلاف متعدد ومسائل حياتية)</option>
+          </select>
+        </div>
+
+        <!-- الصوت وتقليل الحركة -->
+        <div class="flex flex-col justify-center gap-2">
+          <label class="flex items-center justify-between bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-700 cursor-pointer">
+            <span class="text-xs sm:text-sm font-bold text-emerald-300">🔊 المؤثرات الصوتية</span>
+            <input type="checkbox" id="soundToggleSetup" checked class="w-5 h-5 accent-emerald-400 rounded cursor-pointer">
+          </label>
+          <label class="flex items-center justify-between bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-700 cursor-pointer">
+            <span class="text-xs sm:text-sm font-bold text-amber-300">🍃 تقليل الحركة (للأجهزة الضعيفة)</span>
+            <input type="checkbox" id="motionToggleSetup" class="w-5 h-5 accent-amber-400 rounded cursor-pointer">
+          </label>
+        </div>
+      </div>
+
+      <!-- إعدادات الفريقين (الأيمن والأيسر) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        
+        <!-- بطاقة إعداد الفريق الأول (النصف الأيمن) -->
+        <div class="bg-gradient-to-br from-slate-800/90 to-slate-900 border-2 border-amber-400/50 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bg-amber-500/20 text-amber-300 border border-amber-400/40 px-3 py-0.5 rounded-full text-xs font-extrabold">
+              النصف الأيمن • الفريق الأول
+            </span>
+            <span id="t1PreviewIcon" class="text-2xl">🏴‍☠️</span>
+          </div>
+
+          <label class="block text-xs font-bold text-slate-300 mb-1">اسم الفريق الأول:</label>
+          <input type="text" id="t1NameInput" value="فريق قراصنة العلم" maxlength="22"
+            class="w-full bg-slate-950 border border-slate-600 focus:border-amber-400 rounded-xl px-3 py-2 text-white font-bold text-sm mb-3 focus:outline-none" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">لون الغواصة:</label>
+              <select id="t1ColorSelect" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-2.5 py-2 text-white font-bold text-xs sm:text-sm">
+                <option value="gold" selected>🟡 أصفر ذهبي</option>
+                <option value="coral">🔴 أحمر مرجاني</option>
+                <option value="cyan">🔵 أزرق فيروزي</option>
+                <option value="emerald">🟢 أخضر زمردي</option>
+                <option value="purple">🟣 بنفسجي ملكي</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">أفاتار القبطان:</label>
+              <select id="t1AvatarSelect" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-2.5 py-2 text-white font-bold text-xs sm:text-sm">
+                <option value="🏴‍☠️" selected>🏴‍☠️ قبطان بحري</option>
+                <option value="🤿">🤿 غواص ماهر</option>
+                <option value="🐬">🐬 دولفين ذكي</option>
+                <option value="🐙">🐙 أخطبوط عبقري</option>
+                <option value="🧭">🧭 مستكشف المحيط</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة إعداد الفريق الثاني (النصف الأيسر) -->
+        <div class="bg-gradient-to-br from-slate-800/90 to-slate-900 border-2 border-cyan-400/50 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 px-3 py-0.5 rounded-full text-xs font-extrabold">
+              النصف الأيسر • الفريق الثاني
+            </span>
+            <span id="t2PreviewIcon" class="text-2xl">🐬</span>
+          </div>
+
+          <label class="block text-xs font-bold text-slate-300 mb-1">اسم الفريق الثاني:</label>
+          <input type="text" id="t2NameInput" value="فريق رواد الأعماق" maxlength="22"
+            class="w-full bg-slate-950 border border-slate-600 focus:border-cyan-400 rounded-xl px-3 py-2 text-white font-bold text-sm mb-3 focus:outline-none" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">لون الغواصة:</label>
+              <select id="t2ColorSelect" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-2.5 py-2 text-white font-bold text-xs sm:text-sm">
+                <option value="cyan" selected>🔵 أزرق فيروزي</option>
+                <option value="coral">🔴 أحمر مرجاني</option>
+                <option value="gold">🟡 أصفر ذهبي</option>
+                <option value="emerald">🟢 أخضر زمردي</option>
+                <option value="purple">🟣 بنفسجي ملكي</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">أفاتار القبطان:</label>
+              <select id="t2AvatarSelect" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-2.5 py-2 text-white font-bold text-xs sm:text-sm">
+                <option value="🐬" selected>🐬 دولفين ذكي</option>
+                <option value="🤿">🤿 غواص ماهر</option>
+                <option value="🏴‍☠️">🏴‍☠️ قبطان بحري</option>
+                <option value="🐙">🐙 أخطبوط عبقري</option>
+                <option value="🧭">🧭 مستكشف المحيط</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ملخص القواعد وزر الانطلاق -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-sky-950/80 border border-sky-500/30 rounded-2xl p-4">
+        <div class="text-xs sm:text-sm text-sky-200 space-y-1 text-center sm:text-right">
+          <div>🎯 <strong>الهدف:</strong> الإجابة عن <strong>7 أسئلة</strong> للغوص من السطح (0م) إلى الكنز (700م).</div>
+          <div>🏆 <strong>قاعدة الفوز:</strong> الأعمق غوصًا (الأكثر إجابات صحيحة)، وعند التعادل يفوز <strong>الأسرع زمنًا</strong>!</div>
+        </div>
+        <button id="startGameBtn" type="button"
+          class="w-full sm:w-auto shrink-0 bg-gradient-to-l from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-black text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-xl shadow-amber-500/25 transform transition active:scale-95 cursor-pointer">
+          🚀 ابدأ السباق البحري!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. شاشة اللعب الرئيسية (RUNNING SCREEN)
+       ======================================================================== -->
+  <div id="gameScreen" class="hidden flex-1 flex flex-col w-full max-w-[1920px] mx-auto p-1.5 sm:p-2.5 gap-2">
+    
+    <!-- الشريط العلوي المشترك (البوصلة والمؤقت وأزرار التحكم) -->
+    <header class="bg-slate-900/95 border border-sky-400/30 rounded-2xl px-3 py-1.5 sm:px-5 sm:py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg z-30">
+      
+      <!-- عنوان اللعبة -->
+      <div class="flex items-center gap-2">
+        <span class="text-xl sm:text-2xl">🚤</span>
+        <div>
+          <h2 class="text-sm sm:text-lg font-black text-sky-200 leading-tight">سباق الغواصات الذكية: رحلة الأعماق</h2>
+          <span class="hidden sm:inline-block text-[11px] text-sky-400 font-bold">الصف الثالث الأساسي • الطرح مع استلاف ضمن 9999</span>
+        </div>
+      </div>
+
+      <!-- مؤقت الجولة العام (15:00 بتصميم عداد أكسجين وبوصلة) -->
+      <div class="flex items-center gap-2.5 bg-slate-950 border-2 border-sky-400/50 px-4 py-1 rounded-full shadow-inner">
+        <span class="text-lg sm:text-xl" title="مؤقت الجولة">🧭</span>
+        <div class="flex flex-col items-center">
+          <span class="text-[10px] text-sky-300 font-bold leading-none">زمن الجولة</span>
+          <span id="globalTimerDisplay" class="text-lg sm:text-2xl font-black text-amber-300 tracking-wider leading-tight">15:00</span>
+        </div>
+        <span class="text-xs bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full font-bold hidden md:inline">O₂ 100%</span>
+      </div>
+
+      <!-- أزرار التحكم السريعة -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="toggleSoundBtn" type="button" title="تشغيل / إيقاف الصوت"
+          class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white px-2.5 py-2 rounded-xl text-sm sm:text-base font-bold transition active:scale-95">
+          🔊
+        </button>
+        <button id="toggleMotionBtn" type="button" title="تقليل الحركة"
+          class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95">
+          🍃 حركة
+        </button>
+        <button id="pauseGameBtn" type="button" title="إيقاف مؤقت"
+          class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-black transition active:scale-95 shadow">
+          ⏸️ إيقاف
+        </button>
+      </div>
+    </header>
+
+    <!-- منطقة اللعب المقسومة إلى نصفين متزامنين (يمين: الفريق 1 | يسار: الفريق 2) -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3 min-h-0">
+      
+      <!-- ================= النصف الأيمن: الفريق الأول ================= -->
+      <section id="team1Panel" class="bg-slate-900/85 border-2 border-amber-400/60 rounded-2xl p-2 sm:p-3 flex flex-col justify-between gap-2 shadow-xl relative overflow-hidden">
+        <!-- ترويسة الفريق الأول -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-700/80">
+          <div class="flex items-center gap-2">
+            <span id="t1AvatarDisplay" class="text-2xl sm:text-3xl bg-slate-800 p-1 rounded-xl border border-slate-600">🏴‍☠️</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h3 id="t1NameDisplay" class="text-base sm:text-lg font-black text-amber-300">فريق قراصنة العلم</h3>
+                <span id="t1StreakBadge" class="hidden bg-gradient-to-l from-orange-500 to-amber-400 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full animate-bounce">
+                  ⚡ تيار سريع ×2
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-bold text-slate-300">
+                <span>🌊 العمق: <strong id="t1DepthText" class="text-sky-300">0 م</strong></span>
+                <span>⏱️ الزمن: <strong id="t1TimeText" class="text-amber-200">00:00</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- عدادات الصحيح والخطأ -->
+          <div class="flex items-center gap-2">
+            <div class="bg-emerald-500/20 border border-emerald-400/50 px-2.5 py-1 rounded-xl text-center">
+              <div class="text-[10px] text-emerald-300 font-bold">صحيح</div>
+              <div id="t1CorrectCount" class="text-sm sm:text-base font-black text-emerald-300">0</div>
+            </div>
+            <div class="bg-rose-500/20 border border-rose-400/50 px-2.5 py-1 rounded-xl text-center">
+              <div class="text-[10px] text-rose-300 font-bold">محاولات</div>
+              <div id="t1WrongCount" class="text-sm sm:text-base font-black text-rose-300">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط التقدم من 7 أسئلة -->
+        <div class="px-1">
+          <div class="flex justify-between text-[11px] font-bold text-sky-200 mb-1">
+            <span>التقدم نحو الكنز</span>
+            <span id="t1ProgressLabel">السؤال 1 من 7</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="t1ProgressBar" class="h-full bg-gradient-to-l from-amber-400 to-yellow-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- محتوى النصف: المسار البحري العمودي + بطاقة السؤال التفاعلية -->
+        <div class="flex-1 grid grid-cols-12 gap-2 sm:gap-3 min-h-[340px] sm:min-h-[390px]">
+          
+          <!-- المسار البحري العمودي والغواصة (4 أعمدة) -->
+          <div id="t1OceanLane" class="col-span-4 sm:col-span-4 ocean-lane flex flex-col justify-between p-1.5 select-none">
+            <div class="sun-rays"></div>
+            <!-- علامات الأعماق الـ 7 -->
+            <div class="relative z-10 flex flex-col justify-between h-full text-[10px] sm:text-xs font-extrabold text-white/85 py-1 px-1">
+              <div class="flex items-center justify-between border-b border-white/20 pb-0.5"><span>سطح</span><span>0م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>100م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>200م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>300م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>400م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>500م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>600م</span></div>
+              <div class="flex items-center justify-between text-amber-300 font-black pt-0.5"><span>الكنز</span><span>700م</span></div>
+            </div>
+
+            <!-- الغواصة SVG + نبضة السونار -->
+            <div id="t1Submarine" class="submarine-wrapper" style="top: 3%;">
+              <div class="sonar-ring"></div>
+              <div id="t1SubInner" class="w-full h-full submarine-idle"></div>
+            </div>
+
+            <!-- قاع المحيط وصندوق الكنز والأعشاب -->
+            <div class="absolute bottom-0 inset-x-0 h-14 pointer-events-none flex items-end justify-between px-2 z-10">
+              <!-- عشب بحري -->
+              <svg class="seaweed w-6 h-11 text-emerald-500/80" viewBox="0 0 24 48" fill="currentColor">
+                <path d="M12 48 C6 36, 18 24, 10 12 C6 6, 12 0, 14 0 C10 10, 20 22, 14 36 C12 42, 15 48, 12 48 Z"/>
+              </svg>
+              <!-- صندوق الكنز -->
+              <div id="t1TreasureBox" class="treasure-glow mb-1 transition-all duration-500">
+                <svg class="w-11 h-10 sm:w-12 sm:h-11" viewBox="0 0 64 56" fill="none">
+                  <rect x="8" y="24" width="48" height="26" rx="4" fill="#92400e" stroke="#f59e0b" stroke-width="3"/>
+                  <path d="M8 24 C8 12, 56 12, 56 24 Z" fill="#b45309" stroke="#fbbf24" stroke-width="3"/>
+                  <rect x="27" y="20" width="10" height="12" rx="2" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+                  <circle cx="32" cy="26" r="2" fill="#78350f"/>
+                </svg>
+              </div>
+              <svg class="seaweed w-6 h-10 text-teal-400/80" viewBox="0 0 24 48" fill="currentColor">
+                <path d="M12 48 C18 36, 6 24, 14 12 C18 6, 12 0, 10 0 C14 10, 4 22, 10 36 C12 42, 9 48, 12 48 Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- منطقة السؤال والخيارات التفاعلية (8 أعمدة) -->
+          <div class="col-span-8 sm:col-span-8 flex flex-col justify-between bg-slate-800/75 border border-slate-700 rounded-2xl p-2.5 sm:p-3.5 relative">
+            
+            <!-- شارة نوع السؤال -->
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span id="t1QuestionTypeBadge" class="bg-sky-500/20 text-sky-300 border border-sky-400/30 px-2.5 py-0.5 rounded-lg text-xs font-extrabold">
+                اختر الإجابة الصحيحة
+              </span>
+              <span id="t1QuestionNumberBadge" class="text-xs font-black text-slate-400">#1</span>
+            </div>
+
+            <!-- نص السؤال + المسألة العمودية -->
+            <div id="t1QuestionContainer" class="flex-1 flex flex-col items-center justify-center text-center my-1 gap-2">
+              <!-- يُملأ ديناميكيًا -->
+            </div>
+
+            <!-- رسالة التغذية الراجعة الفورية -->
+            <div id="t1FeedbackBox" class="hidden rounded-xl px-3 py-2 text-center text-xs sm:text-sm font-extrabold mb-2 transition-all">
+            </div>
+
+            <!-- أزرار الإجابة الكبيرة للمس -->
+            <div id="t1OptionsContainer" class="grid grid-cols-1 gap-2 w-full">
+              <!-- تُملأ ديناميكيًا -->
+            </div>
+
+            <!-- شاشة إتمام الفريق الأول عند إنهاء الأسئلة الـ 7 -->
+            <div id="t1FinishedOverlay" class="hidden absolute inset-0 bg-slate-950/92 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-4 text-center z-30">
+              <div class="text-5xl mb-2 animate-bounce">🏆</div>
+              <h4 class="text-xl sm:text-2xl font-black text-amber-300 mb-1">اكتمل تحدي الأعماق!</h4>
+              <p id="t1FinishedSummary" class="text-sm text-sky-200 font-bold mb-3"></p>
+              <div id="t1SpeedMedal" class="hidden bg-amber-400/20 border border-amber-300 text-amber-200 px-3 py-1 rounded-full text-xs font-black mb-2">
+                🏅 وسام القبطان الأسرع: غوص قياسي!
+              </div>
+              <span class="text-xs text-slate-400 font-semibold">بانتظار إكمال الفريق الآخر أو انتهاء الوقت...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= النصف الأيسر: الفريق الثاني ================= -->
+      <section id="team2Panel" class="bg-slate-900/85 border-2 border-cyan-400/60 rounded-2xl p-2 sm:p-3 flex flex-col justify-between gap-2 shadow-xl relative overflow-hidden">
+        <!-- ترويسة الفريق الثاني -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-700/80">
+          <div class="flex items-center gap-2">
+            <span id="t2AvatarDisplay" class="text-2xl sm:text-3xl bg-slate-800 p-1 rounded-xl border border-slate-600">🐬</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h3 id="t2NameDisplay" class="text-base sm:text-lg font-black text-cyan-300">فريق رواد الأعماق</h3>
+                <span id="t2StreakBadge" class="hidden bg-gradient-to-l from-cyan-500 to-teal-300 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full animate-bounce">
+                  ⚡ تيار سريع ×2
+                </span>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-bold text-slate-300">
+                <span>🌊 العمق: <strong id="t2DepthText" class="text-sky-300">0 م</strong></span>
+                <span>⏱️ الزمن: <strong id="t2TimeText" class="text-cyan-200">00:00</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- عدادات الصحيح والخطأ -->
+          <div class="flex items-center gap-2">
+            <div class="bg-emerald-500/20 border border-emerald-400/50 px-2.5 py-1 rounded-xl text-center">
+              <div class="text-[10px] text-emerald-300 font-bold">صحيح</div>
+              <div id="t2CorrectCount" class="text-sm sm:text-base font-black text-emerald-300">0</div>
+            </div>
+            <div class="bg-rose-500/20 border border-rose-400/50 px-2.5 py-1 rounded-xl text-center">
+              <div class="text-[10px] text-rose-300 font-bold">محاولات</div>
+              <div id="t2WrongCount" class="text-sm sm:text-base font-black text-rose-300">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط التقدم من 7 أسئلة -->
+        <div class="px-1">
+          <div class="flex justify-between text-[11px] font-bold text-sky-200 mb-1">
+            <span>التقدم نحو الكنز</span>
+            <span id="t2ProgressLabel">السؤال 1 من 7</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="t2ProgressBar" class="h-full bg-gradient-to-l from-cyan-400 to-sky-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- محتوى النصف: المسار البحري العمودي + بطاقة السؤال التفاعلية -->
+        <div class="flex-1 grid grid-cols-12 gap-2 sm:gap-3 min-h-[340px] sm:min-h-[390px]">
+          
+          <!-- المسار البحري العمودي والغواصة (4 أعمدة) -->
+          <div id="t2OceanLane" class="col-span-4 sm:col-span-4 ocean-lane flex flex-col justify-between p-1.5 select-none">
+            <div class="sun-rays"></div>
+            <!-- علامات الأعماق الـ 7 -->
+            <div class="relative z-10 flex flex-col justify-between h-full text-[10px] sm:text-xs font-extrabold text-white/85 py-1 px-1">
+              <div class="flex items-center justify-between border-b border-white/20 pb-0.5"><span>سطح</span><span>0م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>100م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>200م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>300م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>400م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>500م</span></div>
+              <div class="flex items-center justify-between border-b border-white/15 pb-0.5"><span>•</span><span>600م</span></div>
+              <div class="flex items-center justify-between text-amber-300 font-black pt-0.5"><span>الكنز</span><span>700م</span></div>
+            </div>
+
+            <!-- الغواصة SVG + نبضة السونار -->
+            <div id="t2Submarine" class="submarine-wrapper" style="top: 3%;">
+              <div class="sonar-ring"></div>
+              <div id="t2SubInner" class="w-full h-full submarine-idle"></div>
+            </div>
+
+            <!-- قاع المحيط وصندوق الكنز والأعشاب -->
+            <div class="absolute bottom-0 inset-x-0 h-14 pointer-events-none flex items-end justify-between px-2 z-10">
+              <svg class="seaweed w-6 h-11 text-emerald-500/80" viewBox="0 0 24 48" fill="currentColor">
+                <path d="M12 48 C6 36, 18 24, 10 12 C6 6, 12 0, 14 0 C10 10, 20 22, 14 36 C12 42, 15 48, 12 48 Z"/>
+              </svg>
+              <div id="t2TreasureBox" class="treasure-glow mb-1 transition-all duration-500">
+                <svg class="w-11 h-10 sm:w-12 sm:h-11" viewBox="0 0 64 56" fill="none">
+                  <rect x="8" y="24" width="48" height="26" rx="4" fill="#92400e" stroke="#f59e0b" stroke-width="3"/>
+                  <path d="M8 24 C8 12, 56 12, 56 24 Z" fill="#b45309" stroke="#fbbf24" stroke-width="3"/>
+                  <rect x="27" y="20" width="10" height="12" rx="2" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+                  <circle cx="32" cy="26" r="2" fill="#78350f"/>
+                </svg>
+              </div>
+              <svg class="seaweed w-6 h-10 text-teal-400/80" viewBox="0 0 24 48" fill="currentColor">
+                <path d="M12 48 C18 36, 6 24, 14 12 C18 6, 12 0, 10 0 C14 10, 4 22, 10 36 C12 42, 9 48, 12 48 Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- منطقة السؤال والخيارات التفاعلية (8 أعمدة) -->
+          <div class="col-span-8 sm:col-span-8 flex flex-col justify-between bg-slate-800/75 border border-slate-700 rounded-2xl p-2.5 sm:p-3.5 relative">
+            
+            <!-- شارة نوع السؤال -->
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span id="t2QuestionTypeBadge" class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 px-2.5 py-0.5 rounded-lg text-xs font-extrabold">
+                اختر الإجابة الصحيحة
+              </span>
+              <span id="t2QuestionNumberBadge" class="text-xs font-black text-slate-400">#1</span>
+            </div>
+
+            <!-- نص السؤال + المسألة العمودية -->
+            <div id="t2QuestionContainer" class="flex-1 flex flex-col items-center justify-center text-center my-1 gap-2">
+              <!-- يُملأ ديناميكيًا -->
+            </div>
+
+            <!-- رسالة التغذية الراجعة الفورية -->
+            <div id="t2FeedbackBox" class="hidden rounded-xl px-3 py-2 text-center text-xs sm:text-sm font-extrabold mb-2 transition-all">
+            </div>
+
+            <!-- أزرار الإجابة الكبيرة للمس -->
+            <div id="t2OptionsContainer" class="grid grid-cols-1 gap-2 w-full">
+              <!-- تُملأ ديناميكيًا -->
+            </div>
+
+            <!-- شاشة إتمام الفريق الثاني عند إنهاء الأسئلة الـ 7 -->
+            <div id="t2FinishedOverlay" class="hidden absolute inset-0 bg-slate-950/92 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-4 text-center z-30">
+              <div class="text-5xl mb-2 animate-bounce">🏆</div>
+              <h4 class="text-xl sm:text-2xl font-black text-cyan-300 mb-1">اكتمل تحدي الأعماق!</h4>
+              <p id="t2FinishedSummary" class="text-sm text-sky-200 font-bold mb-3"></p>
+              <div id="t2SpeedMedal" class="hidden bg-cyan-400/20 border border-cyan-300 text-cyan-200 px-3 py-1 rounded-full text-xs font-black mb-2">
+                🏅 وسام القبطان الأسرع: غوص قياسي!
+              </div>
+              <span class="text-xs text-slate-400 font-semibold">بانتظار إكمال الفريق الآخر أو انتهاء الوقت...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       3. نافذة الإيقاف المؤقت (PAUSED MODAL)
+       ======================================================================== -->
+  <div id="pauseModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-6 text-center shadow-2xl">
+      <div class="text-5xl mb-3">⏸️</div>
+      <h3 class="text-2xl font-black text-amber-300 mb-1">اللعبة متوقفة مؤقتًا</h3>
+      <p class="text-sm text-slate-300 mb-5 font-semibold">تم تجميد المؤقت والتفاعل لكلا الفريقين</p>
+      
+      <div class="flex flex-col gap-3">
+        <button id="resumeGameBtn" type="button"
+          class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 rounded-2xl text-lg shadow-lg transition active:scale-95">
+          ▶️ متابعة السباق
+        </button>
+        <button id="restartFromPauseBtn" type="button"
+          class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-black py-3 rounded-2xl text-base shadow transition active:scale-95">
+          🔄 إعادة الجولة بنفس الإعدادات
+        </button>
+        <button id="backToSetupFromPauseBtn" type="button"
+          class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold py-3 rounded-2xl text-base transition active:scale-95">
+          ⚙️ العودة لشاشة الإعدادات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. شاشة النتائج النهائية وإعلان الفائز (FINISHED SCREEN)
+       ======================================================================== -->
+  <div id="resultsScreen" class="hidden fixed inset-0 z-50 overflow-y-auto bg-gradient-to-b from-slate-950 via-blue-950 to-slate-950 p-3 sm:p-6 flex items-center justify-center">
+    <div class="w-full max-w-4xl bg-slate-900/95 border-2 border-amber-400/70 rounded-3xl p-5 sm:p-8 shadow-2xl text-center my-auto">
+      
+      <div class="text-5xl sm:text-6xl mb-2">👑🏆🌊</div>
+      <h2 class="text-2xl sm:text-4xl font-black text-amber-300 mb-2">نهاية رحلة الأعماق!</h2>
+      
+      <!-- إعلان الفائز الرسمي وسبب الفوز -->
+      <div id="winnerBanner" class="bg-gradient-to-l from-amber-500/25 via-yellow-400/25 to-amber-500/25 border-2 border-amber-400 rounded-2xl p-4 mb-6">
+        <div id="winnerTitle" class="text-xl sm:text-3xl font-black text-white mb-1">الفائز: فريق قراصنة العلم</div>
+        <div id="winnerReason" class="text-sm sm:text-base font-bold text-amber-200">السبب: الأعلى في عدد الإجابات الصحيحة والوصول لأعمق نقطة!</div>
+      </div>
+
+      <!-- بطاقات مقارنة الفريقين -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-right">
+        
+        <!-- ملخص الفريق الأول -->
+        <div id="resT1Card" class="bg-slate-800/90 border-2 border-amber-400/50 rounded-2xl p-4">
+          <div class="flex items-center gap-3 mb-3 border-b border-slate-700 pb-2">
+            <span id="resT1Avatar" class="text-3xl">🏴‍☠️</span>
+            <div>
+              <h3 id="resT1Name" class="text-lg sm:text-xl font-black text-amber-300">فريق قراصنة العلم</h3>
+              <span class="text-xs text-slate-400 font-bold">الفريق الأول (النصف الأيمن)</span>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-200">
+            <li class="flex justify-between"><span>✅ الإجابات الصحيحة:</span><strong id="resT1Correct" class="text-emerald-400">0 / 7</strong></li>
+            <li class="flex justify-between"><span>❌ المحاولات الخاطئة:</span><strong id="resT1Wrong" class="text-rose-400">0</strong></li>
+            <li class="flex justify-between"><span>📝 الأسئلة المنجزة:</span><strong id="resT1Answered" class="text-sky-300">0 / 7</strong></li>
+            <li class="flex justify-between"><span>🌊 العمق النهائي المكتشف:</span><strong id="resT1Depth" class="text-amber-300">0 متر</strong></li>
+            <li class="flex justify-between"><span>⏱️ الزمن المستغرق:</span><strong id="resT1Time" class="text-white">00:00</strong></li>
+          </ul>
+          <div id="resT1Badges" class="mt-3 pt-2 border-t border-slate-700 flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- ملخص الفريق الثاني -->
+        <div id="resT2Card" class="bg-slate-800/90 border-2 border-cyan-400/50 rounded-2xl p-4">
+          <div class="flex items-center gap-3 mb-3 border-b border-slate-700 pb-2">
+            <span id="resT2Avatar" class="text-3xl">🐬</span>
+            <div>
+              <h3 id="resT2Name" class="text-lg sm:text-xl font-black text-cyan-300">فريق رواد الأعماق</h3>
+              <span class="text-xs text-slate-400 font-bold">الفريق الثاني (النصف الأيسر)</span>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm sm:text-base font-bold text-slate-200">
+            <li class="flex justify-between"><span>✅ الإجابات الصحيحة:</span><strong id="resT2Correct" class="text-emerald-400">0 / 7</strong></li>
+            <li class="flex justify-between"><span>❌ المحاولات الخاطئة:</span><strong id="resT2Wrong" class="text-rose-400">0</strong></li>
+            <li class="flex justify-between"><span>📝 الأسئلة المنجزة:</span><strong id="resT2Answered" class="text-sky-300">0 / 7</strong></li>
+            <li class="flex justify-between"><span>🌊 العمق النهائي المكتشف:</span><strong id="resT2Depth" class="text-cyan-300">0 متر</strong></li>
+            <li class="flex justify-between"><span>⏱️ الزمن المستغرق:</span><strong id="resT2Time" class="text-white">00:00</strong></li>
+          </ul>
+          <div id="resT2Badges" class="mt-3 pt-2 border-t border-slate-700 flex flex-wrap gap-1.5"></div>
+        </div>
+
+      </div>
+
+      <!-- أزرار ما بعد الجولة -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="playAgainBtn" type="button"
+          class="w-full sm:w-auto bg-gradient-to-l from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-lg px-8 py-3.5 rounded-2xl shadow-lg transition active:scale-95">
+          🔄 إعادة اللعب (بأسئلة مخلوطة جديدة)
+        </button>
+        <button id="returnSetupBtn" type="button"
+          class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 text-white font-bold text-base px-6 py-3.5 rounded-2xl transition active:scale-95">
+          🏠 العودة للبداية والإعدادات
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. المنطق البرمجي الكامل للعبة (JavaScript - QA Checked)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         ثوابت اللعبة وألوان الغواصات
+         ====================================================================== */
+      const TOTAL_QUESTIONS = 7;
+      const ROUND_DURATION_SEC = 15 * 60; // 15 دقيقة = 900 ثانية
+      const DEPTH_PER_LEVEL = 100; // 7 مستويات * 100 = 700 متر
+
+      const SUB_COLORS = {
+        gold:    { body: '#facc15', dark: '#ca8a04', light: '#fef08a', border: 'border-amber-400/70', text: 'text-amber-300', hex: '#facc15' },
+        coral:   { body: '#fb7185', dark: '#e11d48', light: '#fecdd3', border: 'border-rose-400/70',  text: 'text-rose-300',  hex: '#fb7185' },
+        cyan:    { body: '#38bdf8', dark: '#0284c7', light: '#bae6fd', border: 'border-cyan-400/70',  text: 'text-cyan-300',  hex: '#38bdf8' },
+        emerald: { body: '#34d399', dark: '#059669', light: '#a7f3d0', border: 'border-emerald-400/70', text: 'text-emerald-300', hex: '#34d399' },
+        purple:  { body: '#c084fc', dark: '#7e22ce', light: '#e9d5ff', border: 'border-purple-400/70', text: 'text-purple-300', hex: '#c084fc' }
+      };
+
+      /* ======================================================================
+         الحالة العامة للنظام وحالتا الفريقين المستقلتان تمامًا
+         ====================================================================== */
+      let gameState = 'START'; // START, RUNNING, PAUSED, FINISHED
+      let globalTimerInterval = null;
+      let remainingSeconds = ROUND_DURATION_SEC;
+      let elapsedSeconds = 0;
+
+      const gameSettings = {
+        device: 'smartboard',
+        difficulty: 'progressive',
+        soundEnabled: true,
+        reduceMotion: false
+      };
+
+      function createInitialTeamState(id) {
+        return {
+          id,
+          name: id === 1 ? 'فريق قراصنة العلم' : 'فريق رواد الأعماق',
+          color: id === 1 ? 'gold' : 'cyan',
+          avatar: id === 1 ? '🏴‍☠️' : '🐬',
+          currentQuestionIndex: 0,
+          correctCount: 0,
+          wrongCount: 0,
+          answeredCount: 0,
+          currentDepth: 0, // من 0 إلى 7
+          finished: false,
+          completionTime: null, // بالثواني
+          answerLocked: false,
+          isAnimating: false,
+          streak: 0,
+          maxStreak: 0,
+          usedQuestions: [],
+          currentShuffledOptions: [],
+          actionTimeoutId: null
+        };
+      }
+
+      let team1State = createInitialTeamState(1);
+      let team2State = createInitialTeamState(2);
+
+      /* ======================================================================
+         نظام المؤثرات الصوتية الخفيف عبر Web Audio API (بدون ملفات خارجية)
+         ====================================================================== */
+      let audioCtx = null;
+
+      function playSound(type) {
+        if (!gameSettings.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'correct') {
+            // نغمة صعود مبهجة + فقاعة
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(660, now + 0.14);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.28);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.start(now);
+            osc.stop(now + 0.35);
+          } else if (type === 'wrong') {
+            // نغمة تنبيه هادئة غير مزعجة
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.25);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } else if (type === 'dive') {
+            // صوت سونار غوص خفيف
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.45);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+            osc.start(now);
+            osc.stop(now + 0.5);
+          } else if (type === 'win') {
+            // نغمة احتفال بالكنز
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.12);
+            osc.frequency.setValueAtTime(783.99, now + 0.24);
+            osc.frequency.setValueAtTime(1046.5, now + 0.36);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            osc.start(now);
+            osc.stop(now + 0.66);
+          }
+        } catch (e) {
+          // تجاهل أي حظر صوتي من المتصفح بصمت دون أخطاء
+        }
+      }
+
+      /* ======================================================================
+         بنك الأسئلة المتكافئ (7 أسئلة لكل فريق - الصف الثالث: الطرح مع استلاف ضمن 9999)
+         ====================================================================== */
+      function buildQuestionSets(difficulty) {
+        // المجموعة الأولى (الفريق 1) والمجموعة الثانية (الفريق 2)
+        // متساوية تمامًا في المستوى ونوع السؤال والهدف التعليمي ولكن بأرقام وصياغة مختلفة
+        const set1 = [
+          // 1. اختيار من متعدد (طرح عمودي بسيط مع استلاف من العشرات)
+          {
+            typeLabel: 'اختيار من متعدد',
+            prompt: 'أوجد ناتج الطرح العمودي التالي:',
+            vertical: { top: '4 5 2', bottom: '1 3 8' },
+            explanation: 'نستلف 1 من العشرات (5 تصبح 4، و2 تصبح 12): 12 - 8 = 4، ثم 4 - 3 = 1، و4 - 1 = 3.',
+            options: [
+              { text: '314', isCorrect: true },
+              { text: '326', isCorrect: false },
+              { text: '324', isCorrect: false }
+            ]
+          },
+          // 2. صح أو خطأ
+          {
+            typeLabel: 'صح أم خطأ',
+            prompt: 'هل ناتج الطرح العمودي الموضح صحيح؟',
+            vertical: { top: '7 4 3', bottom: '2 6 1', result: '4 8 2' },
+            explanation: 'نعم! 3 - 1 = 2، ونستلف للمئات فتصبح 14 - 6 = 8، ثم 6 - 2 = 4.',
+            options: [
+              { text: '✔️ صح', isCorrect: true },
+              { text: '✖️ خطأ', isCorrect: false }
+            ]
+          },
+          // 3. أكمل الفراغ (طرح ضمن 9999 مع استلاف)
+          {
+            typeLabel: 'أكمل الفراغ',
+            prompt: 'العدد المفقود لإكمال عملية الطرح هو: 3425 − 1263 = [ ؟ ]',
+            vertical: { top: '3 4 2 5', bottom: '1 2 6 3' },
+            explanation: '5 - 3 = 2، نستلف من المئات: 12 - 6 = 6، ثم 3 - 2 = 1، و3 - 1 = 2.',
+            options: [
+              { text: '2162', isCorrect: true },
+              { text: '2242', isCorrect: false },
+              { text: '2262', isCorrect: false }
+            ]
+          },
+          // 4. اختر الرمز أو الرقم الناقص
+          {
+            typeLabel: 'اكتشف الرقم الناقص',
+            prompt: 'ما الرقم الذي يجب وضعه مكان (⭐) في منزلة العشرات؟',
+            vertical: { top: '5 6 1', bottom: '2 8 4', result: '2 ⭐ 7' },
+            explanation: 'بعد الاستلاف للآحاد تصبح العشرات 5، ثم نستلف من المئات فتصبح 15 - 8 = 7.',
+            options: [
+              { text: '7', isCorrect: true },
+              { text: '8', isCorrect: false },
+              { text: '2', isCorrect: false }
+            ]
+          },
+          // 5. سؤال التصنيف
+          {
+            typeLabel: 'تصنيف العمليات',
+            prompt: 'أي عملية طرح مما يلي تحتاج إلى استلاف في منزلة الآحاد؟',
+            vertical: null,
+            explanation: 'في 4532 − 1218 نجد أن آحاد المطروح منه (2) أصغر من آحاد المطروح (8) فنحتاج للاستلاف.',
+            options: [
+              { text: '4532 − 1218', isCorrect: true },
+              { text: '6895 − 2431', isCorrect: false },
+              { text: '5769 − 3425', isCorrect: false }
+            ]
+          },
+          // 6. سؤال الترتيب المبسط
+          {
+            typeLabel: 'ترتيب النواتج',
+            prompt: 'ما الترتيب الصحيح لنواتج الطرح التالية من الأصغر إلى الأكبر؟\n(أ: 2500 − 1250)  |  (ب: 3200 − 1400)',
+            vertical: null,
+            explanation: 'ناتج (أ) = 1250، وناتج (ب) = 1800، إذن الترتيب الصحيح هو: 1250 ثم 1800.',
+            options: [
+              { text: '1250  ثم  1800', isCorrect: true },
+              { text: '1800  ثم  1250', isCorrect: false },
+              { text: '1350  ثم  1800', isCorrect: false }
+            ]
+          },
+          // 7. موقف تطبيقي (طرح مع استلاف من الأصفار ضمن 9999)
+          {
+            typeLabel: 'موقف تطبيقي',
+            prompt: 'في مكتبة المدرسة 4000 كتاب، استعار الطلاب 1350 كتابًا. كم كتابًا بقي في المكتبة؟',
+            vertical: { top: '4 0 0 0', bottom: '1 3 5 0' },
+            explanation: 'نستلف من الألوف: 4000 − 1350 = 2650 كتابًا.',
+            options: [
+              { text: '2650 كتابًا', isCorrect: true },
+              { text: '3350 كتابًا', isCorrect: false },
+              { text: '2750 كتابًا', isCorrect: false }
+            ]
+          }
+        ];
+
+        const set2 = [
+          // 1. اختيار من متعدد (طرح عمودي بسيط مع استلاف من العشرات)
+          {
+            typeLabel: 'اختيار من متعدد',
+            prompt: 'أوجد ناتج الطرح العمودي التالي:',
+            vertical: { top: '5 6 3', bottom: '2 4 7' },
+            explanation: 'نستلف 1 من العشرات (6 تصبح 5، و3 تصبح 13): 13 - 7 = 6، ثم 5 - 4 = 1، و5 - 2 = 3.',
+            options: [
+              { text: '316', isCorrect: true },
+              { text: '324', isCorrect: false },
+              { text: '326', isCorrect: false }
+            ]
+          },
+          // 2. صح أو خطأ
+          {
+            typeLabel: 'صح أم خطأ',
+            prompt: 'هل ناتج الطرح العمودي الموضح صحيح؟',
+            vertical: { top: '8 3 5', bottom: '3 7 2', result: '4 6 3' },
+            explanation: 'نعم! 5 - 2 = 3، ونستلف للمئات فتصبح 13 - 7 = 6، ثم 7 - 3 = 4.',
+            options: [
+              { text: '✔️ صح', isCorrect: true },
+              { text: '✖️ خطأ', isCorrect: false }
+            ]
+          },
+          // 3. أكمل الفراغ (طرح ضمن 9999 مع استلاف)
+          {
+            typeLabel: 'أكمل الفراغ',
+            prompt: 'العدد المفقود لإكمال عملية الطرح هو: 4536 − 2372 = [ ؟ ]',
+            vertical: { top: '4 5 3 6', bottom: '2 3 7 2' },
+            explanation: '6 - 2 = 4، نستلف من المئات: 13 - 7 = 6، ثم 4 - 3 = 1، و4 - 2 = 2.',
+            options: [
+              { text: '2164', isCorrect: true },
+              { text: '2244', isCorrect: false },
+              { text: '2264', isCorrect: false }
+            ]
+          },
+          // 4. اختر الرمز أو الرقم الناقص
+          {
+            typeLabel: 'اكتشف الرقم الناقص',
+            prompt: 'ما الرقم الذي يجب وضعه مكان (⭐) في منزلة العشرات؟',
+            vertical: { top: '6 5 2', bottom: '3 7 5', result: '2 ⭐ 7' },
+            explanation: 'بعد الاستلاف للآحاد تصبح العشرات 4، ثم نستلف من المئات فتصبح 14 - 7 = 7.',
+            options: [
+              { text: '7', isCorrect: true },
+              { text: '8', isCorrect: false },
+              { text: '2', isCorrect: false }
+            ]
+          },
+          // 5. سؤال التصنيف
+          {
+            typeLabel: 'تصنيف العمليات',
+            prompt: 'أي عملية طرح مما يلي تحتاج إلى استلاف في منزلة الآحاد؟',
+            vertical: null,
+            explanation: 'في 5641 − 2317 نجد أن آحاد المطروح منه (1) أصغر من آحاد المطروح (7) فنحتاج للاستلاف.',
+            options: [
+              { text: '5641 − 2317', isCorrect: true },
+              { text: '7986 − 3421', isCorrect: false },
+              { text: '6859 − 4215', isCorrect: false }
+            ]
+          },
+          // 6. سؤال الترتيب المبسط
+          {
+            typeLabel: 'ترتيب النواتج',
+            prompt: 'ما الترتيب الصحيح لنواتج الطرح التالية من الأصغر إلى الأكبر؟\n(أ: 2600 − 1350)  |  (ب: 3400 − 1500)',
+            vertical: null,
+            explanation: 'ناتج (أ) = 1250، وناتج (ب) = 1900، إذن الترتيب الصحيح هو: 1250 ثم 1900.',
+            options: [
+              { text: '1250  ثم  1900', isCorrect: true },
+              { text: '1900  ثم  1250', isCorrect: false },
+              { text: '1350  ثم  1900', isCorrect: false }
+            ]
+          },
+          // 7. موقف تطبيقي (طرح مع استلاف من الأصفار ضمن 9999)
+          {
+            typeLabel: 'موقف تطبيقي',
+            prompt: 'جمع صياد 5000 لؤلؤة، باع منها 1450 لؤلؤة. كم لؤلؤة بقيت معه؟',
+            vertical: { top: '5 0 0 0', bottom: '1 4 5 0' },
+            explanation: 'نستلف من الألوف: 5000 − 1450 = 3550 لؤلؤة.',
+            options: [
+              { text: '3550 لؤلؤة', isCorrect: true },
+              { text: '4450 لؤلؤة', isCorrect: false },
+              { text: '3650 لؤلؤة', isCorrect: false }
+            ]
+          }
+        ];
+
+        // تعديل طفيف إذا اختار المعلم مستوى "سهل" لتبسيط أعداد السؤالين 3 و 7
+        if (difficulty === 'easy') {
+          set1[2] = {
+            typeLabel: 'أكمل الفراغ',
+            prompt: 'العدد المفقود هو: 642 − 218 = [ ؟ ]',
+            vertical: { top: '6 4 2', bottom: '2 1 8' },
+            explanation: 'نستلف من العشرات: 12 - 8 = 4، ثم 3 - 1 = 2، و6 - 2 = 4.',
+            options: [
+              { text: '424', isCorrect: true },
+              { text: '436', isCorrect: false },
+              { text: '434', isCorrect: false }
+            ]
+          };
+          set2[2] = {
+            typeLabel: 'أكمل الفراغ',
+            prompt: 'العدد المفقود هو: 753 − 327 = [ ؟ ]',
+            vertical: { top: '7 5 3', bottom: '3 2 7' },
+            explanation: 'نستلف من العشرات: 13 - 7 = 6، ثم 4 - 2 = 2، و7 - 3 = 4.',
+            options: [
+              { text: '426', isCorrect: true },
+              { text: '434', isCorrect: false },
+              { text: '436', isCorrect: false }
+            ]
+          };
+        } else if (difficulty === 'medium') {
+          // زيادة التحدي في السؤال الأول ليصبح ضمن 9999 باستلافين
+          set1[0] = {
+            typeLabel: 'اختيار من متعدد',
+            prompt: 'أوجد ناتج الطرح العمودي التالي:',
+            vertical: { top: '6 4 1 2', bottom: '2 7 5 8' },
+            explanation: 'نستلف في الآحاد والعشرات والمئات لنحصل على 3654.',
+            options: [
+              { text: '3654', isCorrect: true },
+              { text: '4346', isCorrect: false },
+              { text: '3754', isCorrect: false }
+            ]
+          };
+          set2[0] = {
+            typeLabel: 'اختيار من متعدد',
+            prompt: 'أوجد ناتج الطرح العمودي التالي:',
+            vertical: { top: '7 3 2 1', bottom: '3 6 5 7' },
+            explanation: 'نستلف في الآحاد والعشرات والمئات لنحصل على 3664.',
+            options: [
+              { text: '3664', isCorrect: true },
+              { text: '4336', isCorrect: false },
+              { text: '3764', isCorrect: false }
+            ]
+          };
+        }
+
+        return { set1, set2 };
+      }
+
+      /* ======================================================================
+         دالة خلط الخيارات برمجيًا مرة واحدة عند تحميل كل سؤال
+         ====================================================================== */
+      function shuffleOptions(options) {
+        const cloned = options.map((opt, idx) => ({
+          id: idx,
+          text: opt.text,
+          isCorrect: opt.isCorrect
+        }));
+        for (let i = cloned.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = cloned[i];
+          cloned[i] = cloned[j];
+          cloned[j] = temp;
+        }
+        return cloned;
+      }
+
+      /* ======================================================================
+         توليد رسم الغواصة SVG شبه ثلاثي الأبعاد بلون الفريق
+         ====================================================================== */
+      function generateSubmarineSVG(colorKey) {
+        const c = SUB_COLORS[colorKey] || SUB_COLORS.gold;
+        return `
+          <svg viewBox="0 0 100 90" class="w-full h-full drop-shadow-lg overflow-visible">
+            <!-- مخروط الضوء الأمامي الكشاف -->
+            <polygon points="50,76 24,118 76,118" fill="url(#beam-${colorKey})" opacity="0.55" />
+            <defs>
+              <linearGradient id="beam-${colorKey}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- المروحة العلوية -->
+            <rect x="44" y="6" width="12" height="5" rx="2" fill="#cbd5e1" />
+            <rect x="48" y="10" width="4" height="8" fill="#94a3b8" />
+            <!-- برج الغواصة -->
+            <path d="M36 28 C36 18, 64 18, 64 28 Z" fill="${c.dark}" />
+            <!-- جسم الغواصة الرئيسي -->
+            <rect x="22" y="26" width="56" height="46" rx="23" fill="${c.body}" stroke="${c.light}" stroke-width="3"/>
+            <!-- شريط زينة جانبي -->
+            <rect x="26" y="47" width="48" height="5" rx="2.5" fill="${c.dark}" opacity="0.55"/>
+            <!-- نافذة دائرية مضيئة -->
+            <circle cx="50" cy="44" r="12" fill="#0f172a" stroke="#e2e8f0" stroke-width="3"/>
+            <circle cx="50" cy="44" r="8.5" fill="#38bdf8" />
+            <circle cx="47" cy="41" r="2.5" fill="#ffffff" opacity="0.85"/>
+            <!-- كشاف سفلي -->
+            <rect x="43" y="70" width="14" height="6" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+          </svg>
+        `;
+      }
+
+      /* ======================================================================
+         توليد فقاعات الماء الهادئة داخل المسارين البحريين
+         ====================================================================== */
+      function initOceanBubbles() {
+        ['t1OceanLane', 't2OceanLane'].forEach((laneId) => {
+          const lane = document.getElementById(laneId);
+          if (!lane) return;
+          // إزالة الفقاعات القديمة إن وجدت لمنع التكرار
+          lane.querySelectorAll('.bubble').forEach(b => b.remove());
+          for (let i = 0; i < 8; i++) {
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            const size = 5 + (i % 4) * 3;
+            b.style.width = `${size}px`;
+            b.style.height = `${size}px`;
+            b.style.left = `${12 + (i * 11) % 78}%`;
+            b.style.animationDuration = `${5 + (i % 4) * 1.5}s`;
+            b.style.animationDelay = `${(i * 0.7)}s`;
+            lane.appendChild(b);
+          }
+        });
+      }
+
+      /* ======================================================================
+         تنسيق الوقت بصيغة MM:SS
+         ====================================================================== */
+      function formatTime(totalSec) {
+        const safeSec = Math.max(0, Math.floor(totalSec));
+        const mins = Math.floor(safeSec / 60);
+        const secs = safeSec % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      /* ======================================================================
+         إدارة المؤقتات وتنظيفها بأمان تام
+         ====================================================================== */
+      function clearAllTimers() {
+        if (globalTimerInterval !== null) {
+          clearInterval(globalTimerInterval);
+          globalTimerInterval = null;
+        }
+        if (team1State && team1State.actionTimeoutId) {
+          clearTimeout(team1State.actionTimeoutId);
+          team1State.actionTimeoutId = null;
+        }
+        if (team2State && team2State.actionTimeoutId) {
+          clearTimeout(team2State.actionTimeoutId);
+          team2State.actionTimeoutId = null;
+        }
+      }
+
+      function startGlobalTimer() {
+        if (globalTimerInterval !== null) clearInterval(globalTimerInterval);
+        globalTimerInterval = setInterval(() => {
+          if (gameState !== 'RUNNING') return;
+
+          remainingSeconds--;
+          elapsedSeconds++;
+
+          document.getElementById('globalTimerDisplay').textContent = formatTime(remainingSeconds);
+
+          // تحديث الزمن المستغرق لكل فريق لم ينتهِ بعد
+          if (!team1State.finished) {
+            document.getElementById('t1TimeText').textContent = formatTime(elapsedSeconds);
+          }
+          if (!team2State.finished) {
+            document.getElementById('t2TimeText').textContent = formatTime(elapsedSeconds);
+          }
+
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            finishGame('time_up');
+          }
+        }, 1000);
+      }
+
+      /* ======================================================================
+         تهيئة اللعبة وبدء الجولة (initGame)
+         ====================================================================== */
+      function initGame() {
+        clearAllTimers();
+
+        // قراءة إعدادات المعلم
+        gameSettings.device = document.getElementById('deviceSelect').value;
+        gameSettings.difficulty = document.getElementById('difficultySelect').value;
+        gameSettings.soundEnabled = document.getElementById('soundToggleSetup').checked;
+        gameSettings.reduceMotion = document.getElementById('motionToggleSetup').checked;
+
+        applyDeviceAndMotionClasses();
+
+        // تهيئة حالتي الفريقين بشكل مستقل
+        team1State = createInitialTeamState(1);
+        team2State = createInitialTeamState(2);
+
+        const rawT1Name = document.getElementById('t1NameInput').value.trim();
+        const rawT2Name = document.getElementById('t2NameInput').value.trim();
+        team1State.name = rawT1Name || 'فريق قراصنة العلم';
+        team2State.name = rawT2Name || 'فريق رواد الأعماق';
+
+        team1State.color = document.getElementById('t1ColorSelect').value;
+        team2State.color = document.getElementById('t2ColorSelect').value;
+
+        team1State.avatar = document.getElementById('t1AvatarSelect').value;
+        team2State.avatar = document.getElementById('t2AvatarSelect').value;
+
+        // بناء مجموعتي الأسئلة المتكافئتين
+        const { set1, set2 } = buildQuestionSets(gameSettings.difficulty);
+        team1State.usedQuestions = set1;
+        team2State.usedQuestions = set2;
+
+        // إعادة ضبط المؤقتات
+        remainingSeconds = ROUND_DURATION_SEC;
+        elapsedSeconds = 0;
+        document.getElementById('globalTimerDisplay').textContent = formatTime(remainingSeconds);
+
+        // إعداد واجهتي الفريقين
+        setupTeamVisuals(1);
+        setupTeamVisuals(2);
+        initOceanBubbles();
+
+        // إظهار شاشة اللعب وإخفاء الإعدادات والنتائج
+        document.getElementById('setupScreen').classList.add('hidden');
+        document.getElementById('resultsScreen').classList.add('hidden');
+        document.getElementById('pauseModal').classList.add('hidden');
+        document.getElementById('gameScreen').classList.remove('hidden');
+
+        gameState = 'RUNNING';
+
+        // عرض السؤال الأول لكل فريق بالتزامن
+        renderTeamQuestion(1);
+        renderTeamQuestion(2);
+        updateTeamUI(1);
+        updateTeamUI(2);
+
+        startGlobalTimer();
+      }
+
+      function applyDeviceAndMotionClasses() {
+        document.body.classList.remove('device-smartboard', 'device-desktop', 'device-tablet', 'device-mobile');
+        document.body.classList.add(`device-${gameSettings.device}`);
+
+        if (gameSettings.reduceMotion) {
+          document.body.classList.add('reduce-motion');
+        } else {
+          document.body.classList.remove('reduce-motion');
+        }
+
+        document.getElementById('toggleSoundBtn').textContent = gameSettings.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('toggleMotionBtn').classList.toggle('bg-amber-500/30', gameSettings.reduceMotion);
+      }
+
+      function setupTeamVisuals(teamId) {
+        const state = teamId === 1 ? team1State : team2State;
+        const prefix = teamId === 1 ? 't1' : 't2';
+        const colorObj = SUB_COLORS[state.color] || SUB_COLORS.gold;
+
+        document.getElementById(`${prefix}NameDisplay`).textContent = state.name;
+        document.getElementById(`${prefix}AvatarDisplay`).textContent = state.avatar;
+        document.getElementById(`${prefix}SubInner`).innerHTML = generateSubmarineSVG(state.color);
+        document.getElementById(`${prefix}TimeText`).textContent = '00:00';
+
+        // إعادة موضع الغواصة للسطح (العمق 0)
+        const subEl = document.getElementById(`${prefix}Submarine`);
+        subEl.style.top = '3%';
+        subEl.classList.remove('sonar-active');
+
+        // إعادة صندوق الكنز لحالته المغلقة
+        const treasureEl = document.getElementById(`${prefix}TreasureBox`);
+        treasureEl.classList.remove('treasure-opened');
+        treasureEl.style.setProperty('--team-glow', colorObj.hex);
+
+        // إخفاء شاشة الإتمام
+        document.getElementById(`${prefix}FinishedOverlay`).classList.add('hidden');
+        document.getElementById(`${prefix}SpeedMedal`).classList.add('hidden');
+      }
+
+      /* ======================================================================
+         عرض السؤال الحالي للفريق المعني فقط (renderTeamQuestion)
+         ====================================================================== */
+      function renderTeamQuestion(teamId) {
+        const state = teamId === 1 ? team1State : team2State;
+        const prefix = teamId === 1 ? 't1' : 't2';
+
+        if (state.finished || state.currentQuestionIndex >= TOTAL_QUESTIONS) {
+          return;
+        }
+
+        const qObj = state.usedQuestions[state.currentQuestionIndex];
+        state.answerLocked = false;
+        state.isAnimating = false;
+
+        // خلط الخيارات مرة واحدة فقط عند تحميل هذا السؤال
+        state.currentShuffledOptions = shuffleOptions(qObj.options);
+
+        // تحديث الشارات
+        document.getElementById(`${prefix}QuestionTypeBadge`).textContent = qObj.typeLabel;
+        document.getElementById(`${prefix}QuestionNumberBadge`).textContent = `السؤال ${state.currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+
+        // إخفاء صندوق التغذية الراجعة السابق
+        const feedbackEl = document.getElementById(`${prefix}FeedbackBox`);
+        feedbackEl.classList.add('hidden');
+        feedbackEl.textContent = '';
+
+        // بناء نص السؤال والعملية العمودية
+        const qContainer = document.getElementById(`${prefix}QuestionContainer`);
+        let verticalHtml = '';
+        if (qObj.vertical) {
+          verticalHtml = `
+            <div class="vertical-math-box text-xl sm:text-2xl my-1">
+              <div>&nbsp;&nbsp;${qObj.vertical.top}</div>
+              <div>− ${qObj.vertical.bottom}</div>
+              <div class="vertical-math-line"></div>
+              ${qObj.vertical.result ? `<div class="text-sky-700">&nbsp;&nbsp;${qObj.vertical.result}</div>` : `<div class="text-slate-400 text-base tracking-normal">؟ ؟ ؟</div>`}
+            </div>
+          `;
+        }
+
+        qContainer.innerHTML = `
+          <p class="question-text font-extrabold text-white leading-snug whitespace-pre-line">${qObj.prompt}</p>
+          ${verticalHtml}
+        `;
+
+        // بناء أزرار الخيارات
+        const optionsContainer = document.getElementById(`${prefix}OptionsContainer`);
+        optionsContainer.innerHTML = '';
+
+        // ترتيب الأزرار: 2 في صف لـ (صح/خطأ) أو عمود واحد/شبكة مريحة
+        if (state.currentShuffledOptions.length === 2) {
+          optionsContainer.className = 'grid grid-cols-2 gap-2.5 w-full';
+        } else {
+          optionsContainer.className = 'grid grid-cols-1 gap-2 w-full';
+        }
+
+        state.currentShuffledOptions.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.optionId = String(opt.id);
+          btn.className = 'option-btn w-full bg-slate-900 hover:bg-sky-900/80 border-2 border-sky-400/50 hover:border-amber-300 text-white font-black rounded-xl shadow-md flex items-center justify-center text-center cursor-pointer';
+          btn.textContent = opt.text;
+          btn.addEventListener('click', () => handleTeamAnswer(teamId, opt.id));
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      /* ======================================================================
+         معالجة إجابة الفريق بشكل مستقل تمامًا (handleTeamAnswer)
+         ====================================================================== */
+      function handleTeamAnswer(teamId, optionId) {
+        if (gameState !== 'RUNNING') return;
+
+        const state = teamId === 1 ? team1State : team2State;
+        const prefix = teamId === 1 ? 't1' : 't2';
+
+        // منع النقر المتكرر أو التداخل أثناء الحركة أو بعد انتهاء الفريق
+        if (state.finished || state.answerLocked || state.isAnimating) {
+          return;
+        }
+
+        // 1. قفل الإجابة فورًا لهذا الفريق فقط
+        state.answerLocked = true;
+        state.answeredCount++;
+
+        const selectedOption = state.currentShuffledOptions.find(o => o.id === optionId);
+        const isCorrect = Boolean(selectedOption && selectedOption.isCorrect);
+        const qObj = state.usedQuestions[state.currentQuestionIndex];
+
+        // تلوين الأزرار وإبراز الصحيح والخاطئ
+        const optionButtons = document.querySelectorAll(`#${prefix}OptionsContainer button`);
+        optionButtons.forEach((btn) => {
+          btn.disabled = true;
+          const btnOptId = Number(btn.dataset.optionId);
+          const optData = state.currentShuffledOptions.find(o => o.id === btnOptId);
+
+          if (optData && optData.isCorrect) {
+            btn.classList.remove('bg-slate-900', 'border-sky-400/50');
+            btn.classList.add('bg-emerald-600', 'border-emerald-300', 'text-white', 'scale-[1.02]');
+          } else if (btnOptId === optionId && !isCorrect) {
+            btn.classList.remove('bg-slate-900', 'border-sky-400/50');
+            btn.classList.add('bg-rose-600', 'border-rose-300', 'text-white');
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const feedbackEl = document.getElementById(`${prefix}FeedbackBox`);
+        feedbackEl.classList.remove('hidden', 'bg-emerald-500/25', 'border-emerald-400', 'text-emerald-200', 'bg-rose-500/25', 'border-rose-400', 'text-rose-200');
+
+        if (isCorrect) {
+          // --- حالة الإجابة الصحيحة ---
+          state.correctCount++;
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+          playSound('correct');
+
+          feedbackEl.classList.add('bg-emerald-500/25', 'border', 'border-emerald-400', 'text-emerald-200');
+          feedbackEl.textContent = '🎉 أحسنتم! غوص ناجح نحو الأعماق...';
+
+          updateTeamUI(teamId);
+          animateTeamDive(teamId);
+
+        } else {
+          // --- حالة الإجابة الخاطئة ---
+          state.wrongCount++;
+          state.streak = 0;
+
+          playSound('wrong');
+
+          // اهتزاز خفيف للغواصة دون غوص
+          const subInner = document.getElementById(`${prefix}SubInner`);
+          subInner.classList.remove('submarine-idle', 'submarine-shake');
+          void subInner.offsetWidth; // إعادة تشغيل الأنيميشن
+          subInner.classList.add('submarine-shake');
+
+          const correctOpt = state.currentShuffledOptions.find(o => o.isCorrect);
+          feedbackEl.classList.add('bg-rose-500/25', 'border', 'border-rose-400', 'text-rose-200');
+          feedbackEl.innerHTML = `🌊 محاولة جيدة، واجهت الغواصة تيارًا مائيًا! الصحيح: <strong class="underline">${correctOpt ? correctOpt.text : ''}</strong><br><span class="text-[11px] font-semibold text-slate-200">${qObj.explanation}</span>`;
+
+          updateTeamUI(teamId);
+
+          // الانتقال للسؤال التالي بعد زمن قصير لقراءة التفسير دون تعطيل الفريق الآخر
+          state.actionTimeoutId = setTimeout(() => {
+            subInner.classList.remove('submarine-shake');
+            subInner.classList.add('submarine-idle');
+            goToNextTeamQuestion(teamId);
+          }, 2700);
+        }
+      }
+
+      /* ======================================================================
+         حركة غوص الغواصة إلى العمق التالي (animateTeamDive)
+         ====================================================================== */
+      function animateTeamDive(teamId) {
+        const state = teamId === 1 ? team1State : team2State;
+        const prefix = teamId === 1 ? 't1' : 't2';
+
+        state.isAnimating = true;
+        state.currentDepth = Math.min(TOTAL_QUESTIONS, state.currentDepth + 1);
+
+        playSound('dive');
+
+        const subWrapper = document.getElementById(`${prefix}Submarine`);
+        const subInner = document.getElementById(`${prefix}SubInner`);
+        const feedbackEl = document.getElementById(`${prefix}FeedbackBox`);
+
+        // حساب النسبة المئوية للعمق (من 3% عند السطح إلى 76% عند الكنز في القاع)
+        const targetTopPercent = 3 + (state.currentDepth * 10.4);
+        subWrapper.style.top = `${targetTopPercent}%`;
+
+        // تفعيل إمالة الغوص ونبضة السونار
+        subInner.classList.remove('submarine-idle');
+        subInner.classList.add('submarine-diving');
+
+        if (!gameSettings.reduceMotion) {
+          subWrapper.classList.remove('sonar-active');
+          void subWrapper.offsetWidth;
+          subWrapper.classList.add('sonar-active');
+        }
+
+        // تحديث العداد والعمق أثناء الحركة
+        updateTeamUI(teamId);
+
+        // عند منتصف الغوص نعرض رسالة الوصول للعمق الجديد
+        state.actionTimeoutId = setTimeout(() => {
+          const depthMeters = state.currentDepth * DEPTH_PER_LEVEL;
+          feedbackEl.textContent = `🤿 وصلت غواصة ${state.name} إلى العمق ${depthMeters} متر!`;
+
+          // إذا وصل للعمق السابع يفتح الكنز ويشع بلون الفريق
+          if (state.currentDepth === TOTAL_QUESTIONS) {
+            document.getElementById(`${prefix}TreasureBox`).classList.add('treasure-opened');
+          }
+
+          // إكمال المدة الكلية للحركة (2.6 ثانية) ثم الانتقال للسؤال التالي
+          state.actionTimeoutId = setTimeout(() => {
+            subInner.classList.remove('submarine-diving');
+            subInner.classList.add('submarine-idle');
+            subWrapper.classList.remove('sonar-active');
+            state.isAnimating = false;
+            goToNextTeamQuestion(teamId);
+          }, 1100);
+        }, 1500);
+      }
+
+      /* ======================================================================
+         الانتقال للسؤال التالي أو إنهاء تحدي الفريق (goToNextTeamQuestion)
+         ====================================================================== */
+      function goToNextTeamQuestion(teamId) {
+        if (gameState === 'FINISHED') return;
+
+        const state = teamId === 1 ? team1State : team2State;
+        const prefix = teamId === 1 ? 't1' : 't2';
+
+        state.currentQuestionIndex++;
+
+        if (state.currentQuestionIndex >= TOTAL_QUESTIONS) {
+          // الفريق أنهى جميع الأسئلة السبعة
+          state.finished = true;
+          state.completionTime = elapsedSeconds;
+          state.answerLocked = true;
+
+          playSound('win');
+
+          // إظهار شاشة إتمام الفريق في نصفه فقط مع ترك الفريق الآخر يكمل
+          const overlay = document.getElementById(`${prefix}FinishedOverlay`);
+          const summary = document.getElementById(`${prefix}FinishedSummary`);
+          summary.textContent = `أجبتم عن ${state.correctCount} من ${TOTAL_QUESTIONS} بشكل صحيح • العمق: ${state.currentDepth * DEPTH_PER_LEVEL}م • الزمن: ${formatTime(state.completionTime)}`;
+
+          // وسام القبطان الأسرع إذا أنهى في أقل من 3 دقائق (180 ثانية)
+          if (state.completionTime <= 180) {
+            document.getElementById(`${prefix}SpeedMedal`).classList.remove('hidden');
+          }
+
+          overlay.classList.remove('hidden');
+          updateTeamUI(teamId);
+          checkGameEnd();
+        } else {
+          updateTeamUI(teamId);
+          renderTeamQuestion(teamId);
+        }
+      }
+
+      /* ======================================================================
+         تحديث واجهة الفريق (updateTeamUI)
+         ====================================================================== */
+      function updateTeamUI(teamId) {
+        const state = teamId === 1 ? team1State : team2State;
+        const prefix = teamId === 1 ? 't1' : 't2';
+
+        document.getElementById(`${prefix}CorrectCount`).textContent = state.correctCount;
+        document.getElementById(`${prefix}WrongCount`).textContent = state.wrongCount;
+        document.getElementById(`${prefix}DepthText`).textContent = `${state.currentDepth * DEPTH_PER_LEVEL} م`;
+
+        const displayedQ = Math.min(state.currentQuestionIndex + 1, TOTAL_QUESTIONS);
+        document.getElementById(`${prefix}ProgressLabel`).textContent = state.finished
+          ? 'اكتملت الأسئلة (7 / 7)'
+          : `السؤال ${displayedQ} من ${TOTAL_QUESTIONS}`;
+
+        const progressPercent = (state.answeredCount / TOTAL_QUESTIONS) * 100;
+        document.getElementById(`${prefix}ProgressBar`).style.width = `${progressPercent}%`;
+
+        // شارة سلسلة الغوص السريع (Streak)
+        const streakBadge = document.getElementById(`${prefix}StreakBadge`);
+        if (state.streak >= 2) {
+          streakBadge.textContent = `⚡ تيار سريع ×${state.streak}`;
+          streakBadge.classList.remove('hidden');
+        } else {
+          streakBadge.classList.add('hidden');
+        }
+      }
+
+      /* ======================================================================
+         التحقق من نهاية الجولة وإعلان الفائز الرسمي (checkGameEnd / finishGame)
+         ====================================================================== */
+      function checkGameEnd() {
+        if (team1State.finished && team2State.finished) {
+          finishGame('both_finished');
+        }
+      }
+
+      function finishGame(reason) {
+        if (gameState === 'FINISHED') return;
+        gameState = 'FINISHED';
+        clearAllTimers();
+
+        // تسجيل زمن التوقف للفريق الذي لم يُكمل عند انتهاء الوقت
+        const t1FinalTime = team1State.completionTime !== null ? team1State.completionTime : elapsedSeconds;
+        const t2FinalTime = team2State.completionTime !== null ? team2State.completionTime : elapsedSeconds;
+
+        // تحديد الفائز وفق القاعدة الرسمية:
+        // الأعلى في الإجابات الصحيحة (الأعمق غوصًا)، وعند التعادل يفوز الأسرع زمنًا
+        let winnerTitle = '';
+        let winnerReason = '';
+
+        if (team1State.correctCount > team2State.correctCount) {
+          winnerTitle = `🏆 الفائز: ${team1State.name}`;
+          winnerReason = `حقق أعلى عدد من الإجابات الصحيحة (${team1State.correctCount} مقابل ${team2State.correctCount}) ووصل إلى عمق ${team1State.currentDepth * 100} متر!`;
+        } else if (team2State.correctCount > team1State.correctCount) {
+          winnerTitle = `🏆 الفائز: ${team2State.name}`;
+          winnerReason = `حقق أعلى عدد من الإجابات الصحيحة (${team2State.correctCount} مقابل ${team1State.correctCount}) ووصل إلى عمق ${team2State.currentDepth * 100} متر!`;
+        } else {
+          // تعادل في عدد الإجابات الصحيحة -> الحسم بالزمن الأسرع
+          if (t1FinalTime < t2FinalTime) {
+            winnerTitle = `🏆 الفائز: ${team1State.name}`;
+            winnerReason = `تعادل الفريقان في الإجابات الصحيحة (${team1State.correctCount} لكل فريق)، وفاز ${team1State.name} لأنه الأسرع زمنًا (${formatTime(t1FinalTime)} مقابل ${formatTime(t2FinalTime)})!`;
+          } else if (t2FinalTime < t1FinalTime) {
+            winnerTitle = `🏆 الفائز: ${team2State.name}`;
+            winnerReason = `تعادل الفريقان في الإجابات الصحيحة (${team2State.correctCount} لكل فريق)، وفاز ${team2State.name} لأنه الأسرع زمنًا (${formatTime(t2FinalTime)} مقابل ${formatTime(t1FinalTime)})!`;
+          } else {
+            winnerTitle = '🤝 تعادل بطولي رائع بين الفريقين!';
+            winnerReason = `تساوى الفريقان في عدد الإجابات الصحيحة (${team1State.correctCount}) وفي الزمن المستغرق (${formatTime(t1FinalTime)})!`;
+          }
+        }
+
+        if (reason === 'time_up') {
+          winnerReason += ' (انتهى وقت الجولة 15:00)';
+        }
+
+        document.getElementById('winnerTitle').textContent = winnerTitle;
+        document.getElementById('winnerReason').textContent = winnerReason;
+
+        // تعبئة بطاقات الملخص النهائي
+        populateTeamResultCard(1, team1State, t1FinalTime, t2FinalTime);
+        populateTeamResultCard(2, team2State, t2FinalTime, t1FinalTime);
+
+        playSound('win');
+        document.getElementById('resultsScreen').classList.remove('hidden');
+      }
+
+      function populateTeamResultCard(id, state, ownTime, otherTime) {
+        const prefix = id === 1 ? 'resT1' : 'resT2';
+        document.getElementById(`${prefix}Avatar`).textContent = state.avatar;
+        document.getElementById(`${prefix}Name`).textContent = state.name;
+        document.getElementById(`${prefix}Correct`).textContent = `${state.correctCount} / ${TOTAL_QUESTIONS}`;
+        document.getElementById(`${prefix}Wrong`).textContent = state.wrongCount;
+        document.getElementById(`${prefix}Answered`).textContent = `${state.answeredCount} / ${TOTAL_QUESTIONS}`;
+        document.getElementById(`${prefix}Depth`).textContent = `${state.currentDepth * DEPTH_PER_LEVEL} متر`;
+        document.getElementById(`${prefix}Time`).textContent = formatTime(ownTime);
+
+        const badgesContainer = document.getElementById(`${prefix}Badges`);
+        badgesContainer.innerHTML = '';
+
+        const badges = [];
+        if (state.currentDepth === TOTAL_QUESTIONS) {
+          badges.push('💎 مكتشف الكنز الذهبي');
+        }
+        if (state.maxStreak >= 2) {
+          badges.push(`⚡ تيار سريع (×${state.maxStreak})`);
+        }
+        if (state.finished && ownTime < otherTime) {
+          badges.push('🏅 وسام القبطان الأسرع');
+        }
+        if (state.wrongCount === 0 && state.correctCount === TOTAL_QUESTIONS) {
+          badges.push('🌟 دقة 100% بلا أخطاء');
+        }
+        if (badges.length === 0) {
+          badges.push('🤿 مستكشف شجاع');
+        }
+
+        badges.forEach((bText) => {
+          const span = document.createElement('span');
+          span.className = 'bg-slate-900 border border-amber-400/40 text-amber-200 text-xs font-extrabold px-2.5 py-1 rounded-full';
+          span.textContent = bText;
+          badgesContainer.appendChild(span);
+        });
+      }
+
+      /* ======================================================================
+         إعادة التشغيل والعودة للإعدادات (resetGame)
+         ====================================================================== */
+      function resetGame() {
+        clearAllTimers();
+        initGame();
+      }
+
+      function returnToSetup() {
+        clearAllTimers();
+        gameState = 'START';
+        document.getElementById('gameScreen').classList.add('hidden');
+        document.getElementById('pauseModal').classList.add('hidden');
+        document.getElementById('resultsScreen').classList.add('hidden');
+        document.getElementById('setupScreen').classList.remove('hidden');
+      }
+
+      /* ======================================================================
+         ربط الأحداث مرة واحدة فقط عند تحميل الصفحة (DOMContentLoaded)
+         ====================================================================== */
+      document.addEventListener('DOMContentLoaded', () => {
+        // معاينة الأفاتار في شاشة الإعدادات
+        document.getElementById('t1AvatarSelect').addEventListener('change', (e) => {
+          document.getElementById('t1PreviewIcon').textContent = e.target.value;
+        });
+        document.getElementById('t2AvatarSelect').addEventListener('change', (e) => {
+          document.getElementById('t2PreviewIcon').textContent = e.target.value;
+        });
+
+        // زر بدء اللعبة
+        document.getElementById('startGameBtn').addEventListener('click', initGame);
+
+        // أزرار الشريط العلوي أثناء اللعب
+        document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+          gameSettings.soundEnabled = !gameSettings.soundEnabled;
+          document.getElementById('soundToggleSetup').checked = gameSettings.soundEnabled;
+          applyDeviceAndMotionClasses();
+        });
+
+        document.getElementById('toggleMotionBtn').addEventListener('click', () => {
+          gameSettings.reduceMotion = !gameSettings.reduceMotion;
+          document.getElementById('motionToggleSetup').checked = gameSettings.reduceMotion;
+          applyDeviceAndMotionClasses();
+        });
+
+        document.getElementById('pauseGameBtn').addEventListener('click', () => {
+          if (gameState !== 'RUNNING') return;
+          gameState = 'PAUSED';
+          document.getElementById('pauseModal').classList.remove('hidden');
+        });
+
+        // أزرار نافذة الإيقاف المؤقت
+        document.getElementById('resumeGameBtn').addEventListener('click', () => {
+          if (gameState !== 'PAUSED') return;
+          document.getElementById('pauseModal').classList.add('hidden');
+          gameState = 'RUNNING';
+        });
+
+        document.getElementById('restartFromPauseBtn').addEventListener('click', resetGame);
+        document.getElementById('backToSetupFromPauseBtn').addEventListener('click', returnToSetup);
+
+        // أزرار شاشة النتائج النهائية
+        document.getElementById('playAgainBtn').addEventListener('click', resetGame);
+        document.getElementById('returnSetupBtn').addEventListener('click', returnToSetup);
+      });
+    })();
+  </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

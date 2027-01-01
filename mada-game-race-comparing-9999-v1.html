@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة سباق التحديات - المقارنة بين الأعداد ضمن ٩٩٩٩</title>
+    <!-- Tailwind CSS CDN -->
+<!-- FontAwesome CDN for Icons -->
+
+<!-- Google Fonts: Cairo & Changa -->
+
+
+
+<!-- Canvas Confetti CDN -->
+<style>
+        * {
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .font-changa {
+            font-family: 'Changa', cursive;
+        }
+
+        /* 3D Track & Card Effects */
+        .track-card-3d {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-bottom: 6px solid #cbd5e1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .avatar-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .avatar-card:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+        .avatar-card.selected {
+            border-color: #f59e0b !important;
+            background-color: #fef3c7 !important;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+            transform: translateY(-6px) scale(1.05);
+        }
+
+        /* Speech Bubble styling for Entrance */
+        .speech-bubble {
+            position: relative;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            border: 6px solid #0f172a;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3D Track Lane Animation */
+        .race-lane {
+            background: repeating-linear-gradient(
+                90deg,
+                #334155,
+                #334155 30px,
+                #1e293b 30px,
+                #1e293b 60px
+            );
+            box-shadow: inset 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .finish-flag-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#000000 36%, transparent 36%), radial-gradient(#000000 36%, transparent 36%);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+        }
+
+        /* Pulsing & Floating Animations */
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.9); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            height: 10px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+        }
+    </style>
+
+<style>
+
+/* بديل محلي كامل لأدوات التنسيق — يعمل دون اتصال */
+*,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Kufi Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote{margin:0}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+button,input,select,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}
+button{cursor:pointer;background:transparent;background-image:none;text-transform:none}
+button:disabled{cursor:default;opacity:.65}
+img,svg,video,canvas{display:block;vertical-align:middle;max-width:100%}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:inherit}
+table{border-collapse:collapse}
+@keyframes mada-spin{to{transform:rotate(360deg)}}
+@keyframes mada-ping{75%,100%{transform:scale(2);opacity:0}}
+@keyframes mada-pulse{50%{opacity:.5}}
+@keyframes mada-bounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+@keyframes mada-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.animate-float{animation:mada-float 4s ease-in-out infinite}
+.fa-solid,.fa-regular,.fa-brands,.fas,.far,.fab{font-style:normal;display:inline-block;line-height:1}
+
+.absolute{position:absolute}
+.animate-bounce{animation:mada-bounce 1s infinite}
+.animate-pulse{animation:mada-pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+.backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bg-amber-400{background-color:#fbbf24}
+.bg-amber-500{background-color:#f59e0b}
+.bg-amber-500\/20{background-color:rgba(245,158,11,0.2)}
+.bg-clip-text{-webkit-background-clip:text;background-clip:text}
+.bg-emerald-400{background-color:#34d399}
+.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
+.bg-emerald-950\/90{background-color:rgba(2,44,34,0.9)}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-g-from,transparent),var(--tw-g-via,var(--tw-g-from,transparent)),var(--tw-g-to,transparent))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-g-from,transparent),var(--tw-g-via,var(--tw-g-from,transparent)),var(--tw-g-to,transparent))}
+.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-g-from,transparent),var(--tw-g-via,var(--tw-g-from,transparent)),var(--tw-g-to,transparent))}
+.bg-rose-500\/20{background-color:rgba(244,63,94,0.2)}
+.bg-rose-950\/90{background-color:rgba(76,5,25,0.9)}
+.bg-sky-500{background-color:#0ea5e9}
+.bg-sky-500\/20{background-color:rgba(14,165,233,0.2)}
+.bg-slate-700{background-color:#334155}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-800\/80{background-color:rgba(30,41,59,0.8)}
+.bg-slate-800\/90{background-color:rgba(30,41,59,0.9)}
+.bg-slate-800\/95{background-color:rgba(30,41,59,0.95)}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-900\/80{background-color:rgba(15,23,42,0.8)}
+.bg-slate-950\/80{background-color:rgba(2,6,23,0.8)}
+.bg-slate-950\/85{background-color:rgba(2,6,23,0.85)}
+.bg-slate-950\/90{background-color:rgba(2,6,23,0.9)}
+.block{display:block}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-4{border-width:4px}
+.border-amber-400{border-color:#fbbf24}
+.border-amber-400\/40{border-color:rgba(251,191,36,0.4)}
+.border-amber-400\/60{border-color:rgba(251,191,36,0.6)}
+.border-b{border-bottom-width:1px}
+.border-b-4{border-bottom-width:4px}
+.border-dashed{border-style:dashed}
+.border-emerald-400{border-color:#34d399}
+.border-emerald-400\/40{border-color:rgba(52,211,153,0.4)}
+.border-emerald-500{border-color:#10b981}
+.border-rose-500{border-color:#f43f5e}
+.border-rose-500\/40{border-color:rgba(244,63,94,0.4)}
+.border-rose-500\/50{border-color:rgba(244,63,94,0.5)}
+.border-sky-400\/40{border-color:rgba(56,189,248,0.4)}
+.border-sky-400\/50{border-color:rgba(56,189,248,0.5)}
+.border-sky-400\/60{border-color:rgba(56,189,248,0.6)}
+.border-slate-500\/50{border-color:rgba(100,116,139,0.5)}
+.border-slate-600{border-color:#475569}
+.border-slate-700{border-color:#334155}
+.border-slate-800{border-color:#1e293b}
+.border-slate-950{border-color:#020617}
+.border-t-4{border-top-width:4px}
+.border-white{border-color:#ffffff}
+.cursor-pointer{cursor:pointer}
+.drop-shadow-lg{filter:drop-shadow(0 10px 8px rgba(0,0,0,.04))}
+.duration-1000{transition-duration:1000ms}
+.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.ease-linear{transition-timing-function:linear}
+.fa-arrow-left::before{content:"⬅️"}
+.fa-arrow-rotate-left::before{content:"↩️"}
+.fa-arrow-rotate-right::before{content:"↪️"}
+.fa-award::before{content:"🏅"}
+.fa-check::before{content:"✔️"}
+.fa-circle-check::before{content:"✅"}
+.fa-circle-xmark::before{content:"❌"}
+.fa-flag-checkered::before{content:"🏁"}
+.fa-hourglass-end::before{content:"⏳"}
+.fa-route::before{content:"🗺️"}
+.fa-stopwatch::before{content:"⏱️"}
+.fa-trophy::before{content:"🏆"}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-changa{font-family:inherit}
+.font-semibold{font-weight:600}
+.from-amber-400{--tw-g-from:#fbbf24}
+.from-emerald-400{--tw-g-from:#34d399}
+.from-slate-900{--tw-g-from:#0f172a}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.h-12{height:3rem}
+.h-14{height:3.5rem}
+.h-24{height:6rem}
+.h-3{height:0.75rem}
+.h-8{height:2rem}
+.h-full{height:100%}
+.hidden{display:none}
+.inline-block{display:inline-block}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.left-0{left:0}
+.max-w-2xl{max-width:42rem}
+.max-w-7xl{max-width:80rem}
+.max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.max-w-xl{max-width:36rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.min-h-\[140px\]{min-height:140px}
+.min-h-screen{min-height:100vh}
+.min-w-\[900px\]{min-width:900px}
+.ml-2{margin-left:0.5rem}
+.mt-1{margin-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.mt-4{margin-top:1rem}
+.mt-6{margin-top:1.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-2{margin-top:0.5rem;margin-bottom:0.5rem}
+.my-4{margin-top:1rem;margin-bottom:1rem}
+.my-6{margin-top:1.5rem;margin-bottom:1.5rem}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.overflow-x-hidden{overflow-x:hidden}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-6{padding:1.5rem}
+.p-8{padding:2rem}
+.pb-12{padding-bottom:3rem}
+.pb-4{padding-bottom:1rem}
+.placeholder-slate-400::placeholder{color:#94a3b8}
+.pointer-events-none{pointer-events:none}
+.pt-10{padding-top:2.5rem}
+.pt-2{padding-top:0.5rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2rem;padding-right:2rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.relative{position:relative}
+.rotate-2{--tw-rot:2deg;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-xl{border-radius:.75rem}
+.scale-110{--tw-sc:1.1;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.shadow-inner{box-shadow:inset 0 2px 4px rgba(0,0,0,.06)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+.space-x-3>:not([hidden])~:not([hidden]){margin-inline-start:0.75rem}
+.space-y-3>:not([hidden])~:not([hidden]){margin-top:0.75rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-5xl{font-size:3rem;line-height:1}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-amber-100{color:#fef3c7}
+.text-amber-200{color:#fde68a}
+.text-amber-300{color:#fcd34d}
+.text-amber-400{color:#fbbf24}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-emerald-100{color:#d1fae5}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-400{color:#34d399}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-right{text-align:right}
+.text-rose-100{color:#ffe4e6}
+.text-rose-300{color:#fda4af}
+.text-rose-400{color:#fb7185}
+.text-sky-300{color:#7dd3fc}
+.text-slate-100{color:#f1f5f9}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-800{color:#1e293b}
+.text-slate-950{color:#020617}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-transparent{color:transparent}
+.text-white{color:#fff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.to-amber-500{--tw-g-to:#f59e0b}
+.to-orange-500{--tw-g-to:#f97316}
+.to-rose-500{--tw-g-to:#f43f5e}
+.to-sky-300{--tw-g-to:#7dd3fc}
+.to-sky-900{--tw-g-to:#0c4a6e}
+.to-teal-500{--tw-g-to:#14b8a6}
+.top-0{top:0}
+.top-1\/2{top:50%}
+.top-6{top:1.5rem}
+.tracking-wide{letter-spacing:.025em}
+.transform{transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.transition{transition-property:all;transition-duration:.15s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.transition-all{transition-property:all;transition-duration:.15s;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.translate-y-1\/2{--tw-ty:50%;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.via-amber-300{--tw-g-via:#fcd34d}
+.via-amber-400{--tw-g-via:#fbbf24}
+.via-amber-500{--tw-g-via:#f59e0b}
+.via-indigo-950{--tw-g-via:#1e1b4b}
+.via-orange-500{--tw-g-via:#f97316}
+.w-12{width:3rem}
+.w-14{width:3.5rem}
+.w-24{width:6rem}
+.w-8{width:2rem}
+.w-full{width:100%}
+.z-10{z-index:10}
+.z-40{z-index:40}
+.z-50{z-index:50}
+.active\:scale-95:active{--tw-sc:0.95;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.focus\:border-amber-400:focus{border-color:#fbbf24}
+.focus\:outline-none:focus{outline:none}
+.hover\:bg-amber-400:hover{background-color:#fbbf24}
+.hover\:bg-amber-500:hover{background-color:#f59e0b}
+.hover\:bg-emerald-500:hover{background-color:#10b981}
+.hover\:bg-rose-500\/40:hover{background-color:rgba(244,63,94,0.4)}
+.hover\:from-amber-500:hover{--tw-g-from:#f59e0b}
+.hover\:from-emerald-500:hover{--tw-g-from:#10b981}
+.hover\:scale-105:hover{--tw-sc:1.05;transform:translate(var(--tw-tx,0),var(--tw-ty,0)) rotate(var(--tw-rot,0deg)) scale(var(--tw-sc,1))}
+.hover\:text-slate-950:hover{color:#020617}
+.hover\:to-orange-600:hover{--tw-g-to:#ea580c}
+.hover\:to-teal-600:hover{--tw-g-to:#0d9488}
+@media (min-width:768px){.md\:gap-3{gap:0.75rem}}
+@media (min-width:768px){.md\:gap-6{gap:1.5rem}}
+@media (min-width:768px){.md\:h-14{height:3.5rem}}
+@media (min-width:768px){.md\:p-8{padding:2rem}}
+@media (min-width:768px){.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}}
+@media (min-width:768px){.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}}
+@media (min-width:768px){.md\:text-5xl{font-size:3rem;line-height:1}}
+@media (min-width:768px){.md\:text-base{font-size:1rem;line-height:1.5rem}}
+@media (min-width:768px){.md\:text-sm{font-size:.875rem;line-height:1.25rem}}
+@media (min-width:768px){.md\:w-14{width:3.5rem}}
+@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:640px){.sm\:inline{display:inline}}
+</style>
+<style>
+/* إصلاحات مدى: فيض الهاتف، لمس، فوتر موحد */
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Noto Kufi Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,Arial,sans-serif!important}
+*{font-family:'Noto Kufi Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+img,canvas,svg,video{max-width:100%}
+button,select,input[type="text"],input[type="number"]{min-height:44px}
+button{touch-action:manipulation}
+.mada-footer{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;align-items:center;justify-content:center;text-align:center;padding:.9rem 1rem 1.2rem;font-weight:800;font-size:.95rem;line-height:1.7}
+.mada-footer .mada-license{unicode-bidi:isolate;letter-spacing:.02em}
+.vertical-math-box{direction:rtl!important}
+.mada-vrow{display:flex;direction:rtl;align-items:center;justify-content:flex-start;width:100%}
+.mada-vsign{width:1.3em;flex:0 0 1.3em;text-align:center;font-weight:900}
+.mada-vnum{display:flex;direction:ltr;unicode-bidi:isolate;flex:1;justify-content:flex-end;gap:.55em}
+.mada-vdigit{min-width:.72em;text-align:center}
+#t1QuestionNumberBadge,#t2QuestionNumberBadge,#t1QuestionTypeBadge,#t2QuestionTypeBadge,#question-counter{white-space:nowrap}
+#stage-title-badge{max-width:64%}
+@media (max-width:640px){
+  body{overflow-x:hidden}
+  .min-w-\[900px\]{min-width:0!important;width:100%!important}
+  .wheel-container{width:min(320px,92vw)!important;height:min(320px,92vw)!important}
+  .wheel-container-3d{max-width:calc(100vw - 2rem)!important}
+  .wheel-container-3d canvas{width:100%!important;height:auto!important}
+  #spinBtnLarge{max-width:calc(100vw - 2rem);white-space:normal}
+  canvas{height:auto}
+  button,select{max-width:100%}
+}
+</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 min-h-screen text-slate-100 pb-12 overflow-x-hidden">
+<script>
+        // Web Audio API Sound Generator for Race Effects
+        const AudioEngine = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playTick() {
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(700, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.05);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.05);
+            },
+            playEngineRev() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(120, now);
+                osc.frequency.exponentialRampToValueAtTime(450, now + 0.3);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            },
+            playCorrect() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.25, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.35);
+                });
+            },
+            playWrong() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            },
+            playWarning() {
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(850, this.ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.08);
+            },
+            playVictory() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [392, 523.25, 659.25, 783.99, 1046.50, 1318.51];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    gain.gain.setValueAtTime(0.3, now + idx * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.45);
+                });
+            }
+        };
+    </script>
+
+    <header class="bg-slate-950/90 backdrop-blur-md text-white shadow-2xl border-b-4 border-amber-400 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <span class="bg-gradient-to-tr from-amber-400 to-orange-500 text-slate-950 p-2.5 rounded-2xl text-2xl shadow-lg font-bold">
+                    <i class="mada-icon mada-ic-flag-checkered"></i>
+                </span>
+                <div>
+                    <h1 class="text-sm md:text-base font-bold text-amber-300">مادة الرياضيات - الصف الثالث الأساسي</h1>
+                    <p class="text-xs md:text-sm font-semibold text-slate-300">درس: المقارنة بين الأعداد ضمن ٩٩٩٩</p>
+                </div>
+            </div>
+            
+            <!-- Teacher Signature Ribbon -->
+            <div class="bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-black px-4 py-2 rounded-2xl text-xs md:text-sm shadow-xl flex items-center gap-2 border-2 border-white transform hover:scale-105 transition">
+                <i class="mada-icon mada-ic-award text-slate-950 text-lg"></i>
+                <span>إعداد المعلم محمد أحمد ابو عره - مدرسة ذكور ابن الهيثم الأساسية</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-6">
+        
+        <div id="statsBar" class="hidden bg-slate-800/95 border-2 border-sky-400/50 rounded-3xl p-4 mb-6 shadow-2xl flex flex-wrap justify-between items-center gap-4">
+            <!-- Student Profile -->
+            <div class="flex items-center gap-3">
+                <div id="activeAvatarIcon" class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg border-2 border-white">
+                    🏎️
+                </div>
+                <div>
+                    <span class="text-xs text-sky-300 font-bold block">متسابق الرياضيات القدير:</span>
+                    <span id="displayStudentName" class="text-xl font-black text-white">...</span>
+                </div>
+            </div>
+
+            <!-- Stats Badges -->
+            <div class="flex items-center gap-3 md:gap-6 flex-wrap">
+                <!-- Score -->
+                <div class="flex items-center gap-2 bg-slate-900/80 px-4 py-2 rounded-2xl border border-amber-400/40 shadow-inner">
+                    <i class="mada-icon mada-ic-trophy text-amber-400 text-2xl animate-pulse"></i>
+                    <div>
+                        <span class="text-xs text-amber-300 block font-bold">مجموع النقاط</span>
+                        <span id="scoreDisplay" class="text-2xl font-black text-amber-400 font-changa">٠</span>
+                    </div>
+                </div>
+
+                <!-- Stage Progress -->
+                <div class="flex items-center gap-2 bg-slate-900/80 px-4 py-2 rounded-2xl border border-emerald-400/40 shadow-inner">
+                    <i class="mada-icon mada-ic-route text-emerald-400 text-2xl"></i>
+                    <div>
+                        <span class="text-xs text-emerald-300 block font-bold">المرحلة الحالية</span>
+                        <span id="progressDisplay" class="text-2xl font-black text-emerald-400 font-changa">المرحلة ٠ / ١٢</span>
+                    </div>
+                </div>
+
+                <!-- Restart Button -->
+                <button onclick="confirmRestart()" class="bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 px-4 py-2.5 rounded-2xl transition font-bold text-sm flex items-center gap-2 border border-rose-500/40 shadow-sm" title="إعادة اللعبة">
+                    <i class="mada-icon mada-ic-arrow-rotate-right"></i>
+                    <span class="hidden sm:inline">إعادة السباق</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Banner Title -->
+        <div class="text-center my-4">
+            <h2 class="text-3xl md:text-5xl font-black text-white font-changa tracking-wide inline-block bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-amber-300 to-sky-300 drop-shadow-lg">
+                🏁 لعبة سباق التحديات الرقمية 🏁
+            </h2>
+            <p class="text-slate-300 font-bold mt-1 text-sm md:text-base">تجاوز مراحل مضمار السباق بإجاباتك الصحيحة للمقارنة بين الأعداد لتصل لخط النهاية!</p>
+        </div>
+
+        <div class="my-6 bg-slate-950/80 rounded-3xl p-6 border-4 border-slate-700 shadow-2xl">
+            <!-- Track Header Info -->
+            <div class="flex justify-between items-center mb-4 text-xs md:text-sm font-bold text-slate-300 px-2">
+                <div class="flex items-center gap-2 text-emerald-400">
+                    <i class="mada-icon mada-ic-flag-checkered text-lg"></i>
+                    <span>خط البداية (المرحلة ١)</span>
+                </div>
+                <div class="text-amber-400 font-changa text-base">
+                    🚗 اضغط على المرحلة المتاحة لبدء التحدي والتقدم في السباق!
+                </div>
+                <div class="flex items-center gap-2 text-amber-400">
+                    <span>خط النهاية (المرحلة ١٢)</span>
+                    <i class="mada-icon mada-ic-trophy text-lg"></i>
+                </div>
+            </div>
+
+            <!-- Race Track Visual Lanes -->
+            <div class="relative overflow-x-auto pb-4 pt-2">
+                <div class="min-w-[900px] race-lane rounded-2xl p-6 relative border-2 border-slate-600">
+                    
+                    <!-- Dotted Lane Center Line -->
+                    <div class="absolute top-1/2 left-0 w-full border-t-4 border-dashed border-slate-500/50 transform -translate-y-1/2 pointer-events-none"></div>
+
+                    <!-- 12 Race Checkpoints / Nodes Grid -->
+                    <div class="grid grid-cols-12 gap-3 relative z-10 items-center min-h-[140px]" id="trackNodesContainer">
+                        <!-- Dynamic Stage Nodes Injection -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="questionModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div class="bg-slate-900 border-4 border-amber-400 rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl relative animate-float">
+                
+                <!-- Stage Header & Timer Bar -->
+                <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="modalStageBadge" class="bg-sky-500/20 text-sky-300 font-black text-xs md:text-sm px-3.5 py-1.5 rounded-full border border-sky-400/40">
+                            المرحلة ١
+                        </span>
+                        <span id="modalPointsBadge" class="bg-amber-500/20 text-amber-300 font-black text-xs md:text-sm px-3.5 py-1.5 rounded-full border border-amber-400/40 font-changa">
+                            +١٠ نقاط
+                        </span>
+                    </div>
+
+                    <!-- 30s Timer -->
+                    <div class="flex items-center gap-2 bg-rose-500/20 border-2 border-rose-500/50 px-4 py-1.5 rounded-2xl">
+                        <i class="mada-icon mada-ic-stopwatch text-rose-400 text-xl animate-pulse"></i>
+                        <span id="timerText" class="text-2xl font-black text-rose-400 font-changa">٣٠</span>
+                        <span class="text-xs font-bold text-rose-300">ثانية</span>
+                    </div>
+                </div>
+
+                <!-- Timer Progress Visual Bar -->
+                <div class="w-full bg-slate-800 rounded-full h-3 mb-6 overflow-hidden border border-slate-700">
+                    <div id="timerBar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 h-full w-full transition-all duration-1000 ease-linear"></div>
+                </div>
+
+                <!-- Question Text Display -->
+                <div class="text-center my-6">
+                    <p id="questionCategory" class="text-amber-400 text-xs md:text-sm font-bold mb-2"></p>
+                    <h3 id="questionText" class="text-xl md:text-3xl font-black text-white leading-relaxed font-changa">
+                        جاري تحميل التحدي...
+                    </h3>
+                </div>
+
+                <!-- Interaction Area (Buttons / Inputs) -->
+                <div id="modalInteractionArea" class="my-6">
+                    <!-- Dynamic Answer Controls -->
+                </div>
+
+                <!-- Feedback & Explanation Box -->
+                <div id="modalFeedback" class="hidden rounded-2xl p-4 text-sm font-bold leading-relaxed mb-4">
+                </div>
+
+                <!-- Modal Actions -->
+                <div id="modalFooter" class="pt-2">
+                    <!-- Submit / Advance Button -->
+                </div>
+
+            </div>
+        </div>
+
+        <div id="victoryModal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div class="bg-slate-900 rounded-3xl p-8 max-w-lg w-full text-center border-4 border-amber-400 shadow-2xl relative animate-float">
+                <div class="w-24 h-24 bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 rounded-full flex items-center justify-center text-5xl mx-auto mb-4 border-4 border-white shadow-2xl">
+                    <i class="mada-icon mada-ic-trophy"></i>
+                </div>
+                <h3 class="text-3xl font-black text-white font-changa mb-2">مبارك الفوز والتفوق! 🎉</h3>
+                <p class="text-slate-300 font-bold mb-4">لقد قطعت مضمار السباق كاملاً بنجاح وأثبت مهاراتك العالية في مقارنة الأعداد!</p>
+                
+                <div class="bg-slate-800/90 rounded-2xl p-4 border border-amber-400/40 mb-6">
+                    <div class="text-sm font-bold text-slate-300">البطل المتسابق: <span id="victoryStudentName" class="text-amber-400 font-black"></span></div>
+                    <div class="text-4xl font-black text-amber-400 font-changa my-2" id="victoryFinalScore">٠ نقطة</div>
+                    <p id="victoryFeedback" class="text-sm font-bold text-slate-200"></p>
+                </div>
+
+                <div class="text-xs text-slate-400 font-bold mb-6">
+                    إعداد المعلم محمد أحمد ابو عره - مدرسة ذكور ابن الهيثم الأساسية
+                </div>
+
+                <button onclick="restartGame()" class="w-full bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-black py-4 px-6 rounded-2xl shadow-xl transition transform hover:scale-105 text-lg font-changa">
+                    <i class="mada-icon mada-ic-arrow-rotate-left ml-2"></i> خوض السباق مرة أخرى
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="loginModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="max-w-xl w-full flex flex-col items-center">
+            
+            <!-- Tom & Jerry Graphic Top Banner -->
+            <div class="w-full flex justify-between items-end px-6 -mb-6 z-10">
+                <div class="bg-sky-500 text-white p-3 rounded-full border-4 border-slate-950 text-3xl shadow-xl animate-bounce">
+                    🐱 <span class="text-[10px] font-black block text-amber-200 text-center">توم</span>
+                </div>
+                <div class="bg-amber-400 text-slate-950 font-black px-6 py-2 rounded-2xl border-4 border-slate-950 text-xl font-changa shadow-xl transform -rotate-2">
+                    🏎️ سباق التحديات الرقمي
+                </div>
+                <div class="bg-amber-500 text-white p-3 rounded-full border-4 border-slate-950 text-3xl shadow-xl animate-pulse">
+                    🐭 <span class="text-[10px] font-black block text-amber-100 text-center">جيري</span>
+                </div>
+            </div>
+
+            <!-- Speech Bubble Main Container -->
+            <div class="speech-bubble w-full bg-slate-900 border-4 border-amber-400 p-6 md:p-8 pt-10 text-center">
+                
+                <!-- Teacher Signature Ribbon Inside Entrance -->
+                <div class="bg-slate-800/80 border-2 border-dashed border-amber-400/60 rounded-2xl p-3 mb-6 shadow-inner">
+                    <p class="text-xs md:text-sm font-black text-slate-100 leading-relaxed">
+                        🏫 <span class="text-amber-400">مدرسة ذكور ابن الهيثم الأساسية</span>
+                        <br>
+                        👨‍🏫 <span class="text-sky-300 font-bold">إعداد المعلم محمد أحمد ابو عره</span>
+                    </p>
+                </div>
+
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-black text-white font-changa mb-2">أهلاً بك يا بطل الرياضيات! 👋</h3>
+                    <p class="text-slate-300 text-sm font-bold">يرجى كتابة اسمك واختيار مركبة السباق للبدء:</p>
+                </div>
+
+                <!-- Input Box -->
+                <div class="mb-5 relative">
+                    <input type="text" id="studentNameInput" placeholder="اكتب اسمك الثلاثي هنا..." 
+                           class="w-full px-5 py-4 bg-slate-800 border-4 border-sky-400/60 rounded-2xl text-white text-lg font-bold focus:outline-none focus:border-amber-400 transition text-center shadow-inner placeholder-slate-400">
+                    <p id="nameError" class="text-rose-400 text-xs font-bold mt-2 hidden">⚠️ يرجى كتابة اسمك أولاً للانطلاق في السباق!</p>
+                </div>
+
+                <!-- Character / Vehicle Selection Picker -->
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-amber-300 block mb-3">اختر شخصية اللعب:</span>
+                    <div class="grid grid-cols-4 gap-2 md:gap-3">
+                        <div onclick="selectAvatar('🏎️', 'السيارة السريعة', this)" class="avatar-card selected p-3 bg-slate-800 border-2 border-slate-600 rounded-2xl cursor-pointer text-center">
+                            <span class="text-3xl block mb-1">🏎️</span>
+                            <span class="text-[11px] font-bold block text-slate-800">السيارة</span>
+                        </div>
+                        <div onclick="selectAvatar('🚀', 'الصاروخ الذهبي', this)" class="avatar-card p-3 bg-slate-800 border-2 border-slate-600 rounded-2xl cursor-pointer text-center">
+                            <span class="text-3xl block mb-1">🚀</span>
+                            <span class="text-[11px] font-bold block text-slate-800">الصاروخ</span>
+                        </div>
+                        <div onclick="selectAvatar('🐆', 'الفهد المغوار', this)" class="avatar-card p-3 bg-slate-800 border-2 border-slate-600 rounded-2xl cursor-pointer text-center">
+                            <span class="text-3xl block mb-1">🐆</span>
+                            <span class="text-[11px] font-bold block text-slate-800">الفهد</span>
+                        </div>
+                        <div onclick="selectAvatar('🏃', 'البطل السريع', this)" class="avatar-card p-3 bg-slate-800 border-2 border-slate-600 rounded-2xl cursor-pointer text-center">
+                            <span class="text-3xl block mb-1">🏃</span>
+                            <span class="text-[11px] font-bold block text-slate-800">العداء</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button onclick="startGame()" class="w-full bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-xl py-4 px-8 rounded-2xl border-4 border-slate-950 shadow-xl transition transform hover:scale-105 active:scale-95 font-changa flex items-center justify-center gap-2">
+                    <span>انطلق نحو خط النهاية!</span>
+                    <i class="mada-icon mada-ic-flag-checkered"></i>
+                </button>
+            </div>
+            
+            <p class="text-slate-400 text-xs mt-4 font-bold">الصف الثالث الأساسي - المقارنة بين الأعداد ضمن ٩٩٩٩</p>
+        </div>
+    </div>
+
+    <script>
+        // Game State Variables
+        let studentName = "";
+        let selectedAvatar = "🏎️";
+        let score = 0;
+        let currentStage = 0; // 0 to 11
+        let timerInterval = null;
+        let timeLeft = 30;
+        let activeQuestion = null;
+
+        // Eastern Arabic / Hindi Numeral Converter Helpers
+        function toArabicDigits(str) {
+            if (str === undefined || str === null) return '';
+            return String(str).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+
+        function normalizeDigits(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .replace(/[0-9]/g, d => d)
+                .trim();
+        }
+
+        // 12 Race Stages Dataset (Comparing Numbers up to 9999 - Grade 3 Math)
+        const raceQuestions = [
+            {
+                id: 1,
+                stage: 1,
+                points: 10,
+                difficulty: 'سهل',
+                type: 'comparison',
+                category: 'مقارنة منزلة الآلاف',
+                num1: '٥٤٢٠',
+                num2: '٣٩٨٠',
+                correct: '>',
+                explanation: 'نقارن أعلى منزلة (الآلاف): ٥ آلاف أكبر من ٣ آلاف (٥٤٢٠ > ٣٩٨٠).'
+            },
+            {
+                id: 2,
+                stage: 2,
+                points: 10,
+                difficulty: 'سهل',
+                type: 'comparison',
+                category: 'مقارنة منزلة المئات',
+                num1: '٤٦١٥',
+                num2: '٤٨١٠',
+                correct: '<',
+                explanation: 'منزلة الآلاف متساوية (٤)، بنظرة للمئات: ٦ مئات أصغر من ٨ مئات (٤٦١٥ < ٤٨١٠).'
+            },
+            {
+                id: 3,
+                stage: 3,
+                points: 10,
+                difficulty: 'سهل',
+                type: 'comparison',
+                category: 'الأعداد المتساوية',
+                num1: '٧٨٩٠',
+                num2: '٧٨٩٠',
+                correct: '=',
+                explanation: 'جميع المنازل متساوية تماماً، لذا فإن العددين متساويان (٧٨٩٠ = ٧٨٩٠).'
+            },
+            {
+                id: 4,
+                stage: 4,
+                points: 15,
+                difficulty: 'متوسط',
+                type: 'mcq',
+                category: 'اختيار الأكبر',
+                question: 'أيّ من الأعداد التالية هو <span class="text-amber-400 font-black">الأكبر</span> قيمة؟',
+                options: ['٨٩٠١', '٨٠٩١', '٨٩١٠', '٨١٠٩'],
+                correct: '٨٩١٠',
+                explanation: 'العدد ٨٩١٠ هو الأكبر لأن لديه ٩ مئات و١ عشرات (٨٩١٠ أكبر من ٨٩٠١).'
+            },
+            {
+                id: 5,
+                stage: 5,
+                points: 15,
+                difficulty: 'متوسط',
+                type: 'mcq',
+                category: 'اختيار الأصغر',
+                question: 'أيّ من الأعداد التالية هو <span class="text-rose-400 font-black">الأصغر</span> قيمة؟',
+                options: ['٣٤٥٠', '٣٠٤٥', '٣٥٠٤', '٣٤٠٥'],
+                correct: '٣٠٤٥',
+                explanation: 'العدد ٣٠٤٥ يحتوي على ٠ في المئات وهي الأصغر في جميع الاختيارات.'
+            },
+            {
+                id: 6,
+                stage: 6,
+                points: 15,
+                difficulty: 'متوسط',
+                type: 'tf',
+                category: 'صواب أم خطأ',
+                question: 'العبارة الرياضيات التالية: <span class="text-amber-300 dir-ltr inline-block">٦٥٠٠ &lt; ٦٠٥٠</span> هي عبارة صحيحة.',
+                options: ['صواب', 'خطأ'],
+                correct: 'خطأ',
+                explanation: 'خطأ! ٦٥٠٠ أكبر من ٦٠٥٠ لأن ٥ مئات أكبر من ٠ مئات.'
+            },
+            {
+                id: 7,
+                stage: 7,
+                points: 20,
+                difficulty: 'تحدي',
+                type: 'comparison',
+                category: 'مقارنة منزلة العشرات',
+                num1: '٩٣٤٢',
+                num2: '٩٣٢٤',
+                correct: '>',
+                explanation: 'الآلاف والمئات متساوية، نقارن العشرات: ٤ عشرات أكبر من ٢ عشرات (٩٣٤٢ > ٩٣٢٤).'
+            },
+            {
+                id: 8,
+                stage: 8,
+                points: 20,
+                difficulty: 'تحدي',
+                type: 'input',
+                category: 'إكمال المتباينة',
+                question: 'اكتب عدداً في الفراغ لتصبح المتباينة صحيحة: <span class="text-amber-300">٤٥٠٠ &lt; .....</span> (اختر عدداً أكبر من ٤٥٠٠)',
+                correctRangeMin: 4501,
+                explanation: 'أي عدد أكبر من ٤٥٠٠ يفي بالشرط لتصبح المتباينة صحيحة.'
+            },
+            {
+                id: 9,
+                stage: 9,
+                points: 20,
+                difficulty: 'تحدي',
+                type: 'mcq',
+                category: 'الترتيب التصاعدي',
+                question: 'أي مجموعة من الأعداد التالية مرنّبة تصاعدياً من <span class="text-emerald-400 font-black">الأصغر إلى الأكبر</span>؟',
+                options: ['١٢٠٠ ، ١٥٠٠ ، ١٨٠٠', '١٨٠٠ ، ١٥٠٠ ، ١٢٠٠', '١٥٠٠ ، ١٢٠٠ ، ١٨٠٠', '١٢٠٠ ، ١٨٠٠ ، ١٥٠٠'],
+                correct: '١٢٠٠ ، ١٥٠٠ ، ١٨٠٠',
+                explanation: 'الترتيب التصاعدي الصحيح يبدأ من الأصغر (١٢٠٠) ثم (١٥٠٠) ثم الأكبر (١٨٠٠).'
+            },
+            {
+                id: 10,
+                stage: 10,
+                points: 20,
+                difficulty: 'تحدي بطل',
+                type: 'comparison',
+                category: 'مقارنة الآحاد',
+                num1: '٦٧٨٩',
+                num2: '٦٧٨٧',
+                correct: '>',
+                explanation: 'جميع المنازل متساوية باستثناء الآحاد: ٩ آحاد أكبر من ٧ آحاد (٦٧٨٩ > ٦٧٨٧).'
+            },
+            {
+                id: 11,
+                stage: 11,
+                points: 25,
+                difficulty: 'تحدي السرعة',
+                type: 'mcq',
+                category: 'الصيغة التحليلية والمقارنة',
+                question: 'أي الأعداد التالية يساوي <span class="text-sky-300 font-black">٥ آلاف + ٣ مئات + ٩ آحاد</span>؟',
+                options: ['٥٣٠٩', '٥٣٩٠', '٥٠٣٩', '٣٥٠٩'],
+                correct: '٥٣٠٩',
+                explanation: 'العدد يتكون من ٥ آلاف + ٣ مئات + ٠ عشرات + ٩ آحاد = ٥٣٠٩.'
+            },
+            {
+                id: 12,
+                stage: 12,
+                points: 30,
+                difficulty: 'المرحلة النهائية',
+                type: 'comparison',
+                category: 'التحدي الأخير لخط النهاية',
+                num1: '٩٩٩٩',
+                num2: '٩٩٩٨',
+                correct: '>',
+                explanation: 'أكبر عدد ضمن ٩٩٩٩ هو ٩٩٩٩ وهو أكبر بمقدار ١ من ٩٩٩٨. تهانينا الوصول لخط النهاية!'
+            }
+        ];
+
+        function selectAvatar(icon, name, element) {
+            selectedAvatar = icon;
+            document.querySelectorAll('.avatar-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('activeAvatarIcon').innerText = icon;
+            AudioEngine.playEngineRev();
+        }
+
+        function renderTrackNodes() {
+            const container = document.getElementById('trackNodesContainer');
+            container.innerHTML = '';
+
+            for (let i = 0; i < raceQuestions.length; i++) {
+                const stageNum = i + 1;
+                const isPassed = i < currentStage;
+                const isCurrent = i === currentStage;
+                const isLocked = i > currentStage;
+
+                let stateClasses = "bg-slate-800 text-slate-400 border-slate-600";
+                if (isPassed) {
+                    stateClasses = "bg-emerald-500/20 text-emerald-400 border-emerald-400 shadow-md";
+                } else if (isCurrent) {
+                    stateClasses = "bg-amber-400 text-slate-950 border-white pulse-glow font-black scale-110";
+                }
+
+                container.innerHTML += `
+                    <div onclick="clickStageNode(${i})" class="flex flex-col items-center cursor-pointer group transition transform hover:scale-105">
+                        <div class="relative w-12 h-12 md:w-14 md:h-14 rounded-2xl border-4 ${stateClasses} flex items-center justify-center font-changa text-lg font-bold">
+                            ${isPassed ? '<i class="mada-icon mada-ic-check text-xl text-emerald-400"></i>' : toArabicDigits(stageNum)}
+                            ${isCurrent ? `<span class="absolute -top-6 text-2xl animate-bounce">${selectedAvatar}</span>` : ''}
+                        </div>
+                        <span class="text-[10px] font-bold mt-1 ${isCurrent ? 'text-amber-300' : 'text-slate-400'} font-changa">
+                            مرحلة ${toArabicDigits(stageNum)}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        function clickStageNode(index) {
+            if (index === currentStage) {
+                openQuestionModal(raceQuestions[index]);
+            } else if (index < currentStage) {
+                alert(`لقد أنجزت المرحلة ${toArabicDigits(index + 1)} بنجاح! واصل التقدم في المرحلة ${toArabicDigits(currentStage + 1)}.`);
+            } else {
+                alert(`المرحلة ${toArabicDigits(index + 1)} مغلقة حالياً. أجب عن المرحلة ${toArabicDigits(currentStage + 1)} أولاً لتتمكن من التقدم!`);
+            }
+        }
+
+        function openQuestionModal(q) {
+            activeQuestion = q;
+            AudioEngine.playEngineRev();
+
+            document.getElementById('modalStageBadge').innerText = `المرحلة ${toArabicDigits(q.stage)}: ${q.difficulty}`;
+            document.getElementById('modalPointsBadge').innerText = `+${toArabicDigits(q.points)} نقطة`;
+            document.getElementById('questionCategory').innerText = q.category;
+
+            const questionTextEl = document.getElementById('questionText');
+            const interactionArea = document.getElementById('modalInteractionArea');
+
+            if (q.type === 'comparison') {
+                questionTextEl.innerHTML = `
+                    قارن بين العددين باستخدام إشارة (<span class="text-amber-400">&gt;</span> أو <span class="text-amber-400">&lt;</span> أو <span class="text-amber-400">=</span>):
+                    <div class="flex items-center justify-center gap-4 my-4 font-changa text-3xl md:text-4xl">
+                        <span class="bg-slate-800 px-4 py-2 rounded-2xl border border-slate-700 text-sky-300">${q.num1}</span>
+                        <span class="text-amber-400 font-bold">[ ؟ ]</span>
+                        <span class="bg-slate-800 px-4 py-2 rounded-2xl border border-slate-700 text-sky-300">${q.num2}</span>
+                    </div>
+                `;
+
+                interactionArea.innerHTML = `
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
+                        <button onclick="checkAnswer('>')" class="bg-slate-800 hover:bg-amber-400 hover:text-slate-950 border-2 border-slate-700 text-amber-300 font-black text-3xl py-4 rounded-2xl transition font-changa shadow-lg hover:scale-105">
+                            &gt;
+                        </button>
+                        <button onclick="checkAnswer('=')" class="bg-slate-800 hover:bg-amber-400 hover:text-slate-950 border-2 border-slate-700 text-amber-300 font-black text-3xl py-4 rounded-2xl transition font-changa shadow-lg hover:scale-105">
+                            =
+                        </button>
+                        <button onclick="checkAnswer('<')" class="bg-slate-800 hover:bg-amber-400 hover:text-slate-950 border-2 border-slate-700 text-amber-300 font-black text-3xl py-4 rounded-2xl transition font-changa shadow-lg hover:scale-105">
+                            &lt;
+                        </button>
+                    </div>
+                `;
+            } else if (q.type === 'mcq' || q.type === 'tf') {
+                questionTextEl.innerHTML = q.question;
+                interactionArea.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="checkAnswer('${opt}')" 
+                                    class="option-btn w-full text-right bg-slate-800 hover:bg-amber-400 hover:text-slate-950 border-2 border-slate-700 text-slate-100 font-bold p-4 rounded-2xl transition flex items-center gap-3 text-base">
+                                <span class="w-8 h-8 rounded-xl bg-slate-700 text-amber-300 font-changa flex items-center justify-center font-bold text-sm">${toArabicDigits(idx + 1)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (q.type === 'input') {
+                questionTextEl.innerHTML = q.question;
+                interactionArea.innerHTML = `
+                    <div class="space-y-3 max-w-md mx-auto">
+                        <input type="text" id="userInputAnswer" placeholder="اكتب العدد هنا..." 
+                               class="w-full p-4 rounded-2xl bg-slate-800 text-amber-300 font-black text-center text-2xl border-4 border-amber-400 focus:outline-none shadow-inner">
+                        <button onclick="checkInputAnswer()" 
+                                class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-4 rounded-2xl text-base transition font-changa shadow-lg">
+                            تأكيد الإجابة والتقدم
+                        </button>
+                    </div>
+                `;
+            }
+
+            // Hide feedback box
+            document.getElementById('modalFeedback').classList.add('hidden');
+            document.getElementById('modalFooter').innerHTML = '';
+
+            // Show Question Modal & Start Timer
+            document.getElementById('questionModal').classList.remove('hidden');
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 30;
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    AudioEngine.playWarning();
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('timerText').innerText = toArabicDigits(timeLeft);
+            const percentage = (timeLeft / 30) * 100;
+            document.getElementById('timerBar').style.width = `${percentage}%`;
+        }
+
+        function handleTimeOut() {
+            AudioEngine.playWrong();
+            disableInputs();
+
+            const feedbackBox = document.getElementById('modalFeedback');
+            feedbackBox.className = "rounded-2xl p-4 text-sm font-bold leading-relaxed bg-rose-950/90 border-2 border-rose-500 text-rose-100 my-4";
+            feedbackBox.innerHTML = `
+                <div class="flex items-center gap-2 text-rose-400 font-black text-base mb-1">
+                    <i class="mada-icon mada-ic-hourglass-end text-xl"></i>
+                    <span>انتهى الوقت (٣٠ ثانية)!</span>
+                </div>
+                <p><strong class="text-amber-300">التوضيح الصحيح:</strong> ${activeQuestion.explanation}</p>
+            `;
+            feedbackBox.classList.remove('hidden');
+
+            showAdvanceButton(false);
+        }
+
+        function checkAnswer(userChoice) {
+            clearInterval(timerInterval);
+            const isCorrect = userChoice === activeQuestion.correct;
+            processResult(isCorrect, userChoice);
+        }
+
+        function checkInputAnswer() {
+            clearInterval(timerInterval);
+            const val = document.getElementById('userInputAnswer').value;
+            const normVal = parseInt(normalizeDigits(val), 10);
+            
+            let isCorrect = false;
+            if (!isNaN(normVal) && activeQuestion.correctRangeMin) {
+                isCorrect = normVal >= activeQuestion.correctRangeMin;
+            }
+
+            processResult(isCorrect, val);
+        }
+
+        function processResult(isCorrect, studentAnswer) {
+            disableInputs();
+            const feedbackBox = document.getElementById('modalFeedback');
+
+            if (isCorrect) {
+                AudioEngine.playCorrect();
+                score += activeQuestion.points;
+                confetti({
+                    particleCount: 60,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+                feedbackBox.className = "rounded-2xl p-4 text-sm font-bold leading-relaxed bg-emerald-950/90 border-2 border-emerald-500 text-emerald-100 my-4";
+                feedbackBox.innerHTML = `
+                    <div class="flex items-center gap-2 text-emerald-400 font-black text-base mb-1">
+                        <i class="mada-icon mada-ic-circle-check text-xl"></i>
+                        <span>إجابة صحيحة وممتازة! (+${toArabicDigits(activeQuestion.points)} نقطة)</span>
+                    </div>
+                    <p>${activeQuestion.explanation}</p>
+                `;
+            } else {
+                AudioEngine.playWrong();
+                feedbackBox.className = "rounded-2xl p-4 text-sm font-bold leading-relaxed bg-rose-950/90 border-2 border-rose-500 text-rose-100 my-4";
+                feedbackBox.innerHTML = `
+                    <div class="flex items-center gap-2 text-rose-400 font-black text-base mb-1">
+                        <i class="mada-icon mada-ic-circle-xmark text-xl"></i>
+                        <span>إجابة غيرة صحيحة! حاول التركيز أكثر في المرحلة القادمة.</span>
+                    </div>
+                    <p class="mt-1 text-slate-200"><strong class="text-amber-300">التوضيح:</strong> ${activeQuestion.explanation}</p>
+                `;
+            }
+
+            feedbackBox.classList.remove('hidden');
+            document.getElementById('scoreDisplay').innerText = toArabicDigits(score);
+
+            showAdvanceButton(isCorrect);
+        }
+
+        function disableInputs() {
+            const btns = document.querySelectorAll('.option-btn, #modalInteractionArea button');
+            btns.forEach(b => b.disabled = true);
+            const inputField = document.getElementById('userInputAnswer');
+            if (inputField) inputField.disabled = true;
+        }
+
+        function showAdvanceButton(isCorrect) {
+            document.getElementById('modalFooter').innerHTML = `
+                <button onclick="advanceStage(${isCorrect})" class="w-full bg-emerald-400 hover:bg-emerald-500 text-slate-950 font-black py-4 rounded-2xl text-base transition flex items-center justify-center gap-2 font-changa shadow-lg">
+                    <span>${isCorrect ? 'التقدم للمرحلة التالية 🏎️' : 'إعادة محاولة المرحلة'}</span>
+                    <i class="mada-icon mada-ic-arrow-left"></i>
+                </button>
+            `;
+        }
+
+        function advanceStage(wasCorrect) {
+            document.getElementById('questionModal').classList.add('hidden');
+            
+            if (wasCorrect) {
+                currentStage++;
+            }
+
+            document.getElementById('progressDisplay').innerText = `المرحلة ${toArabicDigits(Math.min(currentStage + 1, 12))} / ١٢`;
+            
+            renderTrackNodes();
+
+            if (currentStage >= raceQuestions.length) {
+                setTimeout(showVictory, 500);
+            }
+        }
+
+        function showVictory() {
+            AudioEngine.playVictory();
+            confetti({
+                particleCount: 200,
+                spread: 120,
+                origin: { y: 0.5 }
+            });
+
+            document.getElementById('victoryFinalScore').innerText = `${toArabicDigits(score)} نقطة`;
+            
+            let feedback = "أنت بطل السباق والمقارنة بلا منازع! أحسنت الوصول بمهارة عالية!";
+            if (score < 150) {
+                feedback = "أحسنت وصول خط النهاية! يمكنك إعادة السباق لتحقيق نتيجة أعلى!";
+            }
+            document.getElementById('victoryFeedback').innerText = feedback;
+            document.getElementById('victoryModal').classList.remove('hidden');
+        }
+
+        function startGame() {
+            const input = document.getElementById('studentNameInput');
+            const errorMsg = document.getElementById('nameError');
+
+            if (!input.value.trim()) {
+                errorMsg.classList.remove('hidden');
+                AudioEngine.playWrong();
+                return;
+            }
+
+            studentName = input.value.trim();
+            document.getElementById('displayStudentName').innerText = studentName;
+            document.getElementById('victoryStudentName').innerText = studentName;
+
+            // Hide Login Modal & Show Track Dashboard
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('statsBar').classList.remove('hidden');
+
+            AudioEngine.playCorrect();
+            renderTrackNodes();
+        }
+
+        function confirmRestart() {
+            if (confirm("هل ترغب حقاً في إعادة السباق والبدء من المرحلة الأولى؟")) {
+                restartGame();
+            }
+        }
+
+        function restartGame() {
+            score = 0;
+            currentStage = 0;
+
+            document.getElementById('scoreDisplay').innerText = toArabicDigits(score);
+            document.getElementById('progressDisplay').innerText = `المرحلة ١ / ١٢`;
+            document.getElementById('victoryModal').classList.add('hidden');
+
+            renderTrackNodes();
+        }
+
+        window.onload = function() {
+            renderTrackNodes();
+        };
+    </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

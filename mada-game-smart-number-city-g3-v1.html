@@ -1,0 +1,3599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدينة الأعداد الذكية: مغامرة المنازل الخمس</title>
+  <!-- خطوط عربية واضحة ومناسبة للأطفال مع بدائل محلية -->
+
+
+
+<style>
+    :root {
+      --bg-sky-top: #e0f2fe;
+      --bg-sky-mid: #f0f9ff;
+      --bg-sky-bot: #ecfdf5;
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+
+      /* ألوان المنازل الخمس الثابتة */
+      --c-ones: #fb7185;        /* الوردي المرجاني - الآحاد */
+      --c-ones-dark: #e11d48;
+      --c-ones-bg: #fff1f2;
+
+      --c-tens: #f59e0b;        /* البرتقالي الذهبي - العشرات */
+      --c-tens-dark: #d97706;
+      --c-tens-bg: #fffbeb;
+
+      --c-hundreds: #10b981;    /* الأخضر الفيروزي - المئات */
+      --c-hundreds-dark: #059669;
+      --c-hundreds-bg: #ecfdf5;
+
+      --c-thousands: #3b82f6;   /* الأزرق - آحاد الآلاف */
+      --c-thousands-dark: #2563eb;
+      --c-thousands-bg: #eff6ff;
+
+      --c-tenthousands: #8b5cf6;/* البنفسجي - عشرات الآلاف */
+      --c-tenthousands-dark: #7c3aed;
+      --c-tenthousands-bg: #f5f3ff;
+
+      --gold: #eab308;
+      --gold-dark: #ca8a04;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Noto Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 48%, var(--bg-sky-bot) 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* خلفية هندسية مستقبلية خفيفة */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* عزل الأرقام والمعادلات مع الحفاظ على ترتيبها الرياضي */
+    .num-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .eq-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* الحاوية الرئيسية */
+    .app-shell {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* البطاقات الزجاجية */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* الأزرار */
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease, opacity 0.2s;
+      user-select: none;
+      min-height: 46px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-icon {
+      padding: 10px 12px;
+      min-width: 44px;
+      font-size: 1.15rem;
+    }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 1.18rem;
+      border-radius: 18px;
+    }
+
+    /* الشاشات */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الشاشة الرئيسية */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3.3vw, 2.5rem);
+      font-weight: 900;
+      color: #1e3a8a;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-slogan {
+      display: inline-block;
+      background: linear-gradient(90deg, #eff6ff, #f5f3ff);
+      border: 2px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .student-input-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .student-input-box input {
+      flex: 1;
+      min-width: 190px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 700;
+      outline: none;
+      background: #fff;
+    }
+
+    .student-input-box input:focus {
+      border-color: #3b82f6;
+    }
+
+    .main-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    /* حركة الروبوت رقّوم */
+    .robot-float {
+      animation: robotHover 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes robotHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .reduce-motion .robot-float,
+    .reduce-motion * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* لوحة الأبراج الخمس (المنازل) */
+    .city-towers-wrapper {
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.95));
+      border-radius: var(--radius-lg);
+      border: 2px solid #e2e8f0;
+      padding: 14px;
+    }
+
+    .groups-header {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 14px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .group-banner {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .group-ones-banner {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1.5px solid #bbf7d0;
+    }
+
+    .group-thousands-banner {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1.5px solid #bfdbfe;
+    }
+
+    .towers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 12px repeat(2, 1fr);
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 720px) {
+      .groups-header {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .towers-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .group-divider {
+        display: none;
+      }
+    }
+
+    .group-divider {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .group-divider::after {
+      content: "";
+      width: 3px;
+      height: 85%;
+      background: repeating-linear-gradient(to bottom, #94a3b8 0 6px, transparent 6px 12px);
+      border-radius: 4px;
+    }
+
+    .tower-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .tower-col:hover {
+      transform: translateY(-4px);
+    }
+
+    .tower-body {
+      width: 100%;
+      border-radius: 18px 18px 10px 10px;
+      padding: 10px 6px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border: 3px solid transparent;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .tower-col[data-place="0"] .tower-body { background: var(--c-ones-bg); border-color: var(--c-ones); min-height: 135px; }
+    .tower-col[data-place="1"] .tower-body { background: var(--c-tens-bg); border-color: var(--c-tens); min-height: 150px; }
+    .tower-col[data-place="2"] .tower-body { background: var(--c-hundreds-bg); border-color: var(--c-hundreds); min-height: 165px; }
+    .tower-col[data-place="3"] .tower-body { background: var(--c-thousands-bg); border-color: var(--c-thousands); min-height: 180px; }
+    .tower-col[data-place="4"] .tower-body { background: var(--c-tenthousands-bg); border-color: var(--c-tenthousands); min-height: 195px; }
+
+    .tower-col.tower-lit .tower-body {
+      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.55), 0 12px 24px rgba(234, 179, 8, 0.35);
+      transform: scale(1.03);
+    }
+
+    .tower-col.drag-over .tower-body {
+      outline: 4px dashed #0f172a;
+      transform: scale(1.04);
+    }
+
+    .tower-roof {
+      width: 68%;
+      height: 12px;
+      border-radius: 99px 99px 4px 4px;
+      margin-bottom: -2px;
+    }
+
+    .tower-col[data-place="0"] .tower-roof { background: var(--c-ones); }
+    .tower-col[data-place="1"] .tower-roof { background: var(--c-tens); }
+    .tower-col[data-place="2"] .tower-roof { background: var(--c-hundreds); }
+    .tower-col[data-place="3"] .tower-roof { background: var(--c-thousands); }
+    .tower-col[data-place="4"] .tower-roof { background: var(--c-tenthousands); }
+
+    .tower-symbol {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+    }
+
+    .tower-digit-slot {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2.5px solid rgba(15, 23, 42, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text-main);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.06);
+      margin: 6px 0;
+    }
+
+    @media (max-width: 520px) {
+      .tower-digit-slot {
+        width: 44px;
+        height: 44px;
+        font-size: 1.5rem;
+      }
+    }
+
+    .tower-val-preview {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.75);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .tower-label {
+      margin-top: 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      width: 100%;
+      color: #fff;
+    }
+
+    .tower-col[data-place="0"] .tower-label { background: var(--c-ones-dark); }
+    .tower-col[data-place="1"] .tower-label { background: var(--c-tens-dark); }
+    .tower-col[data-place="2"] .tower-label { background: var(--c-hundreds-dark); }
+    .tower-col[data-place="3"] .tower-label { background: var(--c-thousands-dark); }
+    .tower-col[data-place="4"] .tower-label { background: var(--c-tenthousands-dark); }
+
+    /* عرض العدد الكبير */
+    .big-number-display {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #fff;
+      border: 3px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 12px 22px;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .digit-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 58px;
+      padding: 0 6px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .digit-gap {
+      width: 16px;
+      display: inline-block;
+    }
+
+    .digit-highlighted {
+      background: #fef08a;
+      border: 3px solid #eab308;
+      color: #854d0e;
+      box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25);
+      position: relative;
+      transform: scale(1.08);
+    }
+
+    .digit-highlighted::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 16%;
+      right: 16%;
+      height: 4px;
+      background: #b45309;
+      border-radius: 99px;
+    }
+
+    /* شريط حالة اللعب */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* خيارات الإجابة */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .option-card {
+      background: #fff;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      border-color: #2563eb;
+      background: #dbeafe;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .option-card.correct {
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .option-card.wrong {
+      border-color: #f43f5e;
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    /* البطاقات القابلة للسحب */
+    .draggable-chip {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 3px solid #3b82f6;
+      border-radius: 16px;
+      padding: 10px 18px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      min-height: 54px;
+    }
+
+    .draggable-chip:active {
+      cursor: grabbing;
+    }
+
+    .draggable-chip.selected-chip {
+      background: #fef08a;
+      border-color: #ca8a04;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.3);
+    }
+
+    .draggable-chip.used-chip {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* فتحات الإدخال والتركيب */
+    .slot-box {
+      min-width: 96px;
+      min-height: 54px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 3px dashed #64748b;
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .slot-box.filled {
+      border-style: solid;
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .slot-box.active-slot {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: #fffbeb;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    }
+
+    /* لوحة المفاتيح الرقمية العربية الهندية */
+    .numpad-container {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 14px;
+      max-width: 460px;
+      margin: 14px auto 0;
+    }
+
+    .numpad-screen {
+      background: #fff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 14px;
+      padding: 12px 16px;
+      min-height: 56px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 12px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      word-break: break-all;
+      color: #0f172a;
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .numpad-key {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 6px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 52px;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .numpad-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .numpad-key.key-op {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .numpad-key.key-del {
+      background: #fff1f2;
+      border-color: #fda4af;
+      color: #be123c;
+      font-size: 1.05rem;
+    }
+
+    .numpad-key.key-submit {
+      grid-column: span 5;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border-color: #059669;
+      box-shadow: 0 4px 0 #047857;
+      font-size: 1.2rem;
+      margin-top: 4px;
+    }
+
+    /* التغذية الراجعة التربوية */
+    .feedback-box {
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.06rem;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: flex;
+    }
+
+    .feedback-box.fb-success {
+      background: #ecfdf5;
+      border: 2.5px solid #10b981;
+      color: #065f46;
+    }
+
+    .feedback-box.fb-error {
+      background: #fffbeb;
+      border: 2.5px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .feedback-box.fb-info {
+      background: #eff6ff;
+      border: 2.5px solid #3b82f6;
+      color: #1e40af;
+    }
+
+    /* بطاقات المراحل */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .level-card {
+      background: #fff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .level-card:hover {
+      transform: translateY(-3px);
+      border-color: #3b82f6;
+    }
+
+    .level-card.completed {
+      border-color: #10b981;
+      background: linear-gradient(180deg, #ffffff, #f0fdf4);
+    }
+
+    /* شريط المفاتيح الذهبية */
+    .keys-rack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .key-badge {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .key-badge.unlocked {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+      box-shadow: 0 3px 10px rgba(234, 179, 8, 0.25);
+    }
+
+    /* النوافذ المنبثقة (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      border: 3px solid #e2e8f0;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    /* التحدي الصفي (فريقان) */
+    .teams-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .team-box {
+      padding: 12px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #fff;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .team-box.active-team {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+
+    /* شهادة الإنجاز */
+    .certificate-sheet {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #eff6ff 100%);
+      border: 8px double #eab308;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(234, 179, 8, 0.2);
+    }
+
+    /* التذييل وحقوق الإعداد والرخصة */
+    .app-footer {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-top: 2px solid #e2e8f0;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+    }
+
+    .cc-license-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .cc-license-badge:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .cc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #1e293b;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+
+    /* تنسيق الطباعة للتقرير والشهادة */
+    @media print {
+      body {
+        background: #fff !important;
+      }
+      .no-print, .top-bar, .btn {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .glass-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .app-footer {
+        display: block !important;
+        border-top: 1px solid #999;
+      }
+    }
+  </style>
+
+<style id="mada-offline-css">
+.mada-icon{font-style:normal;display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle}
+.mada-ic-arrow-right::before{content:"←"}
+.mada-ic-arrows-spin::before{content:"🔄"}
+.mada-ic-bullseye::before{content:"🎯"}
+.mada-ic-caret-down::before{content:"▼"}
+.mada-ic-chalkboard-teacher::before{content:"👨‍🏫"}
+.mada-ic-chalkboard-user::before{content:"👨‍🏫"}
+.mada-ic-check-circle::before{content:"✅"}
+.mada-ic-circle-check::before{content:"✅"}
+.mada-ic-circle-info::before{content:"ℹ️"}
+.mada-ic-circle-xmark::before{content:"❌"}
+.mada-ic-clock::before{content:"🕐"}
+.mada-ic-clock-rotate-left::before{content:"🕐"}
+.mada-ic-clone::before{content:"🗂️"}
+.mada-ic-creative-commons::before{content:"©"}
+.mada-ic-creative-commons-by::before{content:"👤"}
+.mada-ic-creative-commons-nc::before{content:"🚫"}
+.mada-ic-creative-commons-nd::before{content:"✋"}
+.mada-ic-creative-commons-sa::before{content:"🔁"}
+.mada-ic-dharmachakra::before{content:"☸️"}
+.mada-ic-flag-checkered::before{content:"🏁"}
+.mada-ic-gamepad::before{content:"🎮"}
+.mada-ic-gem::before{content:"💎"}
+.mada-ic-graduation-cap::before{content:"🎓"}
+.mada-ic-greater-than::before{content:">"}
+.mada-ic-key::before{content:"🔑"}
+.mada-ic-layer-group::before{content:"🗂️"}
+.mada-ic-leaf::before{content:"🍃"}
+.mada-ic-lightbulb::before{content:"💡"}
+.mada-ic-map-marked-alt::before{content:"🗺️"}
+.mada-ic-play::before{content:"▶️"}
+.mada-ic-play-circle::before{content:"▶️"}
+.mada-ic-puzzle-piece::before{content:"🧩"}
+.mada-ic-question-circle::before{content:"❓"}
+.mada-ic-rotate-right::before{content:"🔄"}
+.mada-ic-school::before{content:"🏫"}
+.mada-ic-seedling::before{content:"🌱"}
+.mada-ic-shapes::before{content:"🔷"}
+.mada-ic-star::before{content:"⭐"}
+.mada-ic-stopwatch::before{content:"⏱️"}
+.mada-ic-sync::before{content:"🔄"}
+.mada-ic-sync-alt::before{content:"🔄"}
+.mada-ic-tasks::before{content:"📋"}
+.mada-ic-times-circle::before{content:"❌"}
+.mada-ic-trophy::before{content:"🏆"}
+.mada-ic-user-astronaut::before{content:"🧑‍🚀"}
+.mada-ic-user-graduate::before{content:"🎓"}
+.mada-ic-user-ninja::before{content:"🥷"}
+.mada-ic-volume-high::before{content:"🔊"}
+.mada-ic-volume-up::before{content:"🔊"}
+.mada-ic-volume-xmark::before{content:"🔇"}
+.mada-ic-xmark::before{content:"✖️"}
+
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Segoe UI',Tahoma,Arial,'Noto Sans Arabic',sans-serif}
+button,input,select,textarea{font-family:inherit}
+button,[role="button"],input,select{min-height:44px}
+button{min-width:44px}
+:where(div,section,header,footer,main,article,aside,nav,form,label,span,p,h1,h2,h3,h4){min-width:0}
+img,canvas,svg{max-width:100%}
+.mada-brand{margin:14px auto 4px;max-width:960px;width:calc(100% - 16px);text-align:center;font-size:.85rem;font-weight:700;line-height:1.9;padding:8px 10px;border-radius:14px;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.35)}
+.mada-brand .mada-lic{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (max-width:480px){
+  h1{overflow-wrap:break-word}
+  .mada-brand{font-size:.8rem}
+}
+
+
+.eq-ltr{direction:rtl!important}
+.numpad-screen{direction:rtl!important}
+.numpad-grid{direction:rtl!important}
+.btn,.numpad-key,.option-card,.draggable-chip,.slot-box{min-height:44px!important}
+.tower-col{min-height:44px}
+@media (max-width:640px){
+  .app-shell{padding:8px 8px 18px!important}
+  .glass-card{padding:12px!important}
+  .hero-grid{grid-template-columns:minmax(0,1fr)!important}
+  .main-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .levels-grid{grid-template-columns:minmax(0,1fr)!important}
+  .options-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .towers-grid{gap:4px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .tower-col{min-width:0!important}
+  .group-divider{display:none!important}
+  .tower-col button{min-width:0!important;flex:1 1 0;padding:2px 2px!important}
+  .tower-label{font-size:.68rem!important;padding:4px 2px!important;overflow-wrap:anywhere}
+  .tower-val-preview{font-size:.68rem!important;padding:2px 3px!important}
+  .tower-digit-slot{width:40px!important;height:44px!important;font-size:1.3rem!important}
+  .big-number-display{padding:8px 10px!important;gap:2px!important;max-width:100%}
+  .digit-box{min-width:34px!important;height:48px!important;padding:0 2px!important}
+  .digit-gap{width:8px!important}
+  .slot-box{min-width:0!important;flex:1 1 0;padding:8px 4px!important;font-size:1.05rem!important}
+  .eq-ltr{flex-wrap:wrap!important;max-width:100%}
+  .numpad-container{padding:10px!important}
+  .numpad-key{padding:10px 2px!important;font-size:1.2rem!important}
+  .teams-scoreboard{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hud-bar,.top-bar{gap:8px!important}
+  .certificate-sheet{padding:18px 10px!important}
+  .modal-dialog{padding:14px!important}
+  .groups-header{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:400px){
+  .options-grid{grid-template-columns:minmax(0,1fr)!important}
+  .main-actions-grid{grid-template-columns:minmax(0,1fr)!important}
+  .tower-label{font-size:.6rem!important}
+}
+
+</style>
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body>
+<div class="app-shell">
+    <!-- الشريط العلوي الموحد -->
+    <header class="glass-card top-bar no-print">
+      <div class="brand-mini">
+        <div class="brand-badge" aria-hidden="true">٥</div>
+        <div>
+          <div style="font-weight: 900; font-size: 1.12rem; color: #1e3a8a;">مدينة الأعداد الذكية</div>
+          <div style="font-size: 0.84rem; color: var(--text-muted); font-weight: 700;">مغامرة المنازل الخمس • الصف الثالث الأساسي</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button class="btn btn-soft btn-icon" id="btnHome" title="الشاشة الرئيسية" aria-label="الشاشة الرئيسية">🏠</button>
+        <button class="btn btn-soft btn-icon" id="btnLabQuick" title="مختبر الأعداد" aria-label="مختبر الأعداد">🔬</button>
+        <button class="btn btn-soft btn-icon" id="btnSoundToggle" title="تشغيل أو إيقاف الصوت" aria-label="الصوت">🔊</button>
+        <button class="btn btn-soft btn-icon" id="btnMotionToggle" title="تقليل الحركة" aria-label="الحركة">✨</button>
+        <button class="btn btn-soft btn-icon" id="btnFullscreen" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+        <button class="btn btn-soft" id="btnTeacherPanel" title="لوحة تحكم المعلم">⚙️ المعلم</button>
+      </div>
+    </header>
+
+    <!-- شريط حالة المؤقت والتنبيه النصي للصوت -->
+    <div id="liveBanner" class="glass-card no-print" style="display:none; padding: 10px 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div id="audioCaption" style="font-weight: 700; color: #1e3a8a; font-size: 0.95rem;">🔔 مستعد للمغامرة في مدينة الأعداد الذكية!</div>
+      <div id="timerBox" style="display:none; align-items: center; gap: 8px;">
+        <span class="hud-pill" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">⏱️ الوقت المتبقي: <span id="timerDisplay" class="num-ltr">٠٠:٠٠</span></span>
+        <button class="btn btn-soft" id="btnPauseTimer" style="padding: 6px 12px; min-height: 36px; font-size: 0.9rem;">⏸️ إيقاف مؤقت</button>
+      </div>
+    </div>
+
+    <!-- ١. الشاشة الرئيسية -->
+    <section id="screen-home" class="screen active">
+      <div class="glass-card">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-slogan">✨ لكل رقم منزلته، ولكل منزلة قيمتها!</div>
+            <h1 class="hero-title">مدينة الأعداد الذكية:<br>مغامرة المنازل الخمس</h1>
+            <p style="color: var(--text-muted); font-size: 1.06rem; font-weight: 600; margin-bottom: 14px;">
+              مرحباً بك يا <strong>مهندس الأعداد الصغير</strong>! ساعد الروبوت <strong>«رقّوم»</strong> في إصلاح أبراج المنازل الخمس، وإعادة القيم المنزلية والصورة الموسعة للأعداد ضمن <span class="num-ltr">٩٩٩٩٩</span>.
+            </p>
+
+            <!-- حقل اسم الطالب -->
+            <div class="student-input-box">
+              <label for="studentNameInput" style="font-weight: 800; color: #1e3a8a;">🧑‍🚀 اسم المهندس الصغير:</label>
+              <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا (اختياري)..." maxlength="35" />
+            </div>
+
+            <!-- أزرار الشاشة الرئيسية -->
+            <div class="main-actions-grid">
+              <button class="btn btn-primary btn-lg" id="btnStartAdventure">🚀 ابدأ المغامرة</button>
+              <button class="btn btn-success btn-lg" id="btnGoLab">🔬 تدرّب وتعلّم</button>
+              <button class="btn btn-purple" id="btnGoLevels">🗺️ اختر المستوى</button>
+              <button class="btn btn-warning" id="btnClassMode">👥 التحدي الصفي</button>
+              <button class="btn btn-soft" id="btnHowToPlay">📖 طريقة اللعب</button>
+              <button class="btn btn-soft" id="btnAchievements">🏆 إنجازاتي</button>
+            </div>
+          </div>
+
+          <!-- رسم SVG لمدينة الأعداد وأبراجها الخمس والروبوت رقّوم -->
+          <div style="text-align: center;">
+            <svg viewBox="0 0 460 330" width="100%" style="max-width: 440px; height: auto;" role="img" aria-label="مدينة الأعداد الذكية وأبراجها الخمس مع الروبوت رقوم">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dbeafe"/>
+                  <stop offset="100%" stop-color="#f0fdf4"/>
+                </linearGradient>
+                <linearGradient id="groundGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#bbf7d0"/>
+                  <stop offset="50%" stop-color="#a7f3d0"/>
+                  <stop offset="100%" stop-color="#bfdbfe"/>
+                </linearGradient>
+              </defs>
+              <!-- خلفية دائرية -->
+              <rect x="10" y="10" width="440" height="310" rx="28" fill="url(#skyGrad)" stroke="#bfdbfe" stroke-width="3"/>
+              <!-- سحب لطيفة -->
+              <g fill="#ffffff" opacity="0.85">
+                <circle cx="80" cy="58" r="18"/><circle cx="102" cy="54" r="22"/><circle cx="124" cy="58" r="16"/>
+                <circle cx="340" cy="50" r="15"/><circle cx="360" cy="46" r="20"/><circle cx="380" cy="50" r="14"/>
+              </g>
+              <!-- أرضية المدينة -->
+              <ellipse cx="230" cy="272" rx="205" ry="34" fill="url(#groundGrad)" stroke="#6ee7b7" stroke-width="2"/>
+
+              <!-- الأبراج الخمس من اليسار إلى اليمين (عشرات الآلاف -> الآحاد) -->
+              <!-- برج عشرات الآلاف (بنفسجي) -->
+              <g transform="translate(42, 75)">
+                <polygon points="24,0 48,16 0,16" fill="#7c3aed"/>
+                <rect x="4" y="16" width="40" height="165" rx="8" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+                <rect x="11" y="28" width="26" height="26" rx="6" fill="#fff"/>
+                <text x="24" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#6d28d9">٦</text>
+                <text x="24" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">عشرات الآلاف</text>
+              </g>
+
+              <!-- برج آحاد الآلاف (أزرق) -->
+              <g transform="translate(104, 95)">
+                <polygon points="24,0 48,16 0,16" fill="#2563eb"/>
+                <rect x="4" y="16" width="40" height="145" rx="8" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                <rect x="11" y="28" width="26" height="26" rx="6" fill="#fff"/>
+                <text x="24" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#1d4ed8">٥</text>
+                <text x="24" y="178" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">آحاد الآلاف</text>
+              </g>
+
+              <!-- فاصل بين الآلاف والواحدات -->
+              <line x1="164" y1="110" x2="164" y2="255" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,5"/>
+
+              <!-- برج المئات (أخضر فيروزي) -->
+              <g transform="translate(176, 115)">
+                <polygon points="24,0 48,16 0,16" fill="#059669"/>
+                <rect x="4" y="16" width="40" height="125" rx="8" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                <rect x="11" y="28" width="26" height="26" rx="6" fill="#fff"/>
+                <text x="24" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#047857">٣</text>
+                <text x="24" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">مئات</text>
+              </g>
+
+              <!-- برج العشرات (برتقالي ذهبي) -->
+              <g transform="translate(236, 135)">
+                <polygon points="24,0 48,16 0,16" fill="#d97706"/>
+                <rect x="4" y="16" width="40" height="105" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                <rect x="11" y="28" width="26" height="26" rx="6" fill="#fff"/>
+                <text x="24" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#b45309">٦</text>
+                <text x="24" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">عشرات</text>
+              </g>
+
+              <!-- برج الآحاد (وردي مرجاني) -->
+              <g transform="translate(296, 155)">
+                <polygon points="24,0 48,16 0,16" fill="#e11d48"/>
+                <rect x="4" y="16" width="40" height="85" rx="8" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+                <rect x="11" y="26" width="26" height="26" rx="6" fill="#fff"/>
+                <text x="24" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#be123c">٧</text>
+                <text x="24" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#881337">آحاد</text>
+              </g>
+
+              <!-- شخصية الروبوت رقّوم -->
+              <g class="robot-float" transform="translate(352, 132)">
+                <!-- هوائي -->
+                <line x1="42" y1="8" x2="42" y2="24" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="42" cy="6" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                <!-- الرأس -->
+                <rect x="14" y="22" width="56" height="44" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+                <rect x="21" y="30" width="42" height="24" rx="8" fill="#1e293b"/>
+                <!-- العيون -->
+                <circle cx="33" cy="42" r="4.5" fill="#38bdf8"/>
+                <circle cx="51" cy="42" r="4.5" fill="#38bdf8"/>
+                <!-- ابتسامة -->
+                <path d="M36 49 Q42 54 48 49" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- الجسم -->
+                <rect x="18" y="70" width="48" height="48" rx="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+                <rect x="28" y="80" width="28" height="22" rx="6" fill="#fef08a"/>
+                <text x="42" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#854d0e">رقّوم</text>
+                <!-- الذراعان -->
+                <rect x="4" y="76" width="12" height="28" rx="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+                <rect x="68" y="72" width="12" height="28" rx="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2" transform="rotate(-18 74 86)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- شريط المفاتيح الذهبية المجمعة -->
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 2px dashed #cbd5e1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <div style="font-weight: 800; color: #1e3a8a;">🔑 المفاتيح الذهبية لبرج الطاقة المركزي:</div>
+          <div class="keys-rack" id="homeKeysRack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٢. مختبر الأعداد التفاعلي -->
+    <section id="screen-lab" class="screen">
+      <div class="glass-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 1.5rem; font-weight: 900; color: #065f46;">🔬 مختبر الأعداد التفاعلي</h2>
+            <p style="color: var(--text-muted); font-weight: 700;">استكشف العدد <span class="num-ltr">٦٥ ٣٦٧</span> أو غيّر أرقام الأبراج وشاهد القيمة المنزلية والصورة الموسعة مباشرة!</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="btn btn-soft" id="btnLabResetDefault">🔄 العدد <span class="num-ltr">٦٥ ٣٦٧</span></button>
+            <button class="btn btn-soft" id="btnLabRandom">🎲 عدد عشوائي</button>
+            <button class="btn btn-primary" id="btnLabToGame">🚀 ابدأ المغامرة</button>
+          </div>
+        </div>
+
+        <!-- العدد المعروض في المختبر -->
+        <div style="text-align: center; margin: 12px 0;">
+          <div style="font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">العدد بالرموز:</div>
+          <div id="labBigNumber" class="big-number-display"></div>
+        </div>
+
+        <!-- لوحة الأبراج الخمس التفاعلية في المختبر -->
+        <div class="city-towers-wrapper" style="margin: 14px 0;">
+          <div class="groups-header">
+            <div class="group-banner group-ones-banner">مجموعة الواحدات (آحاد • عشرات • مئات)</div>
+            <div class="group-banner group-thousands-banner">مجموعة الآلاف (آحاد الآلاف • عشرات الآلاف)</div>
+          </div>
+          <div class="towers-grid" id="labTowersGrid"></div>
+        </div>
+
+        <!-- بطاقة تحليل الرقم المحدد -->
+        <div id="labSelectedCard" class="glass-card" style="background: #fffbeb; border-color: #f59e0b; margin-bottom: 14px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 12px; text-align: center;">
+            <div>
+              <div style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">الرقم المختار</div>
+              <div id="labInfoDigit" class="num-ltr" style="font-size: 2rem; font-weight: 900; color: #b45309;">٥</div>
+            </div>
+            <div>
+              <div style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">اسم المنزلة</div>
+              <div id="labInfoPlace" style="font-size: 1.45rem; font-weight: 900; color: #1e3a8a;">آحاد الآلاف</div>
+            </div>
+            <div>
+              <div style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">القيمة المنزلية</div>
+              <div id="labInfoValue" class="num-ltr" style="font-size: 2rem; font-weight: 900; color: #059669;">٥٠٠٠</div>
+            </div>
+          </div>
+          <p id="labRepeatNote" style="text-align: center; margin-top: 8px; font-weight: 700; color: #78350f; font-size: 0.96rem;">
+            💡 لاحظ الرقم <span class="num-ltr">٦</span> في العدد <span class="num-ltr">٦٥ ٣٦٧</span>: في العشرات قيمته <span class="num-ltr">٦٠</span>، بينما في عشرات الآلاف قيمته <span class="num-ltr">٦٠٠٠٠</span>!
+          </p>
+        </div>
+
+        <!-- الصورة الموسعة التدريجية -->
+        <div class="glass-card" style="background: #eff6ff; border-color: #93c5fd; text-align: center;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <span style="font-weight: 900; color: #1e3a8a; font-size: 1.1rem;">🧩 الصورة الموسعة للعدد:</span>
+            <button class="btn btn-primary" id="btnAnimateExpanded" style="padding: 7px 14px; min-height: 38px; font-size: 0.92rem;">✨ تفكيك تدريجي</button>
+          </div>
+          <div id="labExpandedEq" class="eq-ltr" style="font-size: clamp(1.2rem, 2.8vw, 1.75rem); font-weight: 900; color: #0f172a; padding: 10px; background: #fff; border-radius: 14px; border: 2px solid #bfdbfe;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٣. شاشة اختيار المستوى -->
+    <section id="screen-levels" class="screen">
+      <div class="glass-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <div>
+            <h2 style="font-size: 1.5rem; font-weight: 900; color: #1e3a8a;">🗺️ خريطة مدينة الأعداد الذكية</h2>
+            <p style="color: var(--text-muted); font-weight: 700;">اختر المرحلة التي تريد اللعب بها، واجمع المفاتيح الخمسة لفتح برج الطاقة المركزي.</p>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <label for="difficultySelect" style="font-weight: 800;">مستوى الصعوبة:</label>
+            <select id="difficultySelect" style="padding: 9px 14px; border-radius: 12px; border: 2px solid #cbd5e1; font-weight: 800; font-size: 1rem; background: #fff;">
+              <option value="easy">سهل (لوحة منازل مساعدة)</option>
+              <option value="medium" selected>متوسط (تحدي متوازن)</option>
+              <option value="hard">متقدم (مهندس خبير)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="levels-grid" id="levelsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ٤. شاشة اللعب الرئيسية -->
+    <section id="screen-play" class="screen">
+      <!-- لوحة التحدي الصفي عند التفعيل -->
+      <div id="classScoreboard" class="teams-scoreboard" style="display: none;">
+        <div class="team-box active-team" id="teamBox0">
+          <div style="font-weight: 900; font-size: 1.15rem; color: #1d4ed8;">🔵 الفريق الأول (أبطال الآحاد)</div>
+          <div style="font-size: 1.5rem; font-weight: 900; margin-top: 4px;"><span id="teamScore0" class="num-ltr">٠</span> نقطة</div>
+        </div>
+        <div class="team-box" id="teamBox1">
+          <div style="font-weight: 900; font-size: 1.15rem; color: #7c3aed;">🟣 الفريق الثاني (فرسان الآلاف)</div>
+          <div style="font-size: 1.5rem; font-weight: 900; margin-top: 4px;"><span id="teamScore1" class="num-ltr">٠</span> نقطة</div>
+        </div>
+      </div>
+
+      <!-- شريط معلومات الجولة -->
+      <div class="hud-bar">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <span class="hud-pill" style="background: #eff6ff; border-color: #93c5fd; color: #1e3a8a;" id="hudLevelTitle">المستوى الأول</span>
+          <span class="hud-pill">السؤال: <span id="hudQIndex" class="num-ltr">١ / ٨</span></span>
+          <span class="hud-pill" style="background: #fefce8; border-color: #fde047; color: #854d0e;">⭐ النقاط: <span id="hudScore" class="num-ltr">٠</span></span>
+          <span class="hud-pill" style="background: #f0fdf4; border-color: #86efac; color: #166534;">🔥 التتابع: <span id="hudStreak" class="num-ltr">٠</span></span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-warning" id="btnHint" style="padding: 8px 14px; min-height: 40px; font-size: 0.95rem;">💡 تلميح</button>
+          <button class="btn btn-soft" id="btnExitLevel" style="padding: 8px 14px; min-height: 40px; font-size: 0.95rem;">خروج</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="hudProgressBar" style="width: 12%;"></div>
+      </div>
+
+      <!-- منطقة السؤال والتفاعل -->
+      <div class="glass-card" id="questionWorkspace">
+        <div id="questionPrompt" style="font-size: 1.28rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; text-align: center;"></div>
+
+        <!-- عرض العدد المستهدف -->
+        <div id="questionNumberWrap" style="text-align: center; margin-bottom: 14px;"></div>
+
+        <!-- منطقة التفاعل المتغيرة حسب نوع السؤال -->
+        <div id="questionInteractiveArea"></div>
+
+        <!-- لوحة المنازل المساعدة (تظهر في المستوى السهل أو عند طلب التلميح/الخطأ) -->
+        <div id="playTowersContainer" style="display: none; margin-top: 16px;">
+          <div class="city-towers-wrapper">
+            <div class="groups-header">
+              <div class="group-banner group-ones-banner">مجموعة الواحدات</div>
+              <div class="group-banner group-thousands-banner">مجموعة الآلاف</div>
+            </div>
+            <div class="towers-grid" id="playTowersGrid"></div>
+          </div>
+        </div>
+
+        <!-- صندوق التغذية الراجعة -->
+        <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+          <div id="feedbackIcon" style="font-size: 1.6rem;">💡</div>
+          <div style="flex: 1;">
+            <div id="feedbackTitle" style="font-weight: 900; font-size: 1.1rem;"></div>
+            <div id="feedbackText" style="margin-top: 2px;"></div>
+          </div>
+        </div>
+
+        <!-- زر الانتقال للسؤال التالي -->
+        <div id="nextBtnWrap" style="display: none; text-align: center; margin-top: 16px;">
+          <button class="btn btn-primary btn-lg" id="btnNextQuestion">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٥. شاشة التقرير الختامي -->
+    <section id="screen-report" class="screen">
+      <div class="glass-card">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div id="reportMedal" style="font-size: 3.4rem;">🏆</div>
+          <h2 id="reportHeadline" style="font-size: 1.7rem; font-weight: 900; color: #1e3a8a;">تقرير إنجاز مهندس الأعداد</h2>
+          <p id="reportSubhead" style="font-weight: 700; color: var(--text-muted);"></p>
+        </div>
+
+        <!-- ملخص الإحصاءات -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px;" id="reportStatsGrid"></div>
+
+        <!-- أشرطة إتقان المهارات -->
+        <div class="glass-card" style="background: #f8fafc; margin-bottom: 14px;">
+          <h3 style="font-weight: 900; margin-bottom: 10px; color: #1e3a8a;">📊 مستوى إتقان المهارات:</h3>
+          <div id="reportSkillsBars" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- التوصيات العلاجية التربوية -->
+        <div class="glass-card" style="background: #fffbeb; border-color: #fde047; margin-bottom: 16px;">
+          <h3 style="font-weight: 900; margin-bottom: 6px; color: #92400e;">🧭 التوصيات التربوية الذكية:</h3>
+          <p id="reportRecommendations" style="font-weight: 700; color: #78350f;"></p>
+        </div>
+
+        <!-- أزرار الإجراءات -->
+        <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+          <button class="btn btn-primary" id="btnReportNextLevel">➡️ المرحلة التالية</button>
+          <button class="btn btn-warning" id="btnReportRetryWeak">🔁 تدريب علاجي على المهارات الأقل إتقاناً</button>
+          <button class="btn btn-success" id="btnViewCertificate" style="display: none;">📜 عرض شهادة الإنجاز</button>
+          <button class="btn btn-soft" onclick="window.print()">🖨️ طباعة التقرير</button>
+          <button class="btn btn-soft" id="btnReportHome">🏠 الرئيسية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٦. شاشة شهادة الإنجاز -->
+    <section id="screen-certificate" class="screen">
+      <div class="certificate-sheet">
+        <div style="font-size: 3rem; margin-bottom: 6px;">🏅🌟🏅</div>
+        <div style="font-weight: 800; color: #b45309; font-size: 1.05rem;">جمهورية الإبداع والرياضيات • الصف الثالث الأساسي</div>
+        <h2 style="font-size: 2rem; font-weight: 900; color: #1e3a8a; margin: 8px 0;">شهادة مهندس الأعداد الذكي</h2>
+        <p style="font-size: 1.12rem; font-weight: 700; color: #334155;">تُمنح هذه الشهادة بكل فخر وتقدير إلى البطل / البطلة:</p>
+        <div id="certStudentName" style="font-size: 1.9rem; font-weight: 900; color: #059669; margin: 10px 0; border-bottom: 3px dashed #eab308; display: inline-block; padding: 2px 28px;">مهندس الأعداد الصغير</div>
+        <p style="font-size: 1.1rem; font-weight: 700; color: #334155; max-width: 650px; margin: 10px auto;">
+          لإتمامه بنجاح مغامرة <strong>«مدينة الأعداد الذكية: مغامرة المنازل الخمس»</strong> وإتقانه مهارات القيمة المنزلية والصورة الموسعة للأعداد ضمن <span class="num-ltr">٩٩٩٩٩</span>.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 16px 0; font-weight: 800; font-size: 1.08rem;">
+          <span>📈 نسبة الإتقان: <strong id="certMastery" class="num-ltr">١٠٠٪</strong></span>
+          <span>⭐ النجوم: <strong id="certStars" class="num-ltr">٣ / ٣</strong></span>
+          <span>📅 التاريخ: <strong id="certDate"></strong></span>
+        </div>
+        <div style="margin-top: 20px; padding-top: 12px; border-top: 1.5px solid #e2e8f0; font-weight: 800; color: #1e293b;">
+          توقيع معدّ اللعبة: الأستاذ محمد أحمد ابو عره — مدرسة ذكور ابن الهيثم الأساسية
+        </div>
+      </div>
+      <div class="no-print" style="display: flex; justify-content: center; gap: 12px; margin-top: 14px;">
+        <button class="btn btn-primary btn-lg" onclick="window.print()">🖨️ طباعة الشهادة</button>
+        <button class="btn btn-soft" id="btnCertBack">↩️ العودة للتقرير</button>
+      </div>
+    </section>
+
+    <!-- النوافذ المنبثقة: القصة، طريقة اللعب، إنجازاتي، لوحة المعلم -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal-dialog" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- التذييل وحقوق الإعداد ورخصة المشاع الإبداعي -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span><strong>إعداد الأستاذ محمد أحمد ابو عره - مدرسة ذكور ابن الهيثم الأساسية</strong></span>
+      <a class="cc-license-badge" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ar" target="_blank" rel="noopener noreferrer" title="رخصة المشاع الإبداعي: نسب المصنف - غير تجاري - منع الاشتقاق 4.0 دولي">
+        <span class="cc-icon" aria-hidden="true">CC</span>
+        <span class="cc-icon" aria-hidden="true">BY</span>
+        <span class="cc-icon" aria-hidden="true">NC</span>
+        <span class="cc-icon" aria-hidden="true">ND</span>
+        <span>رخصة المشاع الإبداعي CC BY-NC-ND 4.0</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * مدينة الأعداد الذكية: مغامرة المنازل الخمس
+     * المنطق البرمجي والتربوي الكامل (ES6+)
+     * ============================================================================
+     */
+
+    // ١. ثوابت المنازل الخمس (من اليمين إلى اليسار: فهرس 0 = آحاد ... فهرس 4 = عشرات الآلاف)
+    const PLACES = [
+      { index: 0, name: 'آحاد', symbol: 'آ', factor: 1, color: '#fb7185', dark: '#e11d48', bg: '#fff1f2' },
+      { index: 1, name: 'عشرات', symbol: 'ع', factor: 10, color: '#f59e0b', dark: '#d97706', bg: '#fffbeb' },
+      { index: 2, name: 'مئات', symbol: 'م', factor: 100, color: '#10b981', dark: '#059669', bg: '#ecfdf5' },
+      { index: 3, name: 'آحاد الآلاف', symbol: 'آ.أ', factor: 1000, color: '#3b82f6', dark: '#2563eb', bg: '#eff6ff' },
+      { index: 4, name: 'عشرات الآلاف', symbol: 'ع.أ', factor: 10000, color: '#8b5cf6', dark: '#7c3aed', bg: '#f5f3ff' }
+    ];
+
+    const LEVELS_META = [
+      {
+        id: 1,
+        title: 'المستوى الأول: حارس المنازل',
+        shortTitle: 'حارس المنازل',
+        difficultyLabel: 'مبتدئ',
+        skillKey: 'identify_place',
+        skillName: 'تحديد منزلة الرقم',
+        keyName: 'مفتاح المنازل الذهبي',
+        badge: '🛡️ حارس المنازل',
+        desc: 'تحديد منزلة الرقم المحدد ووضع الأرقام في أبراجها الصحيحة.'
+      },
+      {
+        id: 2,
+        title: 'المستوى الثاني: مولّد الطاقة',
+        shortTitle: 'مولّد الطاقة',
+        difficultyLabel: 'متوسط',
+        skillKey: 'place_value',
+        skillName: 'تحديد القيمة المنزلية',
+        keyName: 'مفتاح الطاقة الذهبي',
+        badge: '⚡ بطل القيمة المنزلية',
+        desc: 'شحن بطاريات الطاقة بالقيمة المنزلية الصحيحة للأرقام المتكررة والأصفار.'
+      },
+      {
+        id: 3,
+        title: 'المستوى الثالث: مصنع الأعداد',
+        shortTitle: 'مصنع الأعداد',
+        difficultyLabel: 'متوسط إلى متقدم',
+        skillKey: 'expanded_form',
+        skillName: 'كتابة العدد بالصورة الموسعة',
+        keyName: 'مفتاح التحليل الذهبي',
+        badge: '🏭 عبقري التحليل',
+        desc: 'تحليل العدد إلى قيمه المنزلية وكتابته بالصورة الموسعة.'
+      },
+      {
+        id: 4,
+        title: 'المستوى الرابع: مهندس البناء',
+        shortTitle: 'مهندس البناء',
+        difficultyLabel: 'متقدم',
+        skillKey: 'compose_number',
+        skillName: 'تكوين العدد من قيمه المنزلية',
+        keyName: 'مفتاح البناء الذهبي',
+        badge: '🏗️ مهندس الأعداد',
+        desc: 'تركيب العدد بالرموز انطلاقاً من الصورة الموسعة والمنازل المبعثرة.'
+      },
+      {
+        id: 5,
+        title: 'المستوى الخامس: المحقق الرقمي',
+        shortTitle: 'المحقق الرقمي',
+        difficultyLabel: 'خبير',
+        skillKey: 'detect_error',
+        skillName: 'اكتشاف الأخطاء وتصويبها',
+        keyName: 'مفتاح الإصلاح الذهبي',
+        badge: '🔍 المحقق الرياضي',
+        desc: 'اكتشاف الأخطاء في الصورة الموسعة وإعادة القيم المنزلية الصحيحة.'
+      },
+      {
+        id: 6,
+        title: 'التحدي النهائي: إنقاذ المدينة',
+        shortTitle: 'إنقاذ المدينة',
+        difficultyLabel: 'شامل',
+        skillKey: 'final_challenge',
+        skillName: 'التطبيق الشامل والمواقف الحياتية',
+        keyName: 'وسام خبير المنازل الخمس',
+        badge: '👑 خبير المنازل الخمس',
+        desc: '١٠ تحديات شاملة ومواقف حياتية لتشغيل برج الأعداد المركزي.'
+      }
+    ];
+
+    // ٢. الدوال المركزية لتحويل الأرقام العربية الهندية والغربية
+    const EASTERN_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+    function toEasternDigits(input) {
+      if (input === null || input === undefined) return '';
+      return String(input).replace(/[0-9]/g, d => EASTERN_DIGITS[Number(d)]);
+    }
+
+    function toWesternDigits(input) {
+      if (input === null || input === undefined) return '';
+      return String(input)
+        .replace(/[٠-٩]/g, ch => String(EASTERN_DIGITS.indexOf(ch)))
+        .replace(/[۰-۹]/g, ch => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)));
+    }
+
+    // تنسيق العدد المكون من 5 منازل بوضع مسافة صغيرة بين مجموعة الآلاف ومجموعة الواحدات (مثل ٦٥ ٣٦٧)
+    function formatSpacedNumber(num) {
+      const clean = Math.floor(Math.abs(Number(num) || 0));
+      const str = String(clean);
+      if (str.length === 5) {
+        return toEasternDigits(str.slice(0, 2) + ' ' + str.slice(2));
+      }
+      if (str.length === 4) {
+        return toEasternDigits(str.slice(0, 1) + ' ' + str.slice(1));
+      }
+      return toEasternDigits(str);
+    }
+
+    // استخراج أرقام العدد من اليمين إلى اليسار [آحاد، عشرات، مئات، آحاد آلاف، عشرات آلاف]
+    function getDigitsArray(num) {
+      const n = Math.max(0, Math.min(99999, Math.floor(Number(num) || 0)));
+      return [
+        n % 10,
+        Math.floor(n / 10) % 10,
+        Math.floor(n / 100) % 10,
+        Math.floor(n / 1000) % 10,
+        Math.floor(n / 10000) % 10
+      ];
+    }
+
+    function digitsToNumber(digitsArr) {
+      return digitsArr.reduce((acc, d, idx) => acc + (d * PLACES[idx].factor), 0);
+    }
+
+    // ٣. محرك المؤثرات الصوتية الخفيفة (Web Audio API) مع بديل نصي
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+      setCaption(text) {
+        const el = document.getElementById('audioCaption');
+        if (el) el.textContent = text;
+      }
+      playTone(freqs, durations, type = 'sine', volume = 0.14) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          let now = this.ctx.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f, now);
+            gain.gain.setValueAtTime(volume, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + durations[i]);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + durations[i]);
+            now += durations[i] * 0.85;
+          });
+        } catch (e) { /* تجاهل قيود الصوت التلقائي */ }
+      }
+      click() {
+        this.playTone([520], [0.07], 'triangle', 0.08);
+      }
+      correct() {
+        this.setCaption('🎵 نغمة نجاح: إجابة صحيحة! أضيء البرج الذهبي.');
+        this.playTone([523.25, 659.25, 783.99], [0.11, 0.11, 0.22], 'sine', 0.14);
+      }
+      wrong() {
+        this.setCaption('🔔 تنبيه لطيف: حاول مرة أخرى وتأمل لوحة المنازل.');
+        this.playTone([330, 293.66], [0.14, 0.18], 'triangle', 0.1);
+      }
+      levelWin() {
+        this.setCaption('🎉 احتفال: حصلت على المفتاح الذهبي للمرحلة!');
+        this.playTone([523.25, 659.25, 783.99, 1046.5], [0.12, 0.12, 0.14, 0.35], 'sine', 0.16);
+      }
+    }
+    const sound = new SoundEngine();
+
+    // ٤. إدارة الحالة والتخزين المحلي (LocalStorage)
+    const STORAGE_KEY = 'smart_number_city_grade3_v1';
+
+    const defaultState = {
+      studentName: '',
+      soundEnabled: true,
+      reduceMotion: false,
+      storySeen: false,
+      keysUnlocked: [false, false, false, false, false, false],
+      levelStats: {}, // { levelId: { stars, mastery, bestScore } }
+      teacherConfig: {
+        defaultLevel: 1,
+        selectedSkill: 'all',
+        questionsCount: 8,
+        difficulty: 'medium',
+        hintsEnabled: true,
+        timerMinutes: 0,
+        twoTeams: false
+      },
+      historyLog: [] // سجل الجولات لتصدير CSV
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          teacherConfig: { ...defaultState.teacherConfig, ...(parsed.teacherConfig || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) { /* تجاهل امتلاء التخزين */ }
+    }
+
+    // حالة المختبر
+    let labState = {
+      digits: [7, 6, 3, 5, 6], // ٦٥ ٣٦٧ (من اليمين لليسار: ٧ آحاد، ٦ عشرات، ٣ مئات، ٥ آحاد آلاف، ٦ عشرات آلاف)
+      selectedPlace: 3
+    };
+
+    // حالة جلسة اللعب الحالية
+    let session = null;
+
+    // ٥. مولّد الأسئلة الذكي والتحقق الرياضي
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // توليد أعداد متنوعة تتضمن أصفاراً وأرقاماً متكررة وأعداداً عادية
+    function generateSmartNumber(index, difficulty) {
+      const specialPool = [10000, 99999, 55555, 30000, 10001, 40502, 65367, 72040, 80405, 44244, 20090, 90909];
+      if (index === 2 && difficulty !== 'easy') {
+        // عدد بأرقام متكررة
+        const d = randInt(1, 9);
+        return d * 11111;
+      }
+      if (index === 3 || index === 5) {
+        // عدد يحتوي على أصفار
+        const d4 = randInt(1, 9);
+        const d3 = Math.random() < 0.5 ? 0 : randInt(1, 9);
+        const d2 = Math.random() < 0.5 ? 0 : randInt(1, 9);
+        const d1 = Math.random() < 0.5 ? 0 : randInt(1, 9);
+        const d0 = randInt(0, 9);
+        const num = d4 * 10000 + d3 * 1000 + d2 * 100 + d1 * 10 + d0;
+        if (num >= 10000) return num;
+      }
+      if (Math.random() < 0.35) {
+        return specialPool[randInt(0, specialPool.length - 1)];
+      }
+      return randInt(10000, 99999);
+    }
+
+    // توليد سؤال حسب المستوى ومستوى الصعوبة
+    function buildQuestion(levelId, qIndex, difficulty, usedKeys, customSkill = 'all') {
+      let effectiveLevel = levelId;
+      if (levelId === 6) {
+        // التحدي النهائي يجمع المهارات الخمس + مواقف حياتية
+        const pool = [1, 2, 3, 4, 5, 6];
+        effectiveLevel = pool[qIndex % pool.length];
+      } else if (customSkill !== 'all') {
+        const map = { identify_place: 1, place_value: 2, expanded_form: 3, compose_number: 4, detect_error: 5 };
+        effectiveLevel = map[customSkill] || levelId;
+      }
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const num = generateSmartNumber(qIndex, difficulty);
+        const digits = getDigitsArray(num);
+        const targetPlace = randInt(0, 4);
+        const targetDigit = digits[targetPlace];
+        const targetValue = targetDigit * PLACES[targetPlace].factor;
+        const sig = `${effectiveLevel}-${num}-${targetPlace}-${qIndex % 3}`;
+        if (usedKeys.has(sig)) continue;
+        usedKeys.add(sig);
+
+        // المستوى ١: حارس المنازل (تحديد المنزلة أو سحب الأرقام للأبراج)
+        if (effectiveLevel === 1) {
+          const useDragTower = (qIndex % 2 === 1) && difficulty !== 'easy';
+          if (useDragTower) {
+            // التأكد من عدم وجود أرقام متكررة مربكة عند سحب البطاقات للأبراج
+            let uniqueDigits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5);
+            if (qIndex >= 4) uniqueDigits[randInt(0, 3)] = 0; // إدراج الصفر
+            const uNum = digitsToNumber(uniqueDigits);
+            return {
+              levelId: 1,
+              skillKey: 'identify_place',
+              type: 'drag_towers',
+              num: uNum,
+              digits: uniqueDigits,
+              prompt: `وزّع أرقام العدد <span class="num-ltr">${formatSpacedNumber(uNum)}</span> على أبراج المنازل الخمس الصحيحة (بالسحب أو بالضغط على البطاقة ثم البرج):`,
+              hint: 'ابدأ من أقصى اليمين بمنزلة الآحاد، ثم العشرات، فالمئات، فآحاد الآلاف، فعشرات الآلاف.'
+            };
+          } else {
+            return {
+              levelId: 1,
+              skillKey: 'identify_place',
+              type: 'pick_place',
+              num,
+              digits,
+              targetPlace,
+              targetDigit,
+              correctAnswer: PLACES[targetPlace].name,
+              options: PLACES.map(p => p.name),
+              prompt: `ما منزلة الرقم <span class="num-ltr" style="color:#b45309; font-weight:900;">${toEasternDigits(targetDigit)}</span> المُظلّل في العدد الآتي؟`,
+              hint: `عدّ المنازل من اليمين إلى اليسار: آحاد، عشرات، مئات، آحاد الآلاف، عشرات الآلاف.`
+            };
+          }
+        }
+
+        // المستوى ٢: مولّد الطاقة (تحديد القيمة المنزلية)
+        if (effectiveLevel === 2) {
+          // إنشاء مشتتات مبنية على الأخطاء الشائعة
+          const distractors = new Set([targetValue]);
+          if (targetDigit === 0) {
+            distractors.add(PLACES[targetPlace].factor);
+            distractors.add(10);
+            distractors.add(100);
+            distractors.add(1000);
+          } else {
+            distractors.add(targetDigit); // الخلط بين الرقم وقيمته
+            PLACES.forEach(p => {
+              if (distractors.size < 4) distractors.add(targetDigit * p.factor);
+            });
+          }
+          const opts = shuffle(Array.from(distractors).slice(0, 4));
+          return {
+            levelId: 2,
+            skillKey: 'place_value',
+            type: 'place_value_mcq',
+            num,
+            digits,
+            targetPlace,
+            targetDigit,
+            correctValue: targetValue,
+            options: opts,
+            prompt: `اختر بطارية الطاقة التي تحمل <strong>القيمة المنزلية</strong> للرقم المُظلّل في العدد:`,
+            hint: targetDigit === 0
+              ? 'تذكّر: القيمة المنزلية للرقم ٠ في أي منزلة تساوي ٠ دائماً!'
+              : `الرقم ${toEasternDigits(targetDigit)} يقع في منزلة ${PLACES[targetPlace].name}، فنضع أمامه أصفاراً بعدد المنازل التي تسبقه.`
+          };
+        }
+
+        // المستوى ٣: مصنع الأعداد (كتابة العدد بالصورة الموسعة)
+        if (effectiveLevel === 3) {
+          const valuesLTR = [4, 3, 2, 1, 0].map(i => digits[i] * PLACES[i].factor);
+          const modeType = difficulty === 'hard' ? 'numpad_expanded' : (qIndex % 3 === 0 ? 'slots_expanded' : (qIndex % 3 === 1 ? 'mcq_expanded' : 'numpad_expanded'));
+
+          if (modeType === 'slots_expanded') {
+            // سحب بطاقات القيم المنزلية الخمس إلى فتحات الصورة الموسعة
+            const poolCards = shuffle([...valuesLTR]);
+            return {
+              levelId: 3,
+              skillKey: 'expanded_form',
+              type: 'slots_expanded',
+              num,
+              digits,
+              expectedValues: valuesLTR,
+              cards: poolCards,
+              prompt: `حلّل العدد <span class="num-ltr">${formatSpacedNumber(num)}</span> إلى قيمه المنزلية الخمس بوضع كل بطاقة في مكانها المناسب:`,
+              hint: 'اكتب القيمة المنزلية لعشرات الآلاف أولاً من اليسار، ثم آحاد الآلاف، فالمئات، فالعشرات، فالآحاد.'
+            };
+          } else if (modeType === 'mcq_expanded') {
+            const correctStr = valuesLTR.map(v => toEasternDigits(v)).join(' + ');
+            // مشتتات شائعة: كتابة الأرقام دون أصفار، أو تبديل منزلتين
+            const wrong1 = [4, 3, 2, 1, 0].map(i => toEasternDigits(digits[i])).join(' + ');
+            const wrong2Arr = [...valuesLTR];
+            [wrong2Arr[1], wrong2Arr[2]] = [digits[2] * 1000, digits[3] * 100];
+            const wrong2 = wrong2Arr.map(v => toEasternDigits(v)).join(' + ');
+            const wrong3 = [4, 3, 2, 1, 0].map(i => toEasternDigits(digits[i] * (i > 0 ? PLACES[i - 1].factor : 10))).join(' + ');
+            const opts = shuffle(Array.from(new Set([correctStr, wrong1, wrong2, wrong3])).slice(0, 4));
+            return {
+              levelId: 3,
+              skillKey: 'expanded_form',
+              type: 'mcq_expanded',
+              num,
+              digits,
+              correctAnswer: correctStr,
+              options: opts,
+              prompt: `اختر الصورة الموسعة الصحيحة للعدد <span class="num-ltr">${formatSpacedNumber(num)}</span>:`,
+              hint: 'تحقق من عدد الأصفار في كل قيمة منزلية من اليسار إلى اليمين.'
+            };
+          } else {
+            return {
+              levelId: 3,
+              skillKey: 'expanded_form',
+              type: 'numpad_expanded',
+              num,
+              digits,
+              expectedValues: valuesLTR,
+              prompt: `اكتب العدد <span class="num-ltr">${formatSpacedNumber(num)}</span> بالصورة الموسعة باستخدام لوحة المفاتيح (مثل: <span class="num-ltr">٦٠٠٠٠ + ٥٠٠٠ + ٣٠٠ + ٦٠ + ٧</span>):`,
+              hint: 'استخدم زر (+) للفصل بين القيم المنزلية لأرقام العدد.'
+            };
+          }
+        }
+
+        // المستوى ٤: مهندس البناء (تكوين العدد بالرموز من قيمه المنزلية)
+        if (effectiveLevel === 4) {
+          const nonZeroPlaces = [4, 3, 2, 1, 0].filter(i => digits[i] > 0);
+          const style = qIndex % 3;
+          let clueHtml = '';
+
+          if (style === 0) {
+            // صورة موسعة مرتبة أو غير مرتبة
+            const ordered = difficulty === 'easy' ? [4, 3, 2, 1, 0] : shuffle([4, 3, 2, 1, 0]);
+            const terms = ordered.filter(i => digits[i] > 0 || difficulty === 'easy').map(i => toEasternDigits(digits[i] * PLACES[i].factor));
+            clueHtml = `<div class="eq-ltr" style="font-size:1.5rem; font-weight:900; color:#1e3a8a;">${terms.join(' + ')}</div>`;
+          } else if (style === 1) {
+            // منازل بترتيب عشوائي بالكلمات
+            const shuffledPlaces = shuffle(nonZeroPlaces);
+            const parts = shuffledPlaces.map(i => `${toEasternDigits(digits[i])} ${PLACES[i].name}`);
+            clueHtml = `<div style="font-size:1.25rem; font-weight:800; color:#1e3a8a;">${parts.join(' ، و ')}</div>`;
+          } else {
+            // مزيج بين الرموز والكلمات (مثل الكتاب المدرسي)
+            const shuffledPlaces = shuffle(nonZeroPlaces);
+            const parts = shuffledPlaces.map((i, idx) => {
+              if (idx % 2 === 0) return `<span class="num-ltr">${toEasternDigits(digits[i] * PLACES[i].factor)}</span>`;
+              return `<span class="num-ltr">${toEasternDigits(digits[i])}</span> ${PLACES[i].name}`;
+            });
+            clueHtml = `<div style="font-size:1.28rem; font-weight:800; color:#1e3a8a;">${parts.join(' + ')}</div>`;
+          }
+
+          return {
+            levelId: 4,
+            skillKey: 'compose_number',
+            type: 'compose_numpad',
+            num,
+            digits,
+            clueHtml,
+            prompt: `ركّب القطع الرقمية واكتب <strong>العدد بالرموز</strong>:`,
+            hint: 'إذا لم تُذكر إحدى المنازل الخمس، فضع مكانها الرقم ٠ في لوحة المنازل.'
+          };
+        }
+
+        // المستوى ٥: المحقق الرقمي (اكتشاف الأخطاء في الصورة الموسعة وتصويبها)
+        if (effectiveLevel === 5) {
+          // اختيار منزلة غير صفرية لإحداث خطأ واضح فيها
+          const nonZero = [4, 3, 2, 1, 0].filter(i => digits[i] > 0);
+          const errPlace = nonZero[randInt(0, nonZero.length - 1)];
+          const trueVal = digits[errPlace] * PLACES[errPlace].factor;
+
+          // توليد قيمة خاطئة واضحة
+          let wrongVal = digits[errPlace]; // الخلط بين الرقم وقيمته
+          if (errPlace === 0) {
+            wrongVal = digits[0] * 10;
+          } else if (errPlace >= 2 && Math.random() < 0.5) {
+            wrongVal = digits[errPlace] * PLACES[errPlace - 1].factor;
+          }
+          if (wrongVal === trueVal) wrongVal = trueVal + PLACES[errPlace].factor;
+
+          const brokenTerms = [4, 3, 2, 1, 0].map(i => (i === errPlace ? wrongVal : digits[i] * PLACES[i].factor));
+
+          // خيارات التصويب
+          const fixOptions = shuffle(Array.from(new Set([
+            trueVal,
+            wrongVal,
+            digits[errPlace] * (errPlace < 4 ? PLACES[errPlace + 1].factor : 1000),
+            digits[errPlace]
+          ])).slice(0, 4));
+
+          return {
+            levelId: 5,
+            skillKey: 'detect_error',
+            type: 'detect_and_fix',
+            num,
+            digits,
+            errPlace,
+            wrongVal,
+            trueVal,
+            brokenTerms,
+            fixOptions,
+            prompt: `آلة التحليل معطلة! اكتشف القيمة المنزلية الخاطئة في الصورة الموسعة للعدد <span class="num-ltr">${formatSpacedNumber(num)}</span> ثم صوّبها:`,
+            hint: `قارن كل حد في الصورة الموسعة بمنزلة الرقم في العدد ${formatSpacedNumber(num)}.`
+          };
+        }
+
+        // مواقف حياتية افتراضية تعليمية مرتبطة بالمواطنة والبيئة (ضمن التحدي النهائي)
+        if (effectiveLevel === 6) {
+          const scenarios = [
+            {
+              text: `في مبادرة مدرسية للمحافظة على البيئة، جمعت مدرسة <span class="num-ltr">${formatSpacedNumber(num)}</span> عبوة بلاستيكية لإعادة التدوير. ما القيمة المنزلية للرقم <span class="num-ltr">${toEasternDigits(targetDigit)}</span> في هذا العدد؟`,
+              kind: 'pv'
+            },
+            {
+              text: `ضمن حملة تخضير الوطن، زرع متطوعو إحدى البلدات <span class="num-ltr">${formatSpacedNumber(num)}</span> شجرة مثمرة. ما منزلة الرقم <span class="num-ltr">${toEasternDigits(targetDigit)}</span> في هذا العدد؟`,
+              kind: 'place'
+            },
+            {
+              text: `تحتوي مكتبة عامة على <span class="num-ltr">${formatSpacedNumber(num)}</span> كتاباً ثقافياً وعلمياً لخدمة المجتمع. اكتب هذا العدد بالصورة الموسعة:`,
+              kind: 'exp'
+            }
+          ];
+          const sc = scenarios[qIndex % scenarios.length];
+          if (sc.kind === 'pv') {
+            const distractors = shuffle(Array.from(new Set([
+              targetValue,
+              targetDigit === 0 ? PLACES[targetPlace].factor : targetDigit,
+              targetDigit * 10 || 10,
+              targetDigit * 1000 || 1000
+            ])).slice(0, 4));
+            return {
+              levelId: 6,
+              skillKey: 'final_challenge',
+              type: 'place_value_mcq',
+              num,
+              digits,
+              targetPlace,
+              targetDigit,
+              correctValue: targetValue,
+              options: distractors,
+              prompt: sc.text,
+              hint: `حدد منزلة الرقم ${toEasternDigits(targetDigit)} أولاً ثم أوجد قيمته المنزلية.`
+            };
+          } else if (sc.kind === 'place') {
+            return {
+              levelId: 6,
+              skillKey: 'final_challenge',
+              type: 'pick_place',
+              num,
+              digits,
+              targetPlace,
+              targetDigit,
+              correctAnswer: PLACES[targetPlace].name,
+              options: PLACES.map(p => p.name),
+              prompt: sc.text,
+              hint: 'عدّ المنازل من اليمين: آحاد، عشرات، مئات، آحاد الآلاف، عشرات الآلاف.'
+            };
+          } else {
+            const valuesLTR = [4, 3, 2, 1, 0].map(i => digits[i] * PLACES[i].factor);
+            return {
+              levelId: 6,
+              skillKey: 'final_challenge',
+              type: 'numpad_expanded',
+              num,
+              digits,
+              expectedValues: valuesLTR,
+              prompt: sc.text,
+              hint: 'اكتب مجموع القيم المنزلية لأرقام العدد من اليسار إلى اليمين.'
+            };
+          }
+        }
+      }
+      // احتياط مضمون
+      return buildQuestion(1, 0, 'easy', new Set());
+    }
+
+    // ٦. التحقق الرياضي من الصورة الموسعة الحرة (يقبل الصفر أو حذفه ويقبل التبديل)
+    function validateExpandedEquation(rawInput, expectedDigits) {
+      const normalized = toWesternDigits(rawInput).replace(/\s+/g, '');
+      if (!normalized || !/^[0-9+]+$/.test(normalized)) {
+        return { valid: false, reason: 'يرجى كتابة أعداد تفصل بينها إشارة الجمع (+).' };
+      }
+      const parts = normalized.split('+').filter(p => p.length > 0);
+      if (parts.length === 0) {
+        return { valid: false, reason: 'لم يتم إدخال أي قيمة منزلية.' };
+      }
+      const enteredTerms = parts.map(p => Number(p));
+      if (enteredTerms.some(n => Number.isNaN(n))) {
+        return { valid: false, reason: 'تحقق من صحة الأرقام المدخلة.' };
+      }
+
+      // القيم المنزلية غير الصفرية المطلوبة
+      const requiredNonZero = expectedDigits
+        .map((d, idx) => d * PLACES[idx].factor)
+        .filter(v => v > 0)
+        .sort((a, b) => b - a);
+
+      // القيم المدخلة غير الصفرية
+      const enteredNonZero = enteredTerms.filter(v => v > 0).sort((a, b) => b - a);
+
+      // التحقق من تطابق القيم المنزلية نفسها (وليس مجرد المجموع الجبري)
+      if (requiredNonZero.length !== enteredNonZero.length) {
+        return { valid: false, reason: 'عدد القيم المنزلية غير الصفرية لا يطابق منازل العدد.' };
+      }
+      for (let i = 0; i < requiredNonZero.length; i++) {
+        if (requiredNonZero[i] !== enteredNonZero[i]) {
+          return { valid: false, reason: 'إحدى القيم المنزلية لا تطابق منزلة الرقم في العدد.' };
+        }
+      }
+      return { valid: true };
+    }
+
+    // ٧. بناء رسم العدد المُظلّل ورسوم الأبراج الخمس
+    function renderHighlightedNumberHTML(num, highlightPlaceIndex = -1) {
+      const digits = getDigitsArray(num);
+      // عرض من اليسار إلى اليمين: 4, 3 (مسافة) 2, 1, 0
+      const order = [4, 3, 2, 1, 0];
+      let html = '<div class="big-number-display" aria-label="العدد">';
+      order.forEach(pIdx => {
+        if (pIdx === 2) {
+          html += '<span class="digit-gap" aria-hidden="true"></span>';
+        }
+        const isTarget = pIdx === highlightPlaceIndex;
+        html += `<span class="digit-box ${isTarget ? 'digit-highlighted' : ''}">${toEasternDigits(digits[pIdx])}</span>`;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderTowersBoard(containerId, options = {}) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const {
+        digits = [0, 0, 0, 0, 0],
+        interactiveLab = false,
+        selectedPlace = -1,
+        litPlace = -1,
+        dropTargetMode = false,
+        placedDigits = [null, null, null, null, null],
+        showValues = true
+      } = options;
+
+      // الترتيب البصري في RTL: أول عنصر يظهر على اليمين (0 = آحاد) وآخر عنصر على اليسار (4 = عشرات الآلاف)
+      const orderRTL = [0, 1, 2, 3, 4];
+      let html = '';
+
+      orderRTL.forEach(pIdx => {
+        if (pIdx === 3) {
+          html += '<div class="group-divider" aria-hidden="true"></div>';
+        }
+        const p = PLACES[pIdx];
+        const dVal = dropTargetMode ? placedDigits[pIdx] : digits[pIdx];
+        const displayDigit = dVal === null ? '؟' : toEasternDigits(dVal);
+        const placeVal = dVal === null ? '—' : toEasternDigits(dVal * p.factor);
+        const isLit = (pIdx === selectedPlace) || (pIdx === litPlace);
+
+        html += `
+          <div class="tower-col ${isLit ? 'tower-lit' : ''}" data-place="${pIdx}" tabindex="0" role="button" aria-label="برج ${p.name}">
+            <div class="tower-roof"></div>
+            <div class="tower-body">
+              <span class="tower-symbol">${p.symbol}</span>
+              <div class="tower-digit-slot num-ltr">${displayDigit}</div>
+              ${showValues ? `<div class="tower-val-preview num-ltr">${placeVal}</div>` : ''}
+            </div>
+            <div class="tower-label">${p.name}</div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // ربط الأحداث
+      container.querySelectorAll('.tower-col').forEach(col => {
+        const pIdx = Number(col.dataset.place);
+        if (interactiveLab) {
+          col.addEventListener('click', () => {
+            sound.click();
+            labState.selectedPlace = pIdx;
+            updateLabUI();
+          });
+        }
+        if (dropTargetMode) {
+          col.addEventListener('click', () => handleTowerDropOrClick(pIdx));
+          col.addEventListener('dragover', e => {
+            e.preventDefault();
+            col.classList.add('drag-over');
+          });
+          col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+          col.addEventListener('drop', e => {
+            e.preventDefault();
+            col.classList.remove('drag-over');
+            const chipIdx = e.dataTransfer.getData('text/plain');
+            if (chipIdx !== '') {
+              session.selectedChipIndex = Number(chipIdx);
+              handleTowerDropOrClick(pIdx);
+            }
+          });
+        }
+      });
+    }
+
+    // ٨. إدارة التنقل بين الشاشات
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHomeUI() {
+      const nameInput = document.getElementById('studentNameInput');
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+      const rack = document.getElementById('homeKeysRack');
+      if (rack) {
+        rack.innerHTML = LEVELS_META.map((lvl, idx) => {
+          const unlocked = appState.keysUnlocked[idx];
+          return `<span class="key-badge ${unlocked ? 'unlocked' : ''}">${unlocked ? '🔑' : '🔒'} ${lvl.keyName}</span>`;
+        }).join('');
+      }
+    }
+
+    // ٩. منطق مختبر الأعداد التفاعلي
+    function initLab() {
+      updateLabUI();
+      document.getElementById('btnLabResetDefault').addEventListener('click', () => {
+        sound.click();
+        labState.digits = [7, 6, 3, 5, 6];
+        labState.selectedPlace = 3;
+        updateLabUI();
+      });
+      document.getElementById('btnLabRandom').addEventListener('click', () => {
+        sound.click();
+        const r = randInt(10000, 99999);
+        labState.digits = getDigitsArray(r);
+        updateLabUI();
+      });
+      document.getElementById('btnLabToGame').addEventListener('click', () => {
+        sound.click();
+        startLevel(1);
+      });
+      document.getElementById('btnAnimateExpanded').addEventListener('click', () => {
+        sound.click();
+        animateLabExpanded();
+      });
+    }
+
+    function updateLabUI() {
+      const num = digitsToNumber(labState.digits);
+      document.getElementById('labBigNumber').innerHTML = renderHighlightedNumberHTML(num, labState.selectedPlace)
+        .replace('<div class="big-number-display" aria-label="العدد">', '')
+        .replace('</div>', '');
+
+      renderTowersBoard('labTowersGrid', {
+        digits: labState.digits,
+        interactiveLab: true,
+        selectedPlace: labState.selectedPlace,
+        showValues: true
+      });
+
+      // إضافة أزرار + / - لتغيير رقم كل برج مباشرة في المختبر
+      const grid = document.getElementById('labTowersGrid');
+      grid.querySelectorAll('.tower-col').forEach(col => {
+        const pIdx = Number(col.dataset.place);
+        const ctrlRow = document.createElement('div');
+        ctrlRow.style.cssText = 'display:flex; gap:6px; margin-top:6px;';
+        ctrlRow.innerHTML = `
+          <button type="button" class="btn btn-soft" style="padding:2px 10px; min-height:32px; font-size:1rem;" aria-label="زيادة الرقم">+</button>
+          <button type="button" class="btn btn-soft" style="padding:2px 10px; min-height:32px; font-size:1rem;" aria-label="إنقاص الرقم">-</button>
+        `;
+        const [btnPlus, btnMinus] = ctrlRow.querySelectorAll('button');
+        btnPlus.addEventListener('click', e => {
+          e.stopPropagation();
+          sound.click();
+          let next = (labState.digits[pIdx] + 1) % 10;
+          if (pIdx === 4 && next === 0) next = 1; // الحفاظ على عدد من 5 منازل
+          labState.digits[pIdx] = next;
+          labState.selectedPlace = pIdx;
+          updateLabUI();
+        });
+        btnMinus.addEventListener('click', e => {
+          e.stopPropagation();
+          sound.click();
+          let next = (labState.digits[pIdx] + 9) % 10;
+          if (pIdx === 4 && next === 0) next = 9;
+          labState.digits[pIdx] = next;
+          labState.selectedPlace = pIdx;
+          updateLabUI();
+        });
+        col.appendChild(ctrlRow);
+      });
+
+      const sp = labState.selectedPlace;
+      const d = labState.digits[sp];
+      const placeObj = PLACES[sp];
+      document.getElementById('labInfoDigit').textContent = toEasternDigits(d);
+      document.getElementById('labInfoPlace').textContent = placeObj.name;
+      document.getElementById('labInfoValue').textContent = toEasternDigits(d * placeObj.factor);
+
+      // ملاحظة حول الرقم المتكرر إن وجد
+      const samePlaces = [0, 1, 2, 3, 4].filter(i => labState.digits[i] === d);
+      const noteEl = document.getElementById('labRepeatNote');
+      if (samePlaces.length > 1) {
+        const desc = samePlaces.map(i => `في ${PLACES[i].name} قيمته <span class="num-ltr">${toEasternDigits(d * PLACES[i].factor)}</span>`).join('، بينما ');
+        noteEl.innerHTML = `💡 لاحظ تكرار الرقم <span class="num-ltr">${toEasternDigits(d)}</span>: ${desc}!`;
+      } else {
+        noteEl.innerHTML = `💡 اضغط على أي برج أو استخدم أزرار (+ / -) لتغيير الأرقام وملاحظة تغيّر القيمة المنزلية.`;
+      }
+
+      // الصورة الموسعة
+      const terms = [4, 3, 2, 1, 0].map(i => {
+        const val = toEasternDigits(labState.digits[i] * PLACES[i].factor);
+        return `<span style="padding:3px 10px; border-radius:10px; background:${PLACES[i].bg}; border:2px solid ${PLACES[i].color};">${val}</span>`;
+      });
+      document.getElementById('labExpandedEq').innerHTML = `
+        <span>${toEasternDigits(num)}</span>
+        <span>=</span>
+        ${terms.join('<span>+</span>')}
+      `;
+    }
+
+    function animateLabExpanded() {
+      const box = document.getElementById('labExpandedEq');
+      const spans = box.querySelectorAll('span[style]');
+      spans.forEach((sp, idx) => {
+        sp.style.opacity = '0.2';
+        sp.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+          sp.style.transition = 'all 0.35s ease';
+          sp.style.opacity = '1';
+          sp.style.transform = 'scale(1.06)';
+          setTimeout(() => { sp.style.transform = 'scale(1)'; }, 250);
+        }, idx * 280);
+      });
+    }
+
+    // ١٠. شاشة اختيار المستوى
+    function renderLevelsScreen() {
+      const grid = document.getElementById('levelsGrid');
+      const diffSel = document.getElementById('difficultySelect');
+      diffSel.value = appState.teacherConfig.difficulty || 'medium';
+
+      grid.innerHTML = LEVELS_META.map((lvl, idx) => {
+        const stat = appState.levelStats[lvl.id];
+        const unlocked = appState.keysUnlocked[idx];
+        const stars = stat ? stat.stars : 0;
+        const starsStr = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+
+        return `
+          <div class="level-card ${unlocked ? 'completed' : ''}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                <span class="hud-pill" style="font-size:0.84rem;">${lvl.difficultyLabel}</span>
+                <span style="font-size:1.15rem;">${unlocked ? '🔑 مفتوح' : '🔒'}</span>
+              </div>
+              <h3 style="font-size:1.18rem; font-weight:900; color:#1e3a8a; margin-bottom:4px;">${lvl.title}</h3>
+              <p style="font-size:0.94rem; color:var(--text-muted); font-weight:600;">${lvl.desc}</p>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:800; font-size:0.92rem;">
+                <span>النجوم: ${starsStr}</span>
+                <span>الإتقان: <span class="num-ltr">${toEasternDigits(stat ? stat.mastery : 0)}٪</span></span>
+              </div>
+              <button class="btn ${lvl.id === 6 ? 'btn-purple' : 'btn-primary'}" style="width:100%;" onclick="startLevel(${lvl.id})">
+                ${lvl.id === 6 ? '🏰 ابدأ التحدي النهائي' : '▶️ العب المرحلة'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ١١. بدء جلسة اللعب وإدارتها
+    function startLevel(levelId, options = {}) {
+      const diff = options.difficulty || document.getElementById('difficultySelect')?.value || appState.teacherConfig.difficulty || 'medium';
+      const totalQ = options.questionsCount || (levelId === 6 ? 10 : (appState.teacherConfig.questionsCount || 8));
+      const twoTeams = options.twoTeams !== undefined ? options.twoTeams : appState.teacherConfig.twoTeams;
+      const customSkill = options.customSkill || 'all';
+
+      // إيقاف أي مؤقت سابق منعاً لتداخل المؤقتات
+      if (session && session.timerInterval) {
+        clearInterval(session.timerInterval);
+      }
+
+      const usedKeys = new Set();
+      const questions = [];
+      for (let i = 0; i < totalQ; i++) {
+        questions.push(buildQuestion(levelId, i, diff, usedKeys, customSkill));
+      }
+
+      session = {
+        levelId,
+        difficulty: diff,
+        adaptiveDifficulty: diff,
+        questions,
+        currentIndex: 0,
+        score: 0,
+        streak: 0,
+        wrongStreak: 0,
+        firstTryCorrect: 0,
+        assistedCorrect: 0,
+        wrongCount: 0,
+        attemptsOnCurrent: 0,
+        usedHintOnCurrent: false,
+        answeredCurrent: false,
+        twoTeams,
+        activeTeam: 0,
+        teamScores: [0, 0],
+        skillStats: {}, // { skillKey: { total, firstTry } }
+        startTime: Date.now(),
+        timerSecondsLeft: (appState.teacherConfig.timerMinutes || 0) * 60,
+        timerPaused: false,
+        timerInterval: null,
+        selectedChipIndex: null,
+        placedDigits: [null, null, null, null, null],
+        slotValues: [null, null, null, null, null],
+        activeSlotIdx: 0,
+        numpadBuffer: '',
+        detectStep: 1,
+        selectedWrongTermIdx: null
+      };
+
+      // إعداد شريط التحدي الصفي
+      const classBoard = document.getElementById('classScoreboard');
+      if (session.twoTeams) {
+        classBoard.style.display = 'grid';
+        updateTeamsUI();
+      } else {
+        classBoard.style.display = 'none';
+      }
+
+      // إعداد المؤقت إن كان مفعّلاً
+      setupSessionTimer();
+
+      const meta = LEVELS_META.find(l => l.id === levelId) || LEVELS_META[0];
+      document.getElementById('hudLevelTitle').textContent = meta.shortTitle;
+      document.getElementById('btnHint').style.display = appState.teacherConfig.hintsEnabled ? 'inline-flex' : 'none';
+
+      showScreen('screen-play');
+      renderCurrentQuestion();
+    }
+
+    function setupSessionTimer() {
+      const timerBox = document.getElementById('timerBox');
+      const liveBanner = document.getElementById('liveBanner');
+      liveBanner.style.display = 'flex';
+
+      if (session.timerSecondsLeft > 0) {
+        timerBox.style.display = 'flex';
+        updateTimerDisplay();
+        session.timerInterval = setInterval(() => {
+          if (session.timerPaused || !session) return;
+          session.timerSecondsLeft--;
+          updateTimerDisplay();
+          if (session.timerSecondsLeft <= 0) {
+            clearInterval(session.timerInterval);
+            finishLevel();
+          }
+        }, 1000);
+      } else {
+        timerBox.style.display = 'none';
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(session.timerSecondsLeft / 60);
+      const secs = session.timerSecondsLeft % 60;
+      const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timerDisplay').textContent = toEasternDigits(str);
+    }
+
+    function updateTeamsUI() {
+      document.getElementById('teamScore0').textContent = toEasternDigits(session.teamScores[0]);
+      document.getElementById('teamScore1').textContent = toEasternDigits(session.teamScores[1]);
+      document.getElementById('teamBox0').classList.toggle('active-team', session.activeTeam === 0);
+      document.getElementById('teamBox1').classList.toggle('active-team', session.activeTeam === 1);
+    }
+
+    // ١٢. عرض السؤال الحالي وبناء واجهة التفاعل المناسبة له
+    function renderCurrentQuestion() {
+      const q = session.questions[session.currentIndex];
+      const total = session.questions.length;
+
+      session.attemptsOnCurrent = 0;
+      session.usedHintOnCurrent = false;
+      session.answeredCurrent = false;
+      session.selectedChipIndex = null;
+      session.placedDigits = [null, null, null, null, null];
+      session.slotValues = [null, null, null, null, null];
+      session.activeSlotIdx = 0;
+      session.numpadBuffer = '';
+      session.detectStep = 1;
+      session.selectedWrongTermIdx = null;
+
+      // تحديث الشريط العلوي للجولة
+      document.getElementById('hudQIndex').textContent = `${toEasternDigits(session.currentIndex + 1)} / ${toEasternDigits(total)}`;
+      document.getElementById('hudScore').textContent = toEasternDigits(session.score);
+      document.getElementById('hudStreak').textContent = toEasternDigits(session.streak);
+      document.getElementById('hudProgressBar').style.width = `${((session.currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById('questionPrompt').innerHTML = q.prompt;
+      document.getElementById('feedbackBox').className = 'feedback-box';
+      document.getElementById('nextBtnWrap').style.display = 'none';
+
+      const numWrap = document.getElementById('questionNumberWrap');
+      const area = document.getElementById('questionInteractiveArea');
+      const towersCont = document.getElementById('playTowersContainer');
+
+      // إظهار لوحة المنازل تلقائياً في المستوى السهل
+      towersCont.style.display = (session.adaptiveDifficulty === 'easy' && q.type !== 'drag_towers') ? 'block' : 'none';
+      if (towersCont.style.display === 'block') {
+        renderTowersBoard('playTowersGrid', {
+          digits: q.type === 'compose_numpad' ? [0, 0, 0, 0, 0] : q.digits,
+          selectedPlace: q.targetPlace !== undefined ? q.targetPlace : -1,
+          showValues: true
+        });
+      }
+
+      // ١) سؤال تحديد المنزلة
+      if (q.type === 'pick_place') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, q.targetPlace);
+        area.innerHTML = `
+          <div class="options-grid">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="option-card" data-opt="${opt}" style="border-color:${PLACES[idx].color};">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        area.querySelectorAll('.option-card').forEach(btn => {
+          btn.addEventListener('click', () => handlePickPlaceAnswer(btn, btn.dataset.opt));
+        });
+      }
+
+      // ٢) سؤال توزيع الأرقام على الأبراج الخمس (سحب أو نقر)
+      else if (q.type === 'drag_towers') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, -1);
+        towersCont.style.display = 'none';
+        const shuffledCards = shuffle(q.digits.map((d, pIdx) => ({ digit: d, origPlace: pIdx })));
+        session.dragCards = shuffledCards;
+
+        area.innerHTML = `
+          <div style="text-align:center; margin-bottom:12px;">
+            <div style="font-size:0.95rem; color:var(--text-muted); font-weight:700; margin-bottom:8px;">اسحب كل بطاقة رقم إلى برجها الصحيح، أو اضغط على البطاقة ثم اضغط على البرج:</div>
+            <div id="dragChipsRow" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+              ${shuffledCards.map((c, idx) => `
+                <div class="draggable-chip num-ltr" draggable="true" data-cidx="${idx}">${toEasternDigits(c.digit)}</div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="city-towers-wrapper">
+            <div class="groups-header">
+              <div class="group-banner group-ones-banner">مجموعة الواحدات</div>
+              <div class="group-banner group-thousands-banner">مجموعة الآلاف</div>
+            </div>
+            <div class="towers-grid" id="dragTowersGrid"></div>
+          </div>
+        `;
+
+        renderTowersBoard('dragTowersGrid', {
+          dropTargetMode: true,
+          placedDigits: session.placedDigits,
+          showValues: false
+        });
+
+        area.querySelectorAll('.draggable-chip').forEach(chip => {
+          const cIdx = Number(chip.dataset.cidx);
+          chip.addEventListener('click', () => {
+            if (session.answeredCurrent) return;
+            sound.click();
+            session.selectedChipIndex = cIdx;
+            area.querySelectorAll('.draggable-chip').forEach(el => el.classList.remove('selected-chip'));
+            chip.classList.add('selected-chip');
+          });
+          chip.addEventListener('dragstart', e => {
+            session.selectedChipIndex = cIdx;
+            e.dataTransfer.setData('text/plain', String(cIdx));
+          });
+        });
+      }
+
+      // ٣) سؤال مولّد الطاقة (اختيار القيمة المنزلية)
+      else if (q.type === 'place_value_mcq') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, q.targetPlace);
+        area.innerHTML = `
+          <div class="options-grid">
+            ${q.options.map(val => `
+              <button type="button" class="option-card num-ltr" data-val="${val}">
+                🔋 ${toEasternDigits(val)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        area.querySelectorAll('.option-card').forEach(btn => {
+          btn.addEventListener('click', () => handlePlaceValueAnswer(btn, Number(btn.dataset.val)));
+        });
+      }
+
+      // ٤) سؤال مصنع الأعداد: ترتيب القيم المنزلية في فتحات الصورة الموسعة
+      else if (q.type === 'slots_expanded') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, -1);
+        area.innerHTML = `
+          <div style="text-align:center; margin-bottom:14px;">
+            <div class="eq-ltr" id="expandedSlotsRow" style="font-size:1.35rem; font-weight:900; gap:8px;">
+              ${[0, 1, 2, 3, 4].map(sIdx => `
+                <span class="slot-box ${sIdx === 0 ? 'active-slot' : ''}" data-sidx="${sIdx}">؟</span>
+                ${sIdx < 4 ? '<span>+</span>' : ''}
+              `).join('')}
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:14px;" id="slotCardsPool">
+            ${q.cards.map((val, cIdx) => `
+              <button type="button" class="draggable-chip num-ltr" data-cidx="${cIdx}" data-val="${val}">${toEasternDigits(val)}</button>
+            `).join('')}
+          </div>
+          <div style="text-align:center;">
+            <button type="button" class="btn btn-soft" id="btnClearSlots" style="margin-left:8px;">🔄 تفريغ</button>
+            <button type="button" class="btn btn-success" id="btnCheckSlots">✅ تحقق من التحليل</button>
+          </div>
+        `;
+
+        area.querySelectorAll('.slot-box').forEach(slot => {
+          slot.addEventListener('click', () => {
+            if (session.answeredCurrent) return;
+            sound.click();
+            session.activeSlotIdx = Number(slot.dataset.sidx);
+            area.querySelectorAll('.slot-box').forEach(s => s.classList.remove('active-slot'));
+            slot.classList.add('active-slot');
+          });
+        });
+
+        area.querySelectorAll('#slotCardsPool .draggable-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (session.answeredCurrent) return;
+            sound.click();
+            const val = Number(btn.dataset.val);
+            const targetIdx = session.activeSlotIdx;
+            session.slotValues[targetIdx] = val;
+            const slotEl = area.querySelector(`.slot-box[data-sidx="${targetIdx}"]`);
+            slotEl.textContent = toEasternDigits(val);
+            slotEl.classList.add('filled');
+
+            // الانتقال التلقائي للفتحة الفارغة التالية
+            const nextEmpty = session.slotValues.findIndex(v => v === null);
+            if (nextEmpty !== -1) {
+              session.activeSlotIdx = nextEmpty;
+              area.querySelectorAll('.slot-box').forEach(s => s.classList.remove('active-slot'));
+              area.querySelector(`.slot-box[data-sidx="${nextEmpty}"]`).classList.add('active-slot');
+            }
+          });
+        });
+
+        document.getElementById('btnClearSlots').addEventListener('click', () => {
+          if (session.answeredCurrent) return;
+          sound.click();
+          session.slotValues = [null, null, null, null, null];
+          session.activeSlotIdx = 0;
+          area.querySelectorAll('.slot-box').forEach((s, idx) => {
+            s.textContent = '؟';
+            s.classList.remove('filled', 'active-slot');
+            if (idx === 0) s.classList.add('active-slot');
+          });
+        });
+
+        document.getElementById('btnCheckSlots').addEventListener('click', handleSlotsExpandedSubmit);
+      }
+
+      // ٥) سؤال اختيار الصورة الموسعة الصحيحة
+      else if (q.type === 'mcq_expanded') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, -1);
+        area.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:10px; max-width:640px; margin:0 auto;">
+            ${q.options.map(opt => `
+              <button type="button" class="option-card num-ltr" data-opt="${opt}" style="font-size:1.22rem;">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        area.querySelectorAll('.option-card').forEach(btn => {
+          btn.addEventListener('click', () => handleMcqExpandedAnswer(btn, btn.dataset.opt));
+        });
+      }
+
+      // ٦) سؤال كتابة الصورة الموسعة الحرة بلوحة المفاتيح
+      else if (q.type === 'numpad_expanded') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, -1);
+        renderNumpadUI(area, { allowPlus: true, placeholder: 'اكتب الصورة الموسعة هنا...' }, handleNumpadExpandedSubmit);
+      }
+
+      // ٧) سؤال مهندس البناء: تركيب العدد بالرموز بلوحة المفاتيح
+      else if (q.type === 'compose_numpad') {
+        numWrap.innerHTML = `<div class="glass-card" style="background:#f8fafc; border-color:#93c5fd; display:inline-block; padding:14px 24px;">${q.clueHtml}</div>`;
+        renderNumpadUI(area, { allowPlus: false, placeholder: 'اكتب العدد المكون من ٥ منازل...' }, handleComposeNumpadSubmit);
+      }
+
+      // ٨) سؤال المحقق الرقمي: اكتشاف الخطأ وتصويبه
+      else if (q.type === 'detect_and_fix') {
+        numWrap.innerHTML = renderHighlightedNumberHTML(q.num, -1);
+        area.innerHTML = `
+          <div style="text-align:center; margin-bottom:12px;">
+            <div style="font-weight:800; color:#b91c1c; margin-bottom:8px;">الخطوة ١: اضغط على القيمة المنزلية الخاطئة في المعادلة الآتية:</div>
+            <div class="eq-ltr" id="brokenTermsRow" style="font-size:1.35rem; font-weight:900; gap:8px;">
+              ${q.brokenTerms.map((term, idx) => `
+                <button type="button" class="option-card num-ltr" data-tidx="${idx}" style="min-width:86px; padding:8px 14px;">
+                  ${toEasternDigits(term)}
+                </button>
+                ${idx < 4 ? '<span>+</span>' : ''}
+              `).join('')}
+            </div>
+          </div>
+          <div id="fixStepTwoBox" style="display:none; text-align:center; margin-top:14px; padding-top:14px; border-top:2px dashed #cbd5e1;">
+            <div style="font-weight:800; color:#065f46; margin-bottom:8px;">الخطوة ٢: ممتاز! الآن اختر القيمة المنزلية الصحيحة لاستبدالها:</div>
+            <div class="options-grid" style="max-width:560px; margin:0 auto;">
+              ${q.fixOptions.map(opt => `
+                <button type="button" class="option-card num-ltr" data-fix="${opt}">${toEasternDigits(opt)}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        area.querySelectorAll('#brokenTermsRow .option-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (session.answeredCurrent) return;
+            const tIdx = Number(btn.dataset.tidx);
+            const placeIdxFromLeft = 4 - tIdx;
+            if (placeIdxFromLeft === q.errPlace) {
+              sound.click();
+              session.selectedWrongTermIdx = tIdx;
+              area.querySelectorAll('#brokenTermsRow .option-card').forEach(b => b.classList.remove('selected', 'wrong'));
+              btn.classList.add('wrong');
+              document.getElementById('fixStepTwoBox').style.display = 'block';
+              showFeedback('info', 'أحسنت في اكتشاف الخطأ!', `القيمة ${toEasternDigits(q.wrongVal)} غير صحيحة. اختر الآن القيمة المنزلية الصحيحة للرقم ${toEasternDigits(q.digits[q.errPlace])} في منزلة ${PLACES[q.errPlace].name}.`);
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(() => btn.classList.remove('wrong'), 600);
+              recordWrongAttempt('هذه القيمة صحيحة! ابحث عن القيمة التي لا تطابق منزلة رقمها.');
+            }
+          });
+        });
+
+        area.querySelectorAll('#fixStepTwoBox .option-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (session.answeredCurrent) return;
+            const chosenFix = Number(btn.dataset.fix);
+            if (chosenFix === q.trueVal) {
+              btn.classList.add('correct');
+              recordCorrectAnswer(`رائع! استبدلنا ${toEasternDigits(q.wrongVal)} بالقيمة المنزلية الصحيحة ${toEasternDigits(q.trueVal)} في منزلة ${PLACES[q.errPlace].name}.`);
+            } else {
+              btn.classList.add('wrong');
+              recordWrongAttempt(`تأمل منزلة ${PLACES[q.errPlace].name}: الرقم هو ${toEasternDigits(q.digits[q.errPlace])}، فكم تكون قيمته المنزلية؟`);
+            }
+          });
+        });
+      }
+    }
+
+    // ١٣. بناء لوحة المفاتيح الرقمية العربية الهندية ودعم لوحة المفاتيح الفعلية
+    function renderNumpadUI(container, opts, onSubmit) {
+      const { allowPlus = false, placeholder = '' } = opts;
+      const digitsOrder = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+      container.innerHTML = `
+        <div class="numpad-container">
+          <div class="numpad-screen" id="numpadDisplay" aria-live="polite">${placeholder}</div>
+          <div class="numpad-grid">
+            ${digitsOrder.map(d => `
+              <button type="button" class="numpad-key" data-key="${d}">${toEasternDigits(d)}</button>
+            `).join('')}
+            ${allowPlus ? `<button type="button" class="numpad-key key-op" data-key=" + " style="grid-column: span 2;">+ (جمع)</button>` : ''}
+            <button type="button" class="numpad-key key-del" data-action="backspace" style="grid-column: span ${allowPlus ? 2 : 3};">⌫ حذف</button>
+            <button type="button" class="numpad-key key-del" data-action="clear" style="grid-column: span ${allowPlus ? 1 : 2};">مسح</button>
+            <button type="button" class="numpad-key key-submit" data-action="submit">✅ تأكيد الإجابة</button>
+          </div>
+        </div>
+      `;
+
+      const updateDisp = () => {
+        const disp = document.getElementById('numpadDisplay');
+        if (!disp) return;
+        disp.textContent = session.numpadBuffer ? toEasternDigits(session.numpadBuffer) : placeholder;
+      };
+
+      container.querySelectorAll('.numpad-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (session.answeredCurrent) return;
+          sound.click();
+          const key = btn.dataset.key;
+          const action = btn.dataset.action;
+          if (key !== undefined) {
+            if (session.numpadBuffer.length < 40) {
+              session.numpadBuffer += key;
+              updateDisp();
+            }
+          } else if (action === 'backspace') {
+            session.numpadBuffer = session.numpadBuffer.trimEnd().slice(0, -1).trimEnd();
+            updateDisp();
+          } else if (action === 'clear') {
+            session.numpadBuffer = '';
+            updateDisp();
+          } else if (action === 'submit') {
+            onSubmit(session.numpadBuffer);
+          }
+        });
+      });
+
+      session.currentNumpadUpdate = updateDisp;
+      session.currentNumpadSubmit = onSubmit;
+      session.currentNumpadAllowPlus = allowPlus;
+    }
+
+    // دعم الكتابة بلوحة المفاتيح الفيزيائية
+    document.addEventListener('keydown', e => {
+      if (!session || session.answeredCurrent) return;
+      if (!document.getElementById('screen-play').classList.contains('active')) return;
+      if (!session.currentNumpadUpdate) return;
+
+      const w = toWesternDigits(e.key);
+      if (/^[0-9]$/.test(w)) {
+        e.preventDefault();
+        sound.click();
+        if (session.numpadBuffer.length < 40) {
+          session.numpadBuffer += w;
+          session.currentNumpadUpdate();
+        }
+      } else if (e.key === '+' && session.currentNumpadAllowPlus) {
+        e.preventDefault();
+        sound.click();
+        session.numpadBuffer += ' + ';
+        session.currentNumpadUpdate();
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        sound.click();
+        session.numpadBuffer = session.numpadBuffer.trimEnd().slice(0, -1).trimEnd();
+        session.currentNumpadUpdate();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        session.currentNumpadSubmit(session.numpadBuffer);
+      }
+    });
+
+    // ١٤. معالجات التحقق من الإجابات والتغذية الراجعة التربوية
+    function handlePickPlaceAnswer(btn, chosenPlace) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.currentIndex];
+      if (chosenPlace === q.correctAnswer) {
+        btn.classList.add('correct');
+        recordCorrectAnswer(`أحسنت! الرقم ${toEasternDigits(q.targetDigit)} يقع في منزلة ${q.correctAnswer}، لذلك قيمته المنزلية ${toEasternDigits(q.targetDigit * PLACES[q.targetPlace].factor)}.`, q.targetPlace);
+      } else {
+        btn.classList.add('wrong');
+        recordWrongAttempt(`محاولة جيدة! ابدأ العد من منزلة الآحاد الموجودة على اليمين لتجد منزلة الرقم ${toEasternDigits(q.targetDigit)}.`);
+      }
+    }
+
+    function handleTowerDropOrClick(targetPlaceIdx) {
+      if (session.answeredCurrent) return;
+      if (session.selectedChipIndex === null) {
+        showFeedback('info', 'اختر بطاقة أولاً', 'اضغط على إحدى بطاقات الأرقام في الأعلى ثم اضغط على البرج المناسب لها.');
+        return;
+      }
+      const q = session.questions[session.currentIndex];
+      const chip = session.dragCards[session.selectedChipIndex];
+      const expectedDigit = q.digits[targetPlaceIdx];
+
+      if (chip.digit === expectedDigit) {
+        sound.click();
+        session.placedDigits[targetPlaceIdx] = chip.digit;
+        const chipEl = document.querySelector(`.draggable-chip[data-cidx="${session.selectedChipIndex}"]`);
+        if (chipEl) {
+          chipEl.classList.remove('selected-chip');
+          chipEl.classList.add('used-chip');
+        }
+        session.selectedChipIndex = null;
+
+        renderTowersBoard('dragTowersGrid', {
+          dropTargetMode: true,
+          placedDigits: session.placedDigits,
+          litPlace: targetPlaceIdx,
+          showValues: true
+        });
+
+        // التحقق من اكتمال جميع الأبراج الخمس
+        if (session.placedDigits.every(v => v !== null)) {
+          recordCorrectAnswer(`رائع! أعدت جميع أرقام العدد ${formatSpacedNumber(q.num)} إلى أبراجها الخمس الصحيحة.`);
+        }
+      } else {
+        recordWrongAttempt(`تأمل موقع الرقم ${toEasternDigits(chip.digit)} في العدد ${formatSpacedNumber(q.num)} قبل وضعه في برج ${PLACES[targetPlaceIdx].name}.`);
+      }
+    }
+
+    function handlePlaceValueAnswer(btn, chosenVal) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.currentIndex];
+      if (chosenVal === q.correctValue) {
+        btn.classList.add('correct');
+        recordCorrectAnswer(`أحسنت! الرقم ${toEasternDigits(q.targetDigit)} يقع في منزلة ${PLACES[q.targetPlace].name}، لذلك قيمته المنزلية ${toEasternDigits(q.correctValue)}.`, q.targetPlace);
+      } else {
+        btn.classList.add('wrong');
+        recordWrongAttempt(`انتبه إلى الفرق بين الرقم ومنزلته: الرقم ${toEasternDigits(q.targetDigit)} في منزلة ${PLACES[q.targetPlace].name}.`);
+      }
+    }
+
+    function handleSlotsExpandedSubmit() {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.currentIndex];
+      if (session.slotValues.some(v => v === null)) {
+        showFeedback('info', 'أكمل البطاقات', 'يرجى تعبئة جميع خانات الصورة الموسعة الخمس قبل التحقق.');
+        return;
+      }
+      const isCorrect = session.slotValues.every((v, idx) => v === q.expectedValues[idx]);
+      if (isCorrect) {
+        recordCorrectAnswer(`ممتاز! حللت العدد ${formatSpacedNumber(q.num)} إلى قيمه المنزلية الخمس بترتيب صحيح.`);
+      } else {
+        recordWrongAttempt(`راجع ترتيب القيم المنزلية من عشرات الآلاف على اليسار إلى الآحاد على اليمين.`);
+      }
+    }
+
+    function handleMcqExpandedAnswer(btn, chosenOpt) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.currentIndex];
+      if (chosenOpt === q.correctAnswer) {
+        btn.classList.add('correct');
+        recordCorrectAnswer(`رائع! الصورة الموسعة الصحيحة للعدد ${formatSpacedNumber(q.num)} هي: ${q.correctAnswer}.`);
+      } else {
+        btn.classList.add('wrong');
+        recordWrongAttempt('تأكد من أن كل رقم في العدد كُتب بقيمته المنزلية الكاملة مع أصفاره.');
+      }
+    }
+
+    function handleNumpadExpandedSubmit(rawText) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.currentIndex];
+      const res = validateExpandedEquation(rawText, q.digits);
+      if (res.valid) {
+        const niceEq = [4, 3, 2, 1, 0].map(i => toEasternDigits(q.digits[i] * PLACES[i].factor)).join(' + ');
+        recordCorrectAnswer(`أحسنت! الصورة الموسعة للعدد ${formatSpacedNumber(q.num)} هي: ${niceEq}.`);
+      } else {
+        recordWrongAttempt(`${res.reason} تذكّر: كل رقم يُكتب بقيمته المنزلية.`);
+      }
+    }
+
+    function handleComposeNumpadSubmit(rawText) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.currentIndex];
+      const cleaned = Number(toWesternDigits(rawText).replace(/\s+/g, ''));
+      if (cleaned === q.num) {
+        recordCorrectAnswer(`عمل هندسي رائع! كوّنت العدد ${formatSpacedNumber(q.num)} بنجاح من قيمه المنزلية.`);
+      } else {
+        recordWrongAttempt('تأمل كل قيمة منزلية وضع رقمها في البرج المناسب، ولا تنسَ وضع ٠ في المنزلة غير المذكورة.');
+      }
+    }
+
+    // تسجيل الإجابة الصحيحة وحساب النقاط والتكيّف
+    function recordCorrectAnswer(explanation, litPlace = -1) {
+      session.answeredCurrent = true;
+      sound.correct();
+
+      const q = session.questions[session.currentIndex];
+      if (!session.skillStats[q.skillKey]) {
+        session.skillStats[q.skillKey] = { total: 0, firstTry: 0 };
+      }
+      session.skillStats[q.skillKey].total++;
+
+      let earned = 10;
+      if (session.attemptsOnCurrent === 0 && !session.usedHintOnCurrent) {
+        earned = 10;
+        session.firstTryCorrect++;
+        session.skillStats[q.skillKey].firstTry++;
+        session.streak++;
+        session.wrongStreak = 0;
+
+        // مكافأة 3 إجابات متتالية + رفع الصعوبة تدريجياً
+        if (session.streak > 0 && session.streak % 3 === 0) {
+          earned += 5;
+          explanation += ' 🔥 مكافأة التتابع: +٥ نقاط إضافية!';
+          if (session.adaptiveDifficulty === 'easy') session.adaptiveDifficulty = 'medium';
+          else if (session.adaptiveDifficulty === 'medium') session.adaptiveDifficulty = 'hard';
+        }
+      } else if (session.usedHintOnCurrent) {
+        earned = 5;
+        session.assistedCorrect++;
+        session.streak = 0;
+      } else {
+        earned = 7;
+        session.assistedCorrect++;
+        session.streak = 0;
+      }
+
+      session.score += earned;
+      if (session.twoTeams) {
+        session.teamScores[session.activeTeam] += earned;
+        updateTeamsUI();
+      }
+
+      document.getElementById('hudScore').textContent = toEasternDigits(session.score);
+      document.getElementById('hudStreak').textContent = toEasternDigits(session.streak);
+
+      // إضاءة البرج عند الإجابة الصحيحة
+      if (litPlace >= 0) {
+        const towersCont = document.getElementById('playTowersContainer');
+        towersCont.style.display = 'block';
+        renderTowersBoard('playTowersGrid', { digits: q.digits, litPlace, showValues: true });
+      }
+
+      showFeedback('success', `إجابة صحيحة! (+${toEasternDigits(earned)} نقاط)`, explanation);
+      document.getElementById('nextBtnWrap').style.display = 'block';
+    }
+
+    // تسجيل المحاولة الخاطئة وتقديم الدعم التربوي التكيفي
+    function recordWrongAttempt(guidance) {
+      sound.wrong();
+      session.attemptsOnCurrent++;
+      session.streak = 0;
+      session.wrongStreak++;
+      document.getElementById('hudStreak').textContent = '٠';
+
+      const q = session.questions[session.currentIndex];
+
+      // عند تكرار الخطأ مرتين، نعرض لوحة المنازل ونشرح الحل خطوة بخطوة
+      if (session.attemptsOnCurrent >= 2 || session.wrongStreak >= 2) {
+        if (session.adaptiveDifficulty === 'hard') session.adaptiveDifficulty = 'medium';
+        else if (session.adaptiveDifficulty === 'medium') session.adaptiveDifficulty = 'easy';
+
+        const towersCont = document.getElementById('playTowersContainer');
+        if (q.type !== 'drag_towers') {
+          towersCont.style.display = 'block';
+          renderTowersBoard('playTowersGrid', {
+            digits: q.type === 'compose_numpad' ? [0, 0, 0, 0, 0] : q.digits,
+            selectedPlace: q.targetPlace !== undefined ? q.targetPlace : -1,
+            showValues: true
+          });
+        }
+        showFeedback('error', 'لنتأمل الحل معاً خطوة بخطوة:', `${guidance} (تلميح بصري: انظر إلى لوحة المنازل المضيئة في الأسفل).`);
+      } else {
+        showFeedback('error', 'حاول مرة أخرى يا بطل!', guidance);
+      }
+    }
+
+    function showFeedback(type, title, text) {
+      const box = document.getElementById('feedbackBox');
+      const icon = document.getElementById('feedbackIcon');
+      box.className = `feedback-box show fb-${type}`;
+      icon.textContent = type === 'success' ? '🌟' : (type === 'error' ? '🧭' : '💡');
+      document.getElementById('feedbackTitle').textContent = title;
+      document.getElementById('feedbackText').innerHTML = text;
+    }
+
+    // ١٥. إنهاء المرحلة، حساب الإتقان والنجوم، وعرض التقرير الختامي
+    function finishLevel() {
+      if (session.timerInterval) {
+        clearInterval(session.timerInterval);
+        session.timerInterval = null;
+      }
+
+      const totalQ = session.questions.length;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+      const mastery = Math.round((session.firstTryCorrect / totalQ) * 100);
+
+      let stars = 0;
+      if (mastery >= 90) stars = 3;
+      else if (mastery >= 80) stars = 2;
+      else if (mastery >= 60) stars = 1;
+
+      const keyEarned = mastery >= 80;
+      const meta = LEVELS_META.find(l => l.id === session.levelId) || LEVELS_META[0];
+
+      if (keyEarned) {
+        sound.levelWin();
+        appState.keysUnlocked[session.levelId - 1] = true;
+      }
+
+      const prev = appState.levelStats[session.levelId] || { stars: 0, mastery: 0, bestScore: 0 };
+      appState.levelStats[session.levelId] = {
+        stars: Math.max(prev.stars, stars),
+        mastery: Math.max(prev.mastery, mastery),
+        bestScore: Math.max(prev.bestScore, session.score)
+      };
+
+      // حفظ في سجل الجولات
+      appState.historyLog.push({
+        date: new Date().toLocaleDateString('ar-EG'),
+        student: appState.studentName || 'طالب',
+        level: meta.shortTitle,
+        totalQ,
+        firstTry: session.firstTryCorrect,
+        assisted: session.assistedCorrect,
+        mastery,
+        score: session.score,
+        stars
+      });
+      saveState();
+      updateHomeUI();
+
+      renderReportScreen(meta, totalQ, mastery, stars, keyEarned, elapsedSec);
+      showScreen('screen-report');
+    }
+
+    function renderReportScreen(meta, totalQ, mastery, stars, keyEarned, elapsedSec) {
+      const student = appState.studentName ? `المهندس الصغير: ${appState.studentName}` : 'مهندس الأعداد الصغير';
+      document.getElementById('reportMedal').textContent = keyEarned ? '🔑🏆' : (stars >= 1 ? '⭐' : '🧭');
+
+      if (session.levelId === 6 && keyEarned) {
+        document.getElementById('reportHeadline').textContent = 'أحسنت! لقد أنقذت مدينة الأعداد وأصبحت مهندس الأعداد الذكي';
+      } else if (keyEarned) {
+        document.getElementById('reportHeadline').textContent = `مبارك! حصلت على ${meta.keyName}`;
+      } else {
+        document.getElementById('reportHeadline').textContent = 'تقرير الأداء والتدريب العلاجي';
+      }
+
+      document.getElementById('reportSubhead').textContent = `${student} • ${meta.title} • النجوم: ${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}`;
+
+      const wrongTotal = Math.max(0, totalQ - session.firstTryCorrect - session.assistedCorrect);
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      const timeStr = `${toEasternDigits(mins)} د و ${toEasternDigits(secs)} ث`;
+
+      document.getElementById('reportStatsGrid').innerHTML = `
+        <div class="glass-card" style="padding:12px; text-align:center;">
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">عدد الأسئلة</div>
+          <div class="num-ltr" style="font-size:1.5rem; font-weight:900;">${toEasternDigits(totalQ)}</div>
+        </div>
+        <div class="glass-card" style="padding:12px; text-align:center; background:#ecfdf5;">
+          <div style="font-size:0.88rem; color:#065f46; font-weight:700;">صحيحة من أول محاولة</div>
+          <div class="num-ltr" style="font-size:1.5rem; font-weight:900; color:#059669;">${toEasternDigits(session.firstTryCorrect)}</div>
+        </div>
+        <div class="glass-card" style="padding:12px; text-align:center; background:#fffbeb;">
+          <div style="font-size:0.88rem; color:#92400e; font-weight:700;">صحيحة بعد المساعدة</div>
+          <div class="num-ltr" style="font-size:1.5rem; font-weight:900; color:#d97706;">${toEasternDigits(session.assistedCorrect)}</div>
+        </div>
+        <div class="glass-card" style="padding:12px; text-align:center;">
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">غير مكتملة</div>
+          <div class="num-ltr" style="font-size:1.5rem; font-weight:900; color:#e11d48;">${toEasternDigits(wrongTotal)}</div>
+        </div>
+        <div class="glass-card" style="padding:12px; text-align:center; background:#eff6ff;">
+          <div style="font-size:0.88rem; color:#1e40af; font-weight:700;">نسبة الإتقان</div>
+          <div class="num-ltr" style="font-size:1.5rem; font-weight:900; color:#2563eb;">${toEasternDigits(mastery)}٪</div>
+        </div>
+        <div class="glass-card" style="padding:12px; text-align:center;">
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">مجموع النقاط / الزمن</div>
+          <div style="font-size:1.25rem; font-weight:900;"><span class="num-ltr">${toEasternDigits(session.score)}</span> • ${timeStr}</div>
+        </div>
+      `;
+
+      // أشرطة المهارات
+      const skillNames = {
+        identify_place: 'تحديد منزلة الرقم',
+        place_value: 'تحديد القيمة المنزلية',
+        expanded_form: 'كتابة العدد بالصورة الموسعة',
+        compose_number: 'تركيب العدد من قيمه المنزلية',
+        detect_error: 'اكتشاف الأخطاء وتصويبها',
+        final_challenge: 'المواقف الحياتية والتطبيق الشامل'
+      };
+
+      let weakSkillKey = null;
+      let lowestPct = 101;
+      const barsHtml = Object.entries(session.skillStats).map(([k, st]) => {
+        const pct = Math.round((st.firstTry / Math.max(1, st.total)) * 100);
+        if (pct < lowestPct) {
+          lowestPct = pct;
+          weakSkillKey = k;
+        }
+        return `
+          <div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.95rem; margin-bottom:4px;">
+              <span>${skillNames[k] || k}</span>
+              <span class="num-ltr">${toEasternDigits(pct)}٪</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%; background:${pct >= 80 ? '#10b981' : (pct >= 60 ? '#f59e0b' : '#f43f5e')};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('reportSkillsBars').innerHTML = barsHtml;
+
+      // توصيات علاجية آلية
+      const recEl = document.getElementById('reportRecommendations');
+      if (mastery >= 90) {
+        recEl.textContent = 'أداء استثنائي! أنت تتقن التمييز بين الرقم ومنزلته وقيمته المنزلية، وكتابة الأعداد بالصورة الموسعة وبالرموز بثقة عالية.';
+      } else if (mastery >= 60) {
+        recEl.textContent = `أداء جيد جداً! نوصي بتدريب إضافي في مهارة «${skillNames[weakSkillKey] || meta.skillName}» وخاصة عند وجود أصفار أو أرقام متكررة داخل العدد.`;
+      } else {
+        recEl.textContent = `لا بأس يا بطل، التعلم رحلة ممتعة! زر «مختبر الأعداد» أولاً لتتأمل كيف تتغير القيمة المنزلية لكل برج، ثم أعد المحاولة.`;
+      }
+
+      // زر الشهادة يظهر عند اجتياز التحدي النهائي أو جمع المفاتيح الخمس
+      const certBtn = document.getElementById('btnViewCertificate');
+      const allFiveKeys = appState.keysUnlocked.slice(0, 5).every(Boolean);
+      if ((session.levelId === 6 && mastery >= 80) || allFiveKeys) {
+        certBtn.style.display = 'inline-flex';
+        certBtn.onclick = () => {
+          document.getElementById('certStudentName').textContent = appState.studentName || 'مهندس الأعداد الصغير';
+          document.getElementById('certMastery').textContent = `${toEasternDigits(mastery)}٪`;
+          document.getElementById('certStars').textContent = `${toEasternDigits(Math.max(1, stars))} / ٣`;
+          document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-EG');
+          showScreen('screen-certificate');
+        };
+      } else {
+        certBtn.style.display = 'none';
+      }
+
+      // زر المرحلة التالية
+      const nextLvlBtn = document.getElementById('btnReportNextLevel');
+      if (session.levelId < 6) {
+        nextLvlBtn.style.display = 'inline-flex';
+        nextLvlBtn.onclick = () => startLevel(session.levelId + 1);
+      } else {
+        nextLvlBtn.style.display = 'none';
+      }
+
+      document.getElementById('btnReportRetryWeak').onclick = () => {
+        startLevel(session.levelId, { difficulty: 'easy', customSkill: weakSkillKey || 'all' });
+      };
+    }
+
+    // ١٦. النوافذ المنبثقة (القصة، طريقة اللعب، إنجازاتي، لوحة المعلم)
+    function openModal(htmlContent) {
+      document.getElementById('modalContent').innerHTML = htmlContent;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    function showStoryModal() {
+      openModal(`
+        <div style="text-align:center;">
+          <div style="font-size:3rem; margin-bottom:6px;">🏙️🤖⚡</div>
+          <h2 style="font-size:1.55rem; font-weight:900; color:#1e3a8a; margin-bottom:10px;">قصة مدينة الأعداد الذكية</h2>
+          <p style="font-size:1.08rem; font-weight:700; color:#334155; line-height:1.8; margin-bottom:16px;">
+            في مدينة مستقبلية جميلة تُسمّى <strong>«مدينة الأعداد الذكية»</strong>، ترتفع خمسة أبراج تمثّل منازل الأعداد: <strong>الآحاد، العشرات، المئات، آحاد الآلاف، وعشرات الآلاف</strong>.<br>
+            حدث عطل رقمي مفاجئ فتبعثرت الأرقام وتوقف برج الطاقة المركزي!<br>
+            مهمتك يا <strong>مهندس الأعداد الصغير</strong> أن تجمع <strong>المفاتيح الذهبية الخمسة</strong> لإعادة تشغيل المدينة.
+          </p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" id="btnStoryStartNow">🚀 هيا نبدأ المغامرة!</button>
+            <button class="btn btn-soft" onclick="closeModal()">تخطي</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('btnStoryStartNow').addEventListener('click', () => {
+        appState.storySeen = true;
+        saveState();
+        closeModal();
+        startLevel(1);
+      });
+    }
+
+    function showHowToPlayModal() {
+      openModal(`
+        <div>
+          <h2 style="font-size:1.45rem; font-weight:900; color:#1e3a8a; margin-bottom:10px;">📖 طريقة اللعب وقواعد المنازل الخمس</h2>
+          <ul style="padding-right:20px; display:flex; flex-direction:column; gap:8px; font-weight:700; color:#334155; margin-bottom:16px;">
+            <li>تُرتب المنازل من اليمين إلى اليسار: <strong>آحاد، عشرات، مئات</strong> (مجموعة الواحدات)، ثم <strong>آحاد الآلاف، عشرات الآلاف</strong> (مجموعة الآلاف).</li>
+            <li>قيمة الرقم تتغير حسب البرج الذي يسكن فيه، أما الرقم <span class="num-ltr">٠</span> فقيمته المنزلية تساوي <span class="num-ltr">٠</span> دائماً.</li>
+            <li>الإجابة الصحيحة من المحاولة الأولى تمنحك <span class="num-ltr">١٠</span> نقاط، وجمع <span class="num-ltr">٨٠٪</span> فأكثر يفتح لك المفتاح الذهبي للمرحلة.</li>
+            <li>يمكنك استخدام الفأرة أو اللمس على السبورة الذكية أو لوحة المفاتيح لإدخال الإجابات.</li>
+          </ul>
+          <div style="text-align:center;">
+            <button class="btn btn-primary" onclick="closeModal()">فهمت، لننطلق!</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function showAchievementsModal() {
+      const badgesHtml = LEVELS_META.map((lvl, idx) => {
+        const unlocked = appState.keysUnlocked[idx];
+        const st = appState.levelStats[lvl.id];
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:14px; border:2px solid ${unlocked ? '#eab308' : '#e2e8f0'}; background:${unlocked ? '#fefce8' : '#f8fafc'};">
+            <div>
+              <div style="font-weight:900; color:#1e3a8a;">${unlocked ? lvl.badge : '🔒 وسام مقفل'}</div>
+              <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">${lvl.shortTitle} • أعلى إتقان: <span class="num-ltr">${toEasternDigits(st ? st.mastery : 0)}٪</span></div>
+            </div>
+            <div style="font-size:1.25rem;">${unlocked ? '🔑' : '⬜'}</div>
+          </div>
+        `;
+      }).join('');
+
+      openModal(`
+        <div>
+          <h2 style="font-size:1.45rem; font-weight:900; color:#1e3a8a; margin-bottom:12px;">🏆 إنجازات والمفاتيح الذهبية</h2>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">${badgesHtml}</div>
+          <div style="text-align:center;">
+            <button class="btn btn-primary" onclick="closeModal()">إغلاق</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function showTeacherPanelModal() {
+      const cfg = appState.teacherConfig;
+      openModal(`
+        <div>
+          <h2 style="font-size:1.45rem; font-weight:900; color:#1e3a8a; margin-bottom:12px;">⚙️ لوحة تحكم المعلم</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+            <div>
+              <label style="font-weight:800; display:block; margin-bottom:4px;">المرحلة التعليمية:</label>
+              <select id="tcLevel" style="width:100%; padding:8px; border-radius:10px; border:2px solid #cbd5e1; font-weight:700;">
+                ${LEVELS_META.map(l => `<option value="${l.id}" ${cfg.defaultLevel === l.id ? 'selected' : ''}>${l.shortTitle}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label style="font-weight:800; display:block; margin-bottom:4px;">المهارة المستهدفة:</label>
+              <select id="tcSkill" style="width:100%; padding:8px; border-radius:10px; border:2px solid #cbd5e1; font-weight:700;">
+                <option value="all" ${cfg.selectedSkill === 'all' ? 'selected' : ''}>جميع مهارات المرحلة</option>
+                <option value="identify_place" ${cfg.selectedSkill === 'identify_place' ? 'selected' : ''}>تحديد منزلة الرقم</option>
+                <option value="place_value" ${cfg.selectedSkill === 'place_value' ? 'selected' : ''}>تحديد القيمة المنزلية</option>
+                <option value="expanded_form" ${cfg.selectedSkill === 'expanded_form' ? 'selected' : ''}>كتابة العدد بالصورة الموسعة</option>
+                <option value="compose_number" ${cfg.selectedSkill === 'compose_number' ? 'selected' : ''}>تركيب العدد بالرموز</option>
+                <option value="detect_error" ${cfg.selectedSkill === 'detect_error' ? 'selected' : ''}>اكتشاف الأخطاء وتصويبها</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-weight:800; display:block; margin-bottom:4px;">عدد الأسئلة:</label>
+              <select id="tcQCount" style="width:100%; padding:8px; border-radius:10px; border:2px solid #cbd5e1; font-weight:700;">
+                <option value="5" ${cfg.questionsCount === 5 ? 'selected' : ''}>٥ أسئلة</option>
+                <option value="8" ${cfg.questionsCount === 8 ? 'selected' : ''}>٨ أسئلة</option>
+                <option value="10" ${cfg.questionsCount === 10 ? 'selected' : ''}>١٠ أسئلة</option>
+                <option value="12" ${cfg.questionsCount === 12 ? 'selected' : ''}>١٢ سؤالاً</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-weight:800; display:block; margin-bottom:4px;">درجة الصعوبة:</label>
+              <select id="tcDiff" style="width:100%; padding:8px; border-radius:10px; border:2px solid #cbd5e1; font-weight:700;">
+                <option value="easy" ${cfg.difficulty === 'easy' ? 'selected' : ''}>سهل</option>
+                <option value="medium" ${cfg.difficulty === 'medium' ? 'selected' : ''}>متوسط</option>
+                <option value="hard" ${cfg.difficulty === 'hard' ? 'selected' : ''}>متقدم</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-weight:800; display:block; margin-bottom:4px;">مدة اللعب:</label>
+              <select id="tcTimer" style="width:100%; padding:8px; border-radius:10px; border:2px solid #cbd5e1; font-weight:700;">
+                <option value="0" ${cfg.timerMinutes === 0 ? 'selected' : ''}>دون وقت محدد</option>
+                <option value="5" ${cfg.timerMinutes === 5 ? 'selected' : ''}>٥ دقائق</option>
+                <option value="10" ${cfg.timerMinutes === 10 ? 'selected' : ''}>١٠ دقائق</option>
+                <option value="15" ${cfg.timerMinutes === 15 ? 'selected' : ''}>١٥ دقيقة</option>
+                <option value="20" ${cfg.timerMinutes === 20 ? 'selected' : ''}>٢٠ دقيقة</option>
+              </select>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:center; gap:6px; font-weight:800;">
+              <label><input type="checkbox" id="tcHints" ${cfg.hintsEnabled ? 'checked' : ''}> تفعيل التلميحات</label>
+              <label><input type="checkbox" id="tcTeams" ${cfg.twoTeams ? 'checked' : ''}> تشغيل نمط الفريقين (السبورة الذكية)</label>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;">
+            <button class="btn btn-primary" id="btnTcApplyAndStart">▶️ حفظ وبدء الجلسة</button>
+            <button class="btn btn-success" id="btnTcExportCsv">📥 تصدير النتائج CSV</button>
+            <button class="btn btn-soft" id="btnTcResetData" style="color:#be123c;">🗑️ إعادة ضبط النتائج</button>
+            <button class="btn btn-soft" onclick="closeModal()">إغلاق</button>
+          </div>
+          <div id="tcNotice" style="text-align:center; font-weight:800; color:#059669; font-size:0.92rem;"></div>
+        </div>
+      `);
+
+      document.getElementById('btnTcApplyAndStart').addEventListener('click', () => {
+        appState.teacherConfig = {
+          defaultLevel: Number(document.getElementById('tcLevel').value),
+          selectedSkill: document.getElementById('tcSkill').value,
+          questionsCount: Number(document.getElementById('tcQCount').value),
+          difficulty: document.getElementById('tcDiff').value,
+          timerMinutes: Number(document.getElementById('tcTimer').value),
+          hintsEnabled: document.getElementById('tcHints').checked,
+          twoTeams: document.getElementById('tcTeams').checked
+        };
+        saveState();
+        closeModal();
+        startLevel(appState.teacherConfig.defaultLevel, {
+          difficulty: appState.teacherConfig.difficulty,
+          questionsCount: appState.teacherConfig.questionsCount,
+          twoTeams: appState.teacherConfig.twoTeams,
+          customSkill: appState.teacherConfig.selectedSkill
+        });
+      });
+
+      document.getElementById('btnTcExportCsv').addEventListener('click', exportResultsCSV);
+
+      document.getElementById('btnTcResetData').addEventListener('click', () => {
+        appState.keysUnlocked = [false, false, false, false, false, false];
+        appState.levelStats = {};
+        appState.historyLog = [];
+        saveState();
+        updateHomeUI();
+        document.getElementById('tcNotice').textContent = '✅ تم مسح جميع النتائج المحفوظة وإعادة ضبط التقدم بنجاح.';
+      });
+    }
+
+    function exportResultsCSV() {
+      const headers = ['التاريخ', 'اسم الطالب', 'المرحلة', 'عدد الأسئلة', 'صحيحة من أول محاولة', 'صحيحة بمساعدة', 'نسبة الإتقان %', 'النقاط', 'النجوم'];
+      const rows = appState.historyLog.map(r => [r.date, r.student, r.level, r.totalQ, r.firstTry, r.assisted, r.mastery, r.score, r.stars]);
+      const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'تقرير_مدينة_الأعداد_الذكية.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ١٧. ربط جميع أزرار التحكم والتنقل عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      sound.enabled = appState.soundEnabled;
+      document.getElementById('btnSoundToggle').textContent = sound.enabled ? '🔊' : '🔇';
+      if (appState.reduceMotion) document.body.classList.add('reduce-motion');
+
+      updateHomeUI();
+      initLab();
+
+      // حفظ اسم الطالب تلقائياً
+      document.getElementById('studentNameInput').addEventListener('input', e => {
+        appState.studentName = e.target.value.trim();
+        saveState();
+      });
+
+      // أزرار الشريط العلوي
+      document.getElementById('btnHome').addEventListener('click', () => {
+        sound.click();
+        if (session && session.timerInterval) clearInterval(session.timerInterval);
+        updateHomeUI();
+        showScreen('screen-home');
+      });
+
+      document.getElementById('btnLabQuick').addEventListener('click', () => {
+        sound.click();
+        showScreen('screen-lab');
+      });
+
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        appState.soundEnabled = sound.enabled;
+        saveState();
+        document.getElementById('btnSoundToggle').textContent = sound.enabled ? '🔊' : '🔇';
+        sound.setCaption(sound.enabled ? '🔊 تم تفعيل المؤثرات الصوتية.' : '🔇 تم كتم الصوت (البدائل النصية مفعّلة).');
+      });
+
+      document.getElementById('btnMotionToggle').addEventListener('click', () => {
+        appState.reduceMotion = !appState.reduceMotion;
+        saveState();
+        document.body.classList.toggle('reduce-motion', appState.reduceMotion);
+      });
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      document.getElementById('btnTeacherPanel').addEventListener('click', () => {
+        sound.click();
+        showTeacherPanelModal();
+      });
+
+      // أزرار الشاشة الرئيسية
+      document.getElementById('btnStartAdventure').addEventListener('click', () => {
+        sound.click();
+        if (!appState.storySeen) {
+          showStoryModal();
+        } else {
+          // الانتقال لأول مستوى غير مكتمل أو المستوى الأول
+          const nextUnfinished = appState.keysUnlocked.findIndex(k => !k);
+          startLevel(nextUnfinished === -1 ? 6 : nextUnfinished + 1);
+        }
+      });
+
+      document.getElementById('btnGoLab').addEventListener('click', () => {
+        sound.click();
+        showScreen('screen-lab');
+      });
+
+      document.getElementById('btnGoLevels').addEventListener('click', () => {
+        sound.click();
+        renderLevelsScreen();
+        showScreen('screen-levels');
+      });
+
+      document.getElementById('btnClassMode').addEventListener('click', () => {
+        sound.click();
+        startLevel(1, { twoTeams: true, questionsCount: 8 });
+      });
+
+      document.getElementById('btnHowToPlay').addEventListener('click', () => {
+        sound.click();
+        showHowToPlayModal();
+      });
+
+      document.getElementById('btnAchievements').addEventListener('click', () => {
+        sound.click();
+        showAchievementsModal();
+      });
+
+      // أزرار أثناء اللعب
+      document.getElementById('btnHint').addEventListener('click', () => {
+        if (!session || session.answeredCurrent) return;
+        sound.click();
+        session.usedHintOnCurrent = true;
+        const q = session.questions[session.currentIndex];
+        const towersCont = document.getElementById('playTowersContainer');
+        if (q.type !== 'drag_towers') {
+          towersCont.style.display = 'block';
+          renderTowersBoard('playTowersGrid', {
+            digits: q.type === 'compose_numpad' ? [0, 0, 0, 0, 0] : q.digits,
+            selectedPlace: q.targetPlace !== undefined ? q.targetPlace : -1,
+            showValues: true
+          });
+        }
+        showFeedback('info', 'تلميح المهندس الذكي:', q.hint);
+      });
+
+      document.getElementById('btnNextQuestion').addEventListener('click', () => {
+        sound.click();
+        if (session.twoTeams) {
+          session.activeTeam = (session.activeTeam + 1) % 2;
+          updateTeamsUI();
+        }
+        session.currentIndex++;
+        if (session.currentIndex < session.questions.length) {
+          renderCurrentQuestion();
+        } else {
+          finishLevel();
+        }
+      });
+
+      document.getElementById('btnExitLevel').addEventListener('click', () => {
+        sound.click();
+        if (session && session.timerInterval) clearInterval(session.timerInterval);
+        renderLevelsScreen();
+        showScreen('screen-levels');
+      });
+
+      document.getElementById('btnPauseTimer').addEventListener('click', e => {
+        if (!session) return;
+        session.timerPaused = !session.timerPaused;
+        e.target.textContent = session.timerPaused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
+      });
+
+      document.getElementById('btnReportHome').addEventListener('click', () => {
+        sound.click();
+        showScreen('screen-home');
+      });
+
+      document.getElementById('btnCertBack').addEventListener('click', () => {
+        sound.click();
+        showScreen('screen-report');
+      });
+    });
+  </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

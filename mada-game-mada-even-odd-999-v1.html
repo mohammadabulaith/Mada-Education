@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الأعداد الزوجية والفردية ضمن ٩٩٩ - الصف الثاني الأساسي</title>
+    <!-- استدعاء خطوط عربية واضحة ومناسبة للأطفال -->
+
+
+
+<!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+<!-- مكتبة Tone.js لتوليد أصوات التصفيق والموسيقى التشجيعية بدون روابط خارجية -->
+<style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 50%, #fdf2f8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* حركة البالونات المتطايرة */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) scale(0.8) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.15) rotate(18deg);
+                opacity: 0.9;
+            }
+        }
+
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: floatUp 3.6s ease-in forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.06); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* أزرار ثلاثية الأبعاد جذابة للأطفال */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+        }
+
+        /* تنسيق المعادلة من اليمين إلى اليسار */
+        .math-equation {
+            direction: rtl;
+            unicode-bidi: isolate;
+        }
+    </style>
+
+<style>
+
+/* ===== بديل محلي مضمّن (أوفلاين) ===== */
+*,*::before,*::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent}
+button{cursor:pointer;padding:0}
+button:disabled{cursor:default}
+img,svg,canvas,video{max-width:100%}
+img,svg{display:block;vertical-align:middle}
+table{border-collapse:collapse}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+html,body{overflow-x:hidden;max-width:100%}
+button{min-height:44px}
+input{min-height:48px;user-select:text;-webkit-user-select:text}
+.fa-solid,.fa-regular,.fa-brands{font-style:normal;display:inline-block;line-height:1;font-family:inherit}
+.fa-arrow-left::before{content:"\2190"}.fa-arrow-right::before{content:"\2192"}
+.fa-arrows-spin::before{content:"\1F504"}.fa-rotate-right::before{content:"\1F504"}
+.fa-calculator::before{content:"\1F9EE"}.fa-certificate::before{content:"\1F396\FE0F"}
+.fa-chalkboard-user::before{content:"\1F468\200D\1F3EB"}.fa-check::before{content:"\2713"}
+.fa-circle::before{content:"\25CB"}.fa-circle-check::before{content:"\2705"}
+.fa-circle-info::before{content:"\2139\FE0F"}.fa-circle-xmark::before{content:"\274C"}
+.fa-clipboard-check::before{content:"\1F4CB"}.fa-clock::before{content:"\1F550"}
+.fa-creative-commons::before{content:"\00A9";font-weight:900}
+.fa-hourglass-end::before{content:"\231B"}.fa-key::before{content:"\1F511"}
+.fa-layer-group::before{content:"\1F5C2\FE0F"}.fa-leaf::before{content:"\1F343"}
+.fa-lightbulb::before{content:"\1F4A1"}.fa-play::before{content:"\25B6"}
+.fa-star::before{content:"\2605"}.fa-trophy::before{content:"\1F3C6"}
+.fa-users::before{content:"\1F465"}.fa-volume-high::before{content:"\1F50A"}
+.fa-volume-xmark::before{content:"\1F507"}.fa-xmark::before{content:"\2715"}
+.fa-award::before{content:"\1F3C5"}
+@keyframes mada-bounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+@keyframes mada-pulse{50%{opacity:.5}}
+@keyframes mada-fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:480px){
+  .wheel-container{width:min(320px,100%)!important;height:auto!important;aspect-ratio:1/1}
+  table{font-size:11px}
+  .stats-bar{padding:10px 8px;gap:6px}
+  .stat-box{font-size:.95rem;white-space:nowrap}
+}
+
+.backdrop-blur-md{backdrop-filter:blur(12px)}
+.backdrop-blur-sm{backdrop-filter:blur(4px)}
+.bg-amber-100{background-color:#fef3c7}
+.bg-amber-400{background-color:#fbbf24}
+.bg-amber-50{background-color:#fffbeb}
+.bg-amber-500{background-color:#f59e0b}
+.bg-emerald-50{background-color:#ecfdf5}
+.bg-emerald-500{background-color:#10b981}
+.bg-emerald-600{background-color:#059669}
+.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--g-from,transparent),var(--g-via,var(--g-from,transparent)),var(--g-to,transparent))}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--g-from,transparent),var(--g-via,var(--g-from,transparent)),var(--g-to,transparent))}
+.bg-gradient-to-l{background-image:linear-gradient(to left,var(--g-from,transparent),var(--g-via,var(--g-from,transparent)),var(--g-to,transparent))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--g-from,transparent),var(--g-via,var(--g-from,transparent)),var(--g-to,transparent))}
+.bg-indigo-100{background-color:#e0e7ff}
+.bg-indigo-50\/80{background-color:rgba(238,242,255,0.8)}
+.bg-indigo-600{background-color:#4f46e5}
+.bg-indigo-900\/70{background-color:rgba(49,46,129,0.7)}
+.bg-purple-600{background-color:#9333ea}
+.bg-rose-100{background-color:#ffe4e6}
+.bg-rose-50{background-color:#fff1f2}
+.bg-sky-600{background-color:#0284c7}
+.bg-slate-200{background-color:#e2e8f0}
+.bg-slate-50{background-color:#f8fafc}
+.bg-slate-500{background-color:#64748b}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-900{background-color:#0f172a}
+.bg-white{background-color:#ffffff}
+.bg-white\/15{background-color:rgba(255,255,255,0.15)}
+.bg-white\/20{background-color:rgba(255,255,255,0.2)}
+.bg-white\/30{background-color:rgba(255,255,255,0.3)}
+.bg-white\/95{background-color:rgba(255,255,255,0.95)}
+.block{display:block}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-3{border-width:3px}
+.border-4{border-width:4px}
+.border-amber-300{border-color:#fcd34d}
+.border-amber-400{border-color:#fbbf24}
+.border-amber-500{border-color:#f59e0b}
+.border-amber-600{border-color:#d97706}
+.border-b-2{border-bottom-width:2px}
+.border-b-4{border-bottom-width:4px}
+.border-dashed{border-style:dashed}
+.border-emerald-400{border-color:#34d399}
+.border-emerald-700{border-color:#047857}
+.border-indigo-100{border-color:#e0e7ff}
+.border-indigo-200{border-color:#c7d2fe}
+.border-indigo-300{border-color:#a5b4fc}
+.border-indigo-400{border-color:#818cf8}
+.border-purple-400{border-color:#c084fc}
+.border-rose-400{border-color:#fb7185}
+.border-sky-400{border-color:#38bdf8}
+.border-slate-100{border-color:#f1f5f9}
+.border-slate-300{border-color:#cbd5e1}
+.border-slate-400{border-color:#94a3b8}
+.border-slate-700{border-color:#334155}
+.border-t-4{border-top-width:4px}
+.border-white\/25{border-color:rgba(255,255,255,0.25)}
+.decoration-2{text-decoration-thickness:2px}
+.drop-shadow-md{filter:drop-shadow(0 4px 3px rgba(0,0,0,.07))}
+.duration-300{transition-duration:300ms}
+.duration-500{transition-duration:500ms}
+.fill-current{fill:currentColor}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-grow{flex-grow:1}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.from-amber-400{--g-from:#fbbf24}
+.from-amber-50{--g-from:#fffbeb}
+.from-amber-50\/70{--g-from:rgba(255,251,235,0.7)}
+.from-emerald-400{--g-from:#34d399}
+.from-emerald-50{--g-from:#ecfdf5}
+.from-emerald-500{--g-from:#10b981}
+.from-indigo-700{--g-from:#4338ca}
+.from-purple-50{--g-from:#faf5ff}
+.from-sky-50{--g-from:#f0f9ff}
+.from-white{--g-from:#ffffff}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.group:hover .group-hover\:scale-110{--sc:1.1;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--sc)) rotate(var(--rot,0deg))}
+.h-1\.5{height:0.375rem}
+.h-12{height:3rem}
+.h-14{height:3.5rem}
+.h-16{height:4rem}
+.h-3{height:0.75rem}
+.h-3\.5{height:0.875rem}
+.h-6{height:1.5rem}
+.h-full{height:100%}
+.hidden{display:none}
+.hover\:-translate-y-1:hover{--ty:-0.25rem;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--sc,1)) rotate(var(--rot,0deg))}
+.hover\:bg-amber-300:hover{background-color:#fcd34d}
+.hover\:bg-emerald-700:hover{background-color:#047857}
+.hover\:bg-indigo-200:hover{background-color:#c7d2fe}
+.hover\:bg-white\/30:hover{background-color:rgba(255,255,255,0.3)}
+.hover\:from-amber-100:hover{--g-from:#fef3c7}
+.hover\:from-amber-500:hover{--g-from:#f59e0b}
+.hover\:from-emerald-100:hover{--g-from:#d1fae5}
+.hover\:from-indigo-100:hover{--g-from:#e0e7ff}
+.hover\:from-purple-100:hover{--g-from:#f3e8ff}
+.hover\:from-sky-100:hover{--g-from:#e0f2fe}
+.hover\:to-blue-200:hover{--g-to:#bfdbfe}
+.hover\:to-fuchsia-200:hover{--g-to:#f5d0fe}
+.hover\:to-indigo-200:hover{--g-to:#c7d2fe}
+.hover\:to-orange-200:hover{--g-to:#fed7aa}
+.hover\:to-orange-600:hover{--g-to:#ea580c}
+.hover\:to-teal-200:hover{--g-to:#99f6e4}
+.inline-block{display:inline-block}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.max-w-2xl{max-width:42rem}
+.max-w-4xl{max-width:56rem}
+.max-w-5xl{max-width:64rem}
+.max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.max-w-xl{max-width:36rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.mb-7{margin-bottom:1.75rem}
+.mb-8{margin-bottom:2rem}
+@media (min-width:768px){.md\:flex-row{flex-direction:row}}
+@media (min-width:768px){.md\:text-right{text-align:right}}
+.min-h-\[150px\]{min-height:150px}
+.min-h-screen{min-height:100vh}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.mt-4{margin-top:1rem}
+.mt-6{margin-top:1.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.opacity-85{opacity:0.85}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.p-0\.5{padding:0.125rem}
+.p-2{padding:0.5rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-4{padding-bottom:1rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-10{padding-left:2.5rem;padding-right:2.5rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2rem;padding-right:2rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-b-3xl{border-bottom-left-radius:1.5rem;border-bottom-right-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.scale-105{--sc:1.05;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--sc)) rotate(var(--rot,0deg))}
+.scale-110{--sc:1.1;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--sc)) rotate(var(--rot,0deg))}
+.shadow{box-shadow:0 1px 3px 0 var(--shc,rgba(0,0,0,.1)),0 1px 2px -1px var(--shc,rgba(0,0,0,.1))}
+.shadow-2xl{box-shadow:0 25px 50px -12px var(--shc,rgba(0,0,0,.25))}
+.shadow-lg{box-shadow:0 10px 15px -3px var(--shc,rgba(0,0,0,.1)),0 4px 6px -4px var(--shc,rgba(0,0,0,.1))}
+.shadow-md{box-shadow:0 4px 6px -1px var(--shc,rgba(0,0,0,.1)),0 2px 4px -2px var(--shc,rgba(0,0,0,.1))}
+.shadow-sm{box-shadow:0 1px 2px 0 var(--shc,rgba(0,0,0,.05))}
+.shadow-xl{box-shadow:0 20px 25px -5px var(--shc,rgba(0,0,0,.1)),0 8px 10px -6px var(--shc,rgba(0,0,0,.1))}
+.shadow-xs{box-shadow:0 1px 2px 0 var(--shc,rgba(0,0,0,.05))}
+.shrink-0{flex-shrink:0}
+@media (min-width:640px){.sm\:flex-row{flex-direction:row}}
+@media (min-width:640px){.sm\:gap-3{gap:0.75rem}}
+@media (min-width:640px){.sm\:gap-4{gap:1rem}}
+@media (min-width:640px){.sm\:gap-5{gap:1.25rem}}
+@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:640px){.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:640px){.sm\:h-14{height:3.5rem}}
+@media (min-width:640px){.sm\:h-16{height:4rem}}
+@media (min-width:640px){.sm\:h-20{height:5rem}}
+@media (min-width:640px){.sm\:inline{display:inline}}
+@media (min-width:640px){.sm\:p-10{padding:2.5rem}}
+@media (min-width:640px){.sm\:p-4{padding:1rem}}
+@media (min-width:640px){.sm\:p-5{padding:1.25rem}}
+@media (min-width:640px){.sm\:p-6{padding:1.5rem}}
+@media (min-width:640px){.sm\:p-8{padding:2rem}}
+@media (min-width:640px){.sm\:p-9{padding:2.25rem}}
+@media (min-width:640px){.sm\:px-4{padding-left:1rem;padding-right:1rem}}
+@media (min-width:640px){.sm\:px-8{padding-left:2rem;padding-right:2rem}}
+@media (min-width:640px){.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}
+@media (min-width:640px){.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}
+@media (min-width:640px){.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}}
+@media (min-width:640px){.sm\:text-5xl{font-size:3rem;line-height:1}}
+@media (min-width:640px){.sm\:text-7xl{font-size:4.5rem;line-height:1}}
+@media (min-width:640px){.sm\:text-base{font-size:1rem;line-height:1.5rem}}
+@media (min-width:640px){.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}
+@media (min-width:640px){.sm\:text-right{text-align:right}}
+@media (min-width:640px){.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}
+@media (min-width:640px){.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+@media (min-width:640px){.sm\:w-14{width:3.5rem}}
+@media (min-width:640px){.sm\:w-16{width:4rem}}
+@media (min-width:640px){.sm\:w-20{width:5rem}}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-6xl{font-size:3.75rem;line-height:1}
+.text-amber-200{color:#fde68a}
+.text-amber-300{color:#fcd34d}
+.text-amber-400{color:#fbbf24}
+.text-amber-600{color:#d97706}
+.text-amber-700{color:#b45309}
+.text-amber-800{color:#92400e}
+.text-amber-900{color:#78350f}
+.text-amber-950{color:#451a03}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-emerald-700{color:#047857}
+.text-emerald-800{color:#065f46}
+.text-emerald-900{color:#064e3b}
+.text-emerald-950{color:#022c22}
+.text-indigo-600{color:#4f46e5}
+.text-indigo-700{color:#4338ca}
+.text-indigo-900{color:#312e81}
+.text-indigo-950{color:#1e1b4b}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-purple-700{color:#7e22ce}
+.text-right{text-align:right}
+.text-rose-700{color:#be123c}
+.text-rose-800{color:#9f1239}
+.text-rose-900{color:#881337}
+.text-sky-700{color:#0369a1}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-500{color:#64748b}
+.text-slate-600{color:#475569}
+.text-slate-700{color:#334155}
+.text-slate-800{color:#1e293b}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.to-blue-100{--g-to:#dbeafe}
+.to-fuchsia-100{--g-to:#fae8ff}
+.to-indigo-50{--g-to:#eef2ff}
+.to-orange-100{--g-to:#ffedd5}
+.to-orange-500{--g-to:#f97316}
+.to-sky-600{--g-to:#0284c7}
+.to-teal-100{--g-to:#ccfbf1}
+.to-teal-500{--g-to:#14b8a6}
+.to-teal-600{--g-to:#0d9488}
+.to-white{--g-to:#ffffff}
+.tracking-wide{letter-spacing:.025em}
+.tracking-wider{letter-spacing:.05em}
+.transform{transform:translate(var(--tx,0),var(--ty,0)) scale(var(--sc,1)) rotate(var(--rot,0deg))}
+.transition{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.underline{text-decoration-line:underline}
+.via-blue-700{--g-via:#1d4ed8}
+.w-0\.5{width:0.125rem}
+.w-1{width:0.25rem}
+.w-12{width:3rem}
+.w-14{width:3.5rem}
+.w-16{width:4rem}
+.w-6{width:1.5rem}
+.w-full{width:100%}
+</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body class="flex flex-col justify-between min-h-screen text-slate-800">
+<!-- حاوية البالونات والنجوم الاحتفالية -->
+    <div id="celebration-container"></div>
+
+    <!-- الشريط العلوي: عنوان الدرس بخط كبير وواضح -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-sky-600 text-white shadow-xl border-b-4 border-amber-400 py-4 px-4 sm:px-8 rounded-b-3xl">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center md:text-right">
+                <div class="bg-amber-400 text-indigo-950 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-3xl font-black shadow-md shrink-0">
+                    🔢
+                </div>
+                <div>
+                    <span class="text-xs sm:text-sm font-bold bg-indigo-900/70 px-3 py-1 rounded-full text-amber-200 inline-block mb-1">
+                        مادة الرياضيات • الصف الثاني الأساسي
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-wide drop-shadow-md">
+                        الأَعْدَادُ الزَّوْجِيَّةُ وَالْفَرْدِيَّةُ ضِمْنَ ٩٩٩
+                    </h1>
+                </div>
+            </div>
+
+            <!-- لوحة النجوم والتحكم -->
+            <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+                <div class="flex items-center gap-1.5 text-amber-300 font-black text-xl sm:text-2xl" title="رصيد النجوم">
+                    <span>⭐</span>
+                    <span id="score-display">٠</span>
+                </div>
+                <div class="h-6 w-0.5 bg-white/30"></div>
+                <button id="sound-toggle" onclick="toggleSound()" class="bg-amber-400 hover:bg-amber-300 text-indigo-950 p-2 rounded-xl font-bold text-sm flex items-center gap-1 transition shadow" title="تشغيل أو إيقاف الصوت">
+                    <span id="sound-icon">🔊</span>
+                    <span class="hidden sm:inline">الصوت</span>
+                </button>
+                <button onclick="showHomeScreen()" class="bg-white/20 hover:bg-white/30 text-white p-2 rounded-xl font-bold text-sm transition" title="القائمة الرئيسية">
+                    🏠
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للعبة -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-4xl">
+
+            <!-- 1. شاشة البداية وملخص القاعدة الذهبية + اختيار المرحلة -->
+            <div id="start-screen" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-9 border-4 border-indigo-200 text-center animate-pop">
+                <div class="inline-block bg-amber-100 text-amber-900 font-extrabold px-5 py-1.5 rounded-full text-sm sm:text-base mb-4 border-2 border-amber-300">
+                    🌟 أَهْلاً بِكُمْ يَا أَبْطَالَ الصَّفِّ الثَّانِي الأَسَاسِيِّ! 🌟
+                </div>
+
+                <!-- بطاقتا القاعدة الأساسية من الصفحة الأولى في الكتاب -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7 text-right">
+                    <div class="bg-emerald-50 border-3 border-emerald-400 rounded-2xl p-4 shadow-xs">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-2xl">🟢</span>
+                            <h3 class="text-lg sm:text-xl font-black text-emerald-900">الْعَدَدُ الزَّوْجِيُّ:</h3>
+                        </div>
+                        <p class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed">
+                            كُلُّ عَدَدٍ يَكُونُ <span class="text-emerald-700 underline decoration-2">رَقْمُ آحَادِهِ</span>:
+                            <span class="block text-xl sm:text-2xl font-black text-emerald-800 mt-1 tracking-wider">٠ ، ٢ ، ٤ ، ٦ ، ٨</span>
+                        </p>
+                    </div>
+
+                    <div class="bg-rose-50 border-3 border-rose-400 rounded-2xl p-4 shadow-xs">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-2xl">🔴</span>
+                            <h3 class="text-lg sm:text-xl font-black text-rose-900">الْعَدَدُ الْفَرْدِيُّ:</h3>
+                        </div>
+                        <p class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed">
+                            كُلُّ عَدَدٍ يَكُونُ <span class="text-rose-700 underline decoration-2">رَقْمُ آحَادِهِ</span>:
+                            <span class="block text-xl sm:text-2xl font-black text-rose-800 mt-1 tracking-wider">١ ، ٣ ، ٥ ، ٧ ، ٩</span>
+                        </p>
+                    </div>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-5">
+                    اِخْتَرِ الْمَرْحَلَةَ التَّعْلِيمِيَّةَ لِتَبْدَأَ التَّحَدِّي:
+                </h2>
+
+                <!-- شبكة المراحل التعليمية الأربع المستوحاة من الكتاب -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right mb-7">
+                    <!-- المرحلة 1 -->
+                    <button onclick="startStage(0)" class="btn-3d group bg-gradient-to-br from-emerald-50 to-teal-100 hover:from-emerald-100 hover:to-teal-200 border-3 border-emerald-400 rounded-3xl p-4 sm:p-5 flex items-center gap-4 transition">
+                        <div class="bg-emerald-600 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-3xl font-black shadow-md group-hover:scale-110 transition shrink-0">
+                            ١
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-emerald-700">الْمُسْتَوَى الْأَوَّلُ (التَّمْيِيزُ)</div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800">زَوْجِيٌّ أَمْ فَرْدِيٌّ؟</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">تَمْيِيزُ الْأَعْدَادِ ضِمْنَ ٩٩٩ بِالنَّظَرِ إِلَى مَنْزِلَةِ الْآحَادِ</p>
+                        </div>
+                    </button>
+
+                    <!-- المرحلة 2 -->
+                    <button onclick="startStage(1)" class="btn-3d group bg-gradient-to-br from-sky-50 to-blue-100 hover:from-sky-100 hover:to-blue-200 border-3 border-sky-400 rounded-3xl p-4 sm:p-5 flex items-center gap-4 transition">
+                        <div class="bg-sky-600 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-3xl font-black shadow-md group-hover:scale-110 transition shrink-0">
+                            ٢
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-sky-700">الْمُسْتَوَى الثَّانِي (التَّكْوِينُ)</div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800">تَكْوِينُ الْأَعْدَادِ وَخَطُّ الْأَعْدَادِ</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">إِكْمَالُ الرَّقْمِ النَّاقِصِ وَتَحْدِيدُ الْأَعْدَادِ عَلَى خَطِّ الْأَعْدَادِ</p>
+                        </div>
+                    </button>
+
+                    <!-- المرحلة 3 -->
+                    <button onclick="startStage(2)" class="btn-3d group bg-gradient-to-br from-amber-50 to-orange-100 hover:from-amber-100 hover:to-orange-200 border-3 border-amber-400 rounded-3xl p-4 sm:p-5 flex items-center gap-4 transition">
+                        <div class="bg-amber-500 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-3xl font-black shadow-md group-hover:scale-110 transition shrink-0">
+                            ٣
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-amber-700">الْمُسْتَوَى الثَّالِثُ (خَوَاصُّ الْجَمْعِ)</div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800">مَجْمُوعُ الْأَعْدَادِ الزَّوْجِيَّةِ وَالْفَرْدِيَّةِ</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">اِكْتِشَافُ نَاتِجِ جَمْعِ زَوْجِيٍّ + زَوْجِيٍّ، فَرْدِيٍّ + فَرْدِيٍّ، وَزَوْجِيٍّ + فَرْدِيٍّ</p>
+                        </div>
+                    </button>
+
+                    <!-- المرحلة 4 -->
+                    <button onclick="startStage(3)" class="btn-3d group bg-gradient-to-br from-purple-50 to-fuchsia-100 hover:from-purple-100 hover:to-fuchsia-200 border-3 border-purple-400 rounded-3xl p-4 sm:p-5 flex items-center gap-4 transition">
+                        <div class="bg-purple-600 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-3xl font-black shadow-md group-hover:scale-110 transition shrink-0">
+                            ٤
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-purple-700">الْمُسْتَوَى الرَّابِعُ (أُفَكِّرُ وَأَتَحَدَّى)</div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800">الْعَدَدَانِ الْمُتَسَاوِيَانِ وَالتَّفْكِيرُ</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">مُضَاعَفَةُ الْعَدَدِ وَإِيجَادُ الْعَدَدِ الزَّوْجِيِّ التَّالِي وَالْفَرْدِيِّ السَّابِقِ</p>
+                        </div>
+                    </button>
+                </div>
+
+                <button onclick="startStage(0)" class="btn-3d bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-black text-xl sm:text-2xl px-10 py-4 rounded-2xl shadow-lg">
+                    🚀 اِبْدَأِ الْمُغَامَرَةَ مِنَ الْمَرْحَلَةِ الْأُولَى
+                </button>
+            </div>
+
+            <!-- 2. شاشة اللعب التفاعلية -->
+            <div id="game-screen" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-5 sm:p-8 border-4 border-indigo-200">
+                
+                <!-- شريط التقدم ومعلومات المرحلة -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b-2 border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span id="stage-badge" class="bg-indigo-600 text-white font-extrabold px-4 py-1.5 rounded-xl text-sm sm:text-base shadow-sm">
+                            الْمَرْحَلَةُ ١
+                        </span>
+                        <span id="stage-title" class="font-bold text-slate-700 text-sm sm:text-lg">
+                            زَوْجِيٌّ أَمْ فَرْدِيٌّ؟
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-slate-600">
+                        <span>السُّؤَالُ:</span>
+                        <span id="question-counter" class="bg-amber-100 text-amber-900 px-3 py-1 rounded-lg border border-amber-300">١ / ٥</span>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم المرئي -->
+                <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden mb-6 p-0.5">
+                    <div id="progress-bar" class="bg-gradient-to-l from-emerald-400 to-teal-500 h-full rounded-full transition-all duration-500" style="width: 20%"></div>
+                </div>
+
+                <!-- نص السؤال -->
+                <div class="text-center mb-6">
+                    <h3 id="question-prompt" class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed bg-indigo-50/80 py-3.5 px-5 rounded-2xl border-2 border-indigo-100 inline-block">
+                        نَصُّ السُّؤَالِ هُنَا
+                    </h3>
+                </div>
+
+                <!-- منطقة التمثيل البصري ولوحة المنازل / خط الأعداد / المعادلة -->
+                <div id="visual-area" class="bg-gradient-to-b from-amber-50/70 to-white border-2 border-dashed border-amber-300 rounded-3xl p-4 sm:p-6 mb-7 flex flex-col items-center justify-center min-h-[150px]">
+                    <!-- يتم حقن البطاقات أو لوحة المنازل أو خط الأعداد ديناميكياً -->
+                </div>
+
+                <!-- أزرار الخيارات -->
+                <div id="options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto mb-6">
+                    <!-- يتم حقن الأزرار هنا -->
+                </div>
+
+                <!-- صندوق التغذية الراجعة التربوية -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 text-center border-4 transition-all duration-300 mb-4">
+                    <div id="feedback-icon" class="text-4xl mb-1"></div>
+                    <h4 id="feedback-title" class="text-xl sm:text-2xl font-black mb-1"></h4>
+                    <p id="feedback-message" class="text-base sm:text-lg font-bold"></p>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden mt-4 btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg px-8 py-3 rounded-2xl shadow-md">
+                        السُّؤَالُ التَّالِي ⬅️
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- 3. شاشة إتمام المرحلة أو إنهاء اللعبة -->
+            <div id="stage-complete-screen" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl p-6 sm:p-10 border-4 border-amber-300 text-center animate-pop">
+                <div class="text-6xl sm:text-7xl mb-4">🏆🎉</div>
+                <h2 id="complete-title" class="text-2xl sm:text-4xl font-black text-indigo-900 mb-3">
+                    أَحْسَنْتَ يَا بَطَلُ! أَنْهَيْتَ الْمَرْحَلَةَ بِنَجَاحٍ!
+                </h2>
+                <p id="complete-subtitle" class="text-lg sm:text-xl text-slate-700 font-bold mb-6">
+                    لَقَدْ أَتْقَنْتَ مَهَارَاتِ الْأَعْدَادِ الزَّوْجِيَّةِ وَالْفَرْدِيَّةِ ضِمْنَ ٩٩٩!
+                </p>
+
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 max-w-md mx-auto mb-8">
+                    <div class="text-slate-600 font-bold mb-1">مَجْمُوعُ نُجُومِكَ حَتَّى الْآنَ:</div>
+                    <div class="text-4xl font-black text-amber-600 flex items-center justify-center gap-2">
+                        <span>⭐</span>
+                        <span id="final-score-display">٠</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="next-stage-btn" onclick="goToNextStage()" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-xl px-8 py-4 rounded-2xl shadow-lg">
+                        الِانْتِقَالُ لِلْمَرْحَلَةِ التَّالِيَةِ 🚀
+                    </button>
+                    <button onclick="showHomeScreen()" class="btn-3d bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-black text-lg px-6 py-4 rounded-2xl border-2 border-indigo-300">
+                        قَائِمَةُ الْمَرَاحِلِ 📋
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- التذييل: اسم المعد والمدرسة ورخصة المشاع الإبداعي CC BY-NC-ND -->
+    <footer class="bg-slate-900 text-white py-4 px-4 border-t-4 border-amber-400 mt-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <div>
+                <p class="font-extrabold text-sm sm:text-base text-amber-300">
+                    إعداد الأستاذ محمد أحمد أبو عرة - مدرسة ذكور ابن الهيثم الأساسية
+                </p>
+                <p class="text-xs text-slate-300 mt-0.5">
+                    لعبة تعليمية تفاعلية في مادة الرياضيات • الصف الثاني الأساسي
+                </p>
+            </div>
+
+            <!-- شارة رخصة المشاع الإبداعي CC BY-NC-ND -->
+            <div class="flex items-center gap-2 bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-700" title="رخصة المشاع الإبداعي: نسب المصنف - غير تجاري - منع الاشتقاق">
+                <div class="flex items-center gap-1 text-amber-400">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-8.5c0-1.1.9-2 2-2 .74 0 1.38.4 1.73 1h1.68c-.43-1.45-1.77-2.5-3.41-2.5-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5c1.64 0 2.98-1.05 3.41-2.5h-1.68c-.35.6-.99 1-1.73 1-1.1 0-2-.9-2-2zm-4.5 0c0-1.1.9-2 2-2 .74 0 1.38.4 1.73 1h1.68C9.98 9.05 8.64 8 7 8c-1.93 0-3.5 1.57-3.5 3.5S5.07 15 7 15c1.64 0 2.98-1.05 3.41-2.5H8.73c-.35.6-.99 1-1.73 1-1.1 0-2-.9-2-2z"/></svg>
+                </div>
+                <span class="font-mono font-bold text-xs sm:text-sm tracking-wider text-slate-200" dir="ltr">
+                    CC BY-NC-ND
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. دالة تحويل الأرقام إلى العربية الهندية (٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩)
+        // ==========================================
+        function toArabicDigits(input) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(input).replace(/\d/g, (digit) => arabicDigits[digit]);
+        }
+
+        // ==========================================
+        // 2. نظام الصوتيات التفاعلي باستخدام Tone.js (بدون روابط خارجية)
+        // ==========================================
+        let soundEnabled = true;
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // توليد صوت تصفيق ونغمة احتفالية عند الإجابة الصحيحة
+        async function playSuccessClapSound() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                
+                // لحن نجاح مبهج
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.4 }
+                }).toDestination();
+                
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "16n", now);
+                synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "4n", now + 0.32);
+
+                // محاكاة صوت التصفيق الحماسي
+                const noise = new Tone.NoiseSynth({
+                    noise: { type: "pink" },
+                    envelope: { attack: 0.005, decay: 0.09, sustain: 0, release: 0.05 }
+                });
+                const filter = new Tone.Filter(1450, "bandpass").toDestination();
+                noise.connect(filter);
+
+                const clapTimes = [0.05, 0.18, 0.30, 0.42, 0.55, 0.68, 0.82];
+                clapTimes.forEach(t => {
+                    noise.triggerAttackRelease("32n", now + t);
+                });
+            } catch (e) {}
+        }
+
+        // صوت هادئ عند الإجابة الخاطئة
+        async function playTryAgainSound() {
+            if (!soundEnabled) return;
+            try {
+                await Tone.start();
+                const synth = new Tone.Synth({
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.05, decay: 0.2, sustain: 0, release: 0.2 }
+                }).toDestination();
+                const now = Tone.now();
+                synth.triggerAttackRelease("E4", "8n", now);
+                synth.triggerAttackRelease("C4", "4n", now + 0.18);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 3. بنك الأسئلة المستند تربوياً إلى صفحات الكتاب المرفق (الصف الثاني الأساسي)
+        // ==========================================
+        const stagesData = [
+            // --- المرحلة الأولى: التمييز بين العدد الزوجي والفردي ضمن ٩٩٩ (صفحة ٨٨) ---
+            {
+                id: 1,
+                badge: "الْمَرْحَلَةُ ١",
+                title: "تَمْيِيزُ الْأَعْدَادِ الزَّوْجِيَّةِ وَالْفَرْدِيَّةِ",
+                questions: [
+                    {
+                        prompt: "أَتَأَمَّلُ الْعَدَدَ ( ٧٨٤ )، هَلْ هُوَ عَدَدٌ زَوْجِيٌّ أَمْ عَدَدٌ فَرْدِيٌّ؟",
+                        visualType: "placeValue",
+                        number: "784",
+                        highlightOnes: true,
+                        options: ["عَدَدٌ زَوْجِيٌّ 🟢", "عَدَدٌ فَرْدِيٌّ 🔴"],
+                        ans: "عَدَدٌ زَوْجِيٌّ 🟢",
+                        hint: "اُنْظُرْ إِلَى مَنْزِلَةِ الْآحَادِ (أَوَّلِ رَقْمٍ عَلَى الْيَمِينِ): رَقْمُ الْآحَادِ هُوَ ٤، وَالْأَعْدَادُ الَّتِي آحَادُهَا (٠، ٢، ٤، ٦، ٨) هِيَ أَعْدَادٌ زَوْجِيَّةٌ!"
+                    },
+                    {
+                        prompt: "أَتَأَمَّلُ الْعَدَدَ ( ٨٢٩ )، هَلْ هُوَ عَدَدٌ زَوْجِيٌّ أَمْ عَدَدٌ فَرْدِيٌّ؟",
+                        visualType: "placeValue",
+                        number: "829",
+                        highlightOnes: true,
+                        options: ["عَدَدٌ زَوْجِيٌّ 🟢", "عَدَدٌ فَرْدِيٌّ 🔴"],
+                        ans: "عَدَدٌ فَرْدِيٌّ 🔴",
+                        hint: "رَقْمُ الْآحَادِ فِي الْعَدَدِ ٨٢٩ هُوَ (٩)، وَكُلُّ عَدَدٍ رَقْمُ آحَادِهِ (١، ٣، ٥، ٧، ٩) هُوَ عَدَدٌ فَرْدِيٌّ!"
+                    },
+                    {
+                        prompt: "أَتَأَمَّلُ الْعَدَدَ ( ٩٠٠ )، هَلْ هُوَ عَدَدٌ زَوْجِيٌّ أَمْ عَدَدٌ فَرْدِيٌّ؟",
+                        visualType: "placeValue",
+                        number: "900",
+                        highlightOnes: true,
+                        options: ["عَدَدٌ زَوْجِيٌّ 🟢", "عَدَدٌ فَرْدِيٌّ 🔴"],
+                        ans: "عَدَدٌ زَوْجِيٌّ 🟢",
+                        hint: "لَا تَنْسَ أَنَّ الصِّفْرَ (٠) فِي مَنْزِلَةِ الْآحَادِ يَجْعَلُ الْعَدَدَ زَوْجِيّاً! آحَادُ ٩٠٠ هُوَ ٠، إِذَن هُوَ زَوْجِيٌّ."
+                    },
+                    {
+                        prompt: "أَيُّ الْأَعْدَادِ الْآتِيَةِ هُوَ عَدَدٌ فَرْدِيٌّ؟",
+                        visualType: "cards",
+                        cards: ["٥٢٨", "٢٠٤", "١٧٣", "٦٨٠"],
+                        options: ["٥٢٨", "٢٠٤", "١٧٣", "٦٨٠"],
+                        ans: "١٧٣",
+                        hint: "اِبْحَثْ عَنِ الْعَدَدِ الَّذِي رَقْمُ آحَادِهِ (١ أَوْ ٣ أَوْ ٥ أَوْ ٧ أَوْ ٩). الْعَدَدُ ١٧٣ آحَادُهُ ٣، فَهُوَ الْعَدَدُ الْفَرْدِيُّ!"
+                    },
+                    {
+                        prompt: "أَيُّ الْأَعْدَادِ الْآتِيَةِ هُوَ عَدَدٌ زَوْجِيٌّ؟",
+                        visualType: "cards",
+                        cards: ["٨٣٧", "٧٩٥", "٣٥١", "٩٧٢"],
+                        options: ["٨٣٧", "٧٩٥", "٣٥١", "٩٧٢"],
+                        ans: "٩٧٢",
+                        hint: "اُنْظُرْ إِلَى آحَادِ كُلِّ عَدَدٍ: ٧ فَرْدِيٌّ، ٥ فَرْدِيٌّ، ١ فَرْدِيٌّ، أَمَّا ٩٧٢ فَآحَادُهُ ٢ وَهُوَ عَدَدٌ زَوْجِيٌّ!"
+                    }
+                ]
+            },
+
+            // --- المرحلة الثانية: تكوين الأعداد وخط الأعداد (صفحتا ٨٨ - ٨٩) ---
+            {
+                id: 2,
+                badge: "الْمَرْحَلَةُ ٢",
+                title: "تَكْوِينُ الْأَعْدَادِ وَخَطُّ الْأَعْدَادِ",
+                questions: [
+                    {
+                        prompt: "أُكَوِّنُ عَدَداً زَوْجِيّاً مِنْ ثَلَاثِ مَنَازِلَ مُسْتَخْدِماً الْأَرْقَامَ: ( ٤ ، ٧ ، ٣ ):",
+                        visualType: "digitsPool",
+                        digits: ["٤", "٧", "٣"],
+                        requirement: "عَدَدٌ زَوْجِيٌّ",
+                        options: ["٧٣٤", "٤٧٣", "٤٣٧", "٣٤٧"],
+                        ans: "٧٣٤",
+                        hint: "لِكَيْ يَكُونَ الْعَدَدُ زَوْجِيّاً، يَجِبُ أَنْ نَضَعَ الرَّقْمَ الزَّوْجِيَّ (٤) فِي مَنْزِلَةِ الْآحَادِ (عَلَى الْيَمِينِ): ٧٣٤!"
+                    },
+                    {
+                        prompt: "أُكَوِّنُ عَدَداً فَرْدِيّاً مِنْ ثَلَاثِ مَنَازِلَ مُسْتَخْدِماً الْأَرْقَامَ: ( ٢ ، ٨ ، ٥ ):",
+                        visualType: "digitsPool",
+                        digits: ["٢", "٨", "٥"],
+                        requirement: "عَدَدٌ فَرْدِيٌّ",
+                        options: ["٢٨٥", "٥٨٢", "٨٥٢", "٥٢٨"],
+                        ans: "٢٨٥",
+                        hint: "الْأَرْقَامُ ٢ وَ ٨ زَوْجِيَّةٌ، أَمَّا ٥ فَهُوَ رَقْمٌ فَرْدِيٌّ! نَضَعُ ٥ فِي مَنْزِلَةِ الْآحَادِ فَنَحْصُلُ عَلَى ٢٨٥."
+                    },
+                    {
+                        prompt: "أَضَعُ رَقْماً فِي الْمُرَبَّعِ ( ٨٧⬜ ) لِيَكُونَ الْعَدَدُ النَّاتِجُ عَدَداً زَوْجِيّاً:",
+                        visualType: "missingOnes",
+                        prefix: "٨٧",
+                        reqText: "نُرِيدُ عَدَداً زَوْجِيّاً",
+                        options: ["٦", "١", "٥", "٩"],
+                        ans: "٦",
+                        hint: "الْمُرَبَّعُ الْفَارِغُ هُوَ مَنْزِلَةُ الْآحَادِ! اخْتَرْ رَقْماً زَوْجِيّاً (٠، ٢، ٤، ٦، ٨) لِيُصْبِحَ الْعَدَدُ ٨٧٦ زَوْجِيّاً."
+                    },
+                    {
+                        prompt: "أَضَعُ رَقْماً فِي الْمُرَبَّعِ ( ٢٥⬜ ) لِيَكُونَ الْعَدَدُ النَّاتِجُ عَدَداً فَرْدِيّاً:",
+                        visualType: "missingOnes",
+                        prefix: "٢٥",
+                        reqText: "نُرِيدُ عَدَداً فَرْدِيّاً",
+                        options: ["٧", "٠", "٤", "٨"],
+                        ans: "٧",
+                        hint: "لِتَكْوِينِ عَدَدٍ فَرْدِيٍّ، نَضَعُ فِي مَنْزِلَةِ الْآحَادِ رَقْماً فَرْدِيّاً مِثْلَ (٧)، فَيُصْبِحُ الْعَدَدُ ٢٥٧."
+                    },
+                    {
+                        prompt: "أُلَاحِظُ خَطَّ الْأَعْدَادِ الْآتِيَ: مَا الْعَدَدُ الزَّوْجِيُّ الْمَحْصُورُ بَيْنَ ١٣٧ وَ ١٣٩؟",
+                        visualType: "numberLine",
+                        nums: ["١٣٥", "١٣٦", "١٣٧", "؟", "١٣٩", "١٤٠"],
+                        options: ["١٣٨", "١٣٧", "١٣٩", "١٣٥"],
+                        ans: "١٣٨",
+                        hint: "عَلَى خَطِّ الْأَعْدَادِ، الْأَعْدَادُ تَتَنَاوَبُ (فَرْدِيٌّ ثُمَّ زَوْجِيٌّ): بَعْدَ ١٣٧ يَأْتِي الْعَدَدُ الزَّوْجِيُّ ١٣٨!"
+                    }
+                ]
+            },
+
+            // --- المرحلة الثالثة: خواص جمع الأعداد الزوجية والفردية (صفحة ٨٩) ---
+            {
+                id: 3,
+                badge: "الْمَرْحَلَةُ ٣",
+                title: "مَجْمُوعُ الْأَعْدَادِ الزَّوْجِيَّةِ وَالْفَرْدِيَّةِ",
+                questions: [
+                    {
+                        prompt: "أَجِدُ النَّاتِجَ وَأُلَاحِظُ:   ٤ + ٦ = ؟   (مَجْمُوعُ عَدَدَيْنِ زَوْجِيَّيْنِ هُوَ عَدَدٌ ...)",
+                        visualType: "equation",
+                        eqParts: ["٤ (زَوْجِيٌّ)", "+", "٦ (زَوْجِيٌّ)", "=", "؟"],
+                        options: ["١٠ (زَوْجِيٌّ) 🟢", "١٠ (فَرْدِيٌّ) 🔴", "٩ (فَرْدِيٌّ) 🔴", "١١ (فَرْدِيٌّ) 🔴"],
+                        ans: "١٠ (زَوْجِيٌّ) 🟢",
+                        hint: "٤ + ٦ = ١٠. رَقْمُ آحَادِ ١٠ هُوَ (٠)، إِذَن مَجْمُوعُ عَدَدَيْنِ زَوْجِيَّيْنِ هُوَ دَائِماً عَدَدٌ زَوْجِيٌّ!"
+                    },
+                    {
+                        prompt: "أَجِدُ النَّاتِجَ وَأُلَاحِظُ:   ٣ + ٥ = ؟   (مَجْمُوعُ عَدَدَيْنِ فَرْدِيَّيْنِ هُوَ عَدَدٌ ...)",
+                        visualType: "equation",
+                        eqParts: ["٣ (فَرْدِيٌّ)", "+", "٥ (فَرْدِيٌّ)", "=", "؟"],
+                        options: ["٨ (زَوْجِيٌّ) 🟢", "٨ (فَرْدِيٌّ) 🔴", "٧ (فَرْدِيٌّ) 🔴", "٩ (فَرْدِيٌّ) 🔴"],
+                        ans: "٨ (زَوْجِيٌّ) 🟢",
+                        hint: "٣ + ٥ = ٨، وَالْعَدَدُ ٨ هُوَ عَدَدٌ زَوْجِيٌّ! تَذَكَّرْ: مَجْمُوعُ عَدَدَيْنِ فَرْدِيَّيْنِ يَكُونُ عَدَداً زَوْجِيّاً."
+                    },
+                    {
+                        prompt: "أَجِدُ النَّاتِجَ وَأُلَاحِظُ:   ٤ + ٥ = ؟   (مَجْمُوعُ عَدَدٍ زَوْجِيٍّ وَعَدَدٍ فَرْدِيٍّ هُوَ عَدَدٌ ...)",
+                        visualType: "equation",
+                        eqParts: ["٤ (زَوْجِيٌّ)", "+", "٥ (فَرْدِيٌّ)", "=", "؟"],
+                        options: ["٩ (فَرْدِيٌّ) 🔴", "٩ (زَوْجِيٌّ) 🟢", "٨ (زَوْجِيٌّ) 🟢", "١٠ (زَوْجِيٌّ) 🟢"],
+                        ans: "٩ (فَرْدِيٌّ) 🔴",
+                        hint: "٤ + ٥ = ٩، وَالْعَدَدُ ٩ هُوَ عَدَدٌ فَرْدِيٌّ! مَجْمُوعُ عَدَدٍ زَوْجِيٍّ وَعَدَدٍ فَرْدِيٍّ هُوَ دَائِماً عَدَدٌ فَرْدِيٌّ."
+                    },
+                    {
+                        prompt: "قَاعِدَةٌ ذَهَبِيَّةٌ: مَجْمُوعُ عَدَدَيْنِ فَرْدِيَّيْنِ مِثْلَ ( ٧ + ٩ = ١٦ ) يَكُونُ دَائِماً:",
+                        visualType: "ruleCard",
+                        ruleText: "عَدَدٌ فَرْدِيٌّ  +  عَدَدٌ فَرْدِيٌّ  =  ؟",
+                        options: ["عَدَداً زَوْجِيّاً 🟢", "عَدَداً فَرْدِيّاً 🔴"],
+                        ans: "عَدَداً زَوْجِيّاً 🟢",
+                        hint: "جَرِّبْ أَيَّ عَدَدَيْنِ فَرْدِيَّيْنِ مِثْلَ ١ + ١ = ٢، أَوْ ٧ + ٩ = ١٦؛ النَّاتِجُ دَائِماً عَدَدٌ زَوْجِيٌّ!"
+                    },
+                    {
+                        prompt: "قَاعِدَةٌ ذَهَبِيَّةٌ: مَجْمُوعُ عَدَدٍ زَوْجِيٍّ وَعَدَدٍ فَرْدِيٍّ مِثْلَ ( ١٢ + ٣ = ١٥ ) يَكُونُ دَائِماً:",
+                        visualType: "ruleCard",
+                        ruleText: "عَدَدٌ زَوْجِيٌّ  +  عَدَدٌ فَرْدِيٌّ  =  ؟",
+                        options: ["عَدَداً فَرْدِيّاً 🔴", "عَدَداً زَوْجِيّاً 🟢"],
+                        ans: "عَدَداً فَرْدِيّاً 🔴",
+                        hint: "انْظُرْ إِلَى النَّاتِجِ ١٥: آحَادُهُ ٥، فَهُوَ عَدَدٌ فَرْدِيٌّ! إِذَن مَجْمُوعُ زَوْجِيٍّ وَفَرْدِيٍّ هُوَ عَدَدٌ فَرْدِيٌّ."
+                    }
+                ]
+            },
+
+            // --- المرحلة الرابعة: العددان المتساويان وأفكر (صفحة ٩٠) ---
+            {
+                id: 4,
+                badge: "الْمَرْحَلَةُ ٤",
+                title: "الْعَدَدَانِ الْمُتَسَاوِيَانِ وَأُفَكِّرُ",
+                questions: [
+                    {
+                        prompt: "أَكْتُبُ الْعَدَدَيْنِ الْمُتَسَاوِيَيْنِ لِيَكُونَ نَاتِجُ جَمْعِهِمَا الْعَدَدَ الزَّوْجِيَّ ( ١٢ ):",
+                        visualType: "equation",
+                        eqParts: ["؟", "+", "؟", "=", "١٢"],
+                        options: ["٦ + ٦", "٥ + ٧", "٤ + ٨", "١٠ + ٢"],
+                        ans: "٦ + ٦",
+                        hint: "نُرِيدُ عَدَدَيْنِ مُتَسَاوِيَيْنِ (نَفْسَ الْعَدَدِ مَرَّتَيْنِ) مَجْمُوعُهُمَا ١٢: ٦ + ٦ = ١٢!"
+                    },
+                    {
+                        prompt: "أَكْتُبُ الْعَدَدَيْنِ الْمُتَسَاوِيَيْنِ لِيَكُونَ نَاتِجُ جَمْعِهِمَا الْعَدَدَ الزَّوْجِيَّ ( ١٦ ):",
+                        visualType: "equation",
+                        eqParts: ["؟", "+", "؟", "=", "١٦"],
+                        options: ["٨ + ٨", "٧ + ٧", "٩ + ٩", "٦ + ٦"],
+                        ans: "٨ + ٨",
+                        hint: "مَا الْعَدَدُ الَّذِي إِذَا جَمَعْنَاهُ مَعَ نَفْسِهِ يُعْطِينَا ١٦؟ إِنَّهُ ٨، لِأَنَّ ٨ + ٨ = ١٦!"
+                    },
+                    {
+                        prompt: "أَكْتُبُ الْعَدَدَيْنِ الْمُتَسَاوِيَيْنِ لِيَكُونَ نَاتِجُ جَمْعِهِمَا الْعَدَدَ الزَّوْجِيَّ ( ٢٠٠ ):",
+                        visualType: "equation",
+                        eqParts: ["؟", "+", "؟", "=", "٢٠٠"],
+                        options: ["١٠٠ + ١٠٠", "٥٠ + ٥٠", "١٥٠ + ٥٠", "٢٠٠ + ٠"],
+                        ans: "١٠٠ + ١٠٠",
+                        hint: "الْمِئَتَانِ (٢٠٠) عِبَارَةٌ عَنْ مِئَةٍ وَاحِدَةٍ + مِئَةٍ وَاحِدَةٍ: ١٠٠ + ١٠٠ = ٢٠٠!"
+                    },
+                    {
+                        prompt: "أُفَكِّرُ: مَا هُوَ أَوَّلُ عَدَدٍ زَوْجِيٍّ يَأْتِي بَعْدَ الْعَدَدِ ( ١٠٠ )؟",
+                        visualType: "thinkCard",
+                        icon: "💡",
+                        questionHighlight: "أَوَّلُ عَدَدٍ زَوْجِيٍّ بَعْدَ ١٠٠",
+                        options: ["١٠٢", "١٠١", "٩٨", "١٠٤"],
+                        ans: "١٠٢",
+                        hint: "الْعَدَدُ الَّذِي يَلِي ١٠٠ مُبَاشَرَةً هُوَ ١٠١ (وَهُوَ فَرْدِيٌّ)، فَيَكُونُ أَوَّلُ عَدَدٍ زَوْجِيٍّ بَعْدَهُ هُوَ ١٠٢!"
+                    },
+                    {
+                        prompt: "أُفَكِّرُ: مَا هُوَ أَوَّلُ عَدَدٍ فَرْدِيٍّ يَسْبِقُ الْعَدَدَ ( ١٧٩ )؟",
+                        visualType: "thinkCard",
+                        icon: "🧠",
+                        questionHighlight: "أَوَّلُ عَدَدٍ فَرْدِيٍّ يَسْبِقُ ١٧٩",
+                        options: ["١٧٧", "١٧٨", "١٨١", "١٧٥"],
+                        ans: "١٧٧",
+                        hint: "الْعَدَدُ الَّذِي يَسْبِقُ ١٧٩ مُبَاشَرَةً هُوَ ١٧٨ (زَوْجِيٌّ)، وَالْعَدَدُ الْفَرْدِيُّ الَّذِي يَسْبِقُهُ هُوَ ١٧٧!"
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 4. متغيرات حالة اللعبة
+        // ==========================================
+        let currentStageIndex = 0;
+        let currentQuestionIndex = 0;
+        let totalStars = 0;
+        let questionAnswered = false;
+
+        // ==========================================
+        // 5. دوال التنقل بين الشاشات
+        // ==========================================
+        function showHomeScreen() {
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('stage-complete-screen').classList.add('hidden');
+        }
+
+        function startStage(stageIdx) {
+            currentStageIndex = stageIdx;
+            currentQuestionIndex = 0;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('stage-complete-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function goToNextStage() {
+            if (currentStageIndex + 1 < stagesData.length) {
+                startStage(currentStageIndex + 1);
+            } else {
+                totalStars = 0;
+                updateScoreDisplay();
+                startStage(0);
+            }
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('score-display').textContent = toArabicDigits(totalStars);
+        }
+
+        // ==========================================
+        // 6. عرض السؤال الحالي وبناء الوسائل التعليمية التفاعلية
+        // ==========================================
+        function renderQuestion() {
+            questionAnswered = false;
+            const stage = stagesData[currentStageIndex];
+            const q = stage.questions[currentQuestionIndex];
+
+            // تحديث الترويسة وشريط التقدم
+            document.getElementById('stage-badge').textContent = stage.badge;
+            document.getElementById('stage-title').textContent = stage.title;
+            document.getElementById('question-counter').textContent = 
+                `${toArabicDigits(currentQuestionIndex + 1)} / ${toArabicDigits(stage.questions.length)}`;
+            
+            const progressPercent = ((currentQuestionIndex + 1) / stage.questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // نص السؤال
+            document.getElementById('question-prompt').textContent = q.prompt;
+
+            // إخفاء صندوق التغذية الراجعة
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // بناء منطقة التمثيل البصري
+            const visualArea = document.getElementById('visual-area');
+            visualArea.innerHTML = '';
+
+            if (q.visualType === 'placeValue') {
+                // لوحة المنازل (آحاد - عشرات - مئات) مع تمييز منزلة الآحاد
+                const arabicNum = toArabicDigits(q.number);
+                const digits = arabicNum.split(''); // [مئات, عشرات, آحاد]
+                
+                visualArea.innerHTML = `
+                    <div class="text-xs sm:text-sm font-bold text-slate-500 mb-3">
+                        تَذَكَّرْ: نَنْظُرُ دَائِماً إِلَى مَنْزِلَةِ <span class="text-amber-700 font-black underline">الْآحَادِ</span> (عَلَى الْيَمِينِ)
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 text-center" dir="rtl">
+                        <!-- منزلة الآحاد -->
+                        <div class="bg-amber-100 border-4 border-amber-500 rounded-2xl p-3 sm:p-4 shadow-md transform scale-105">
+                            <div class="text-xs sm:text-sm font-black text-amber-800 mb-1">الْآحَادُ ⭐</div>
+                            <div class="text-4xl sm:text-5xl font-black text-amber-950">${digits[2]}</div>
+                        </div>
+                        <!-- منزلة العشرات -->
+                        <div class="bg-white border-2 border-slate-300 rounded-2xl p-3 sm:p-4 opacity-85">
+                            <div class="text-xs sm:text-sm font-bold text-slate-500 mb-1">الْعَشَرَاتُ</div>
+                            <div class="text-4xl sm:text-5xl font-black text-slate-700">${digits[1]}</div>
+                        </div>
+                        <!-- منزلة المئات -->
+                        <div class="bg-white border-2 border-slate-300 rounded-2xl p-3 sm:p-4 opacity-85">
+                            <div class="text-xs sm:text-sm font-bold text-slate-500 mb-1">الْمِئَاتُ</div>
+                            <div class="text-4xl sm:text-5xl font-black text-slate-700">${digits[0]}</div>
+                        </div>
+                    </div>
+                `;
+            } else if (q.visualType === 'cards') {
+                // بطاقات الأعداد الأربعة
+                const cardsRow = document.createElement('div');
+                cardsRow.className = 'flex flex-wrap justify-center gap-3 sm:gap-5';
+                q.cards.forEach(num => {
+                    cardsRow.innerHTML += `
+                        <div class="bg-white border-3 border-indigo-300 px-5 py-3 rounded-2xl text-2xl sm:text-3xl font-black text-indigo-950 shadow-sm">
+                            ${num}
+                        </div>
+                    `;
+                });
+                visualArea.appendChild(cardsRow);
+            } else if (q.visualType === 'digitsPool') {
+                // بطاقات الأرقام المبعثرة لتكوين عدد من ٣ منازل
+                visualArea.innerHTML = `
+                    <div class="text-sm font-bold text-slate-600 mb-3">الْأَرْقَامُ الْمُتَاحَةُ لِتَكْوِينِ (${q.requirement}):</div>
+                    <div class="flex items-center justify-center gap-4">
+                        ${q.digits.map(d => `
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 bg-amber-400 text-indigo-950 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-black shadow-md border-2 border-amber-600">
+                                ${d}
+                            </span>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (q.visualType === 'missingOnes') {
+                // مربع ناقص في منزلة الآحاد
+                const chars = q.prefix.split(''); // [مئات, عشرات]
+                visualArea.innerHTML = `
+                    <div class="text-sm font-black text-indigo-700 mb-3">${q.reqText}:</div>
+                    <div class="flex items-center gap-2 sm:gap-3" dir="rtl">
+                        <div id="answer-slot" class="w-16 h-16 sm:w-20 sm:h-20 bg-amber-100 border-4 border-dashed border-amber-500 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-black text-amber-700">
+                            ؟
+                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white border-3 border-slate-400 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-black text-slate-800">
+                            ${chars[1]}
+                        </div>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white border-3 border-slate-400 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-black text-slate-800">
+                            ${chars[0]}
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-slate-500 mt-2">مَنْزِلَةُ الْآحَادِ هِيَ الْمُرَبَّعُ الْفَارِغُ عَلَى الْيَمِينِ</div>
+                `;
+            } else if (q.visualType === 'numberLine') {
+                // خط الأعداد من الكتاب (صفحة ٨٩)
+                visualArea.innerHTML = `
+                    <div class="w-full overflow-x-auto py-2">
+                        <div class="flex items-center justify-center gap-2 sm:gap-3 min-w-max mx-auto px-2" dir="rtl">
+                            ${q.nums.map(n => {
+                                const isTarget = n === '؟';
+                                return `
+                                    <div class="flex flex-col items-center">
+                                        <div class="${isTarget ? 'bg-amber-400 text-indigo-950 border-amber-600 scale-110' : 'bg-white text-slate-800 border-sky-400'} border-3 px-3 sm:px-4 py-2 rounded-xl text-xl sm:text-2xl font-black shadow-xs">
+                                            ${n}
+                                        </div>
+                                        <div class="w-1 h-3 bg-slate-500 mt-1"></div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div class="h-1.5 bg-sky-600 rounded-full max-w-lg mx-auto"></div>
+                    </div>
+                `;
+            } else if (q.visualType === 'equation') {
+                // معادلة جمع من اليمين إلى اليسار
+                visualArea.innerHTML = `
+                    <div class="math-equation flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-2xl sm:text-3xl font-black bg-white px-6 py-4 rounded-3xl border-2 border-indigo-200 shadow-sm">
+                        ${q.eqParts.map(part => {
+                            if (part === '+' || part === '=') {
+                                return `<span class="text-indigo-600 text-3xl sm:text-4xl">${part}</span>`;
+                            } else if (part === '؟') {
+                                return `<span id="answer-slot" class="bg-amber-100 border-4 border-dashed border-amber-500 text-amber-800 px-5 py-2 rounded-2xl">؟</span>`;
+                            } else {
+                                return `<span class="bg-slate-50 border-2 border-slate-300 px-4 py-2 rounded-2xl text-slate-800">${part}</span>`;
+                            }
+                        }).join('')}
+                    </div>
+                `;
+            } else if (q.visualType === 'ruleCard' || q.visualType === 'thinkCard') {
+                visualArea.innerHTML = `
+                    <div class="bg-indigo-600 text-white px-6 py-4 rounded-2xl text-xl sm:text-3xl font-black shadow-md text-center">
+                        ${q.ruleText || (q.icon + ' ' + q.questionHighlight)}
+                    </div>
+                `;
+            }
+
+            // بناء أزرار الخيارات
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            if (q.options.length === 2) {
+                optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-6';
+            } else {
+                optionsGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto mb-6';
+            }
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-gradient-to-b from-white to-indigo-50 hover:from-indigo-100 hover:to-indigo-200 border-4 border-indigo-400 text-slate-800 font-black text-xl sm:text-2xl py-4 sm:py-5 px-3 rounded-3xl shadow-md transition transform hover:-translate-y-1';
+                btn.textContent = toArabicDigits(opt);
+                btn.onclick = () => checkAnswer(opt, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 7. التحقق من الإجابة وتقديم التعزيز أو التغذية الراجعة
+        // ==========================================
+        function checkAnswer(selectedOption, btnElement) {
+            if (questionAnswered) return;
+
+            const stage = stagesData[currentStageIndex];
+            const q = stage.questions[currentQuestionIndex];
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackMessage = document.getElementById('feedback-message');
+            const nextBtn = document.getElementById('next-btn');
+            const answerSlot = document.getElementById('answer-slot');
+
+            if (String(selectedOption) === String(q.ans)) {
+                // === الإجابة الصحيحة ===
+                questionAnswered = true;
+                totalStars += 1;
+                updateScoreDisplay();
+
+                if (answerSlot) {
+                    answerSlot.textContent = toArabicDigits(selectedOption);
+                    answerSlot.className = "bg-emerald-500 border-4 border-emerald-700 text-white px-5 py-2 rounded-2xl font-black animate-pop";
+                }
+
+                // تمييز الزر الصحيح وتعطيل الأزرار الأخرى
+                btnElement.className = 'bg-emerald-500 border-4 border-emerald-700 text-white font-black text-xl sm:text-2xl py-4 sm:py-5 px-3 rounded-3xl shadow-lg scale-105';
+                const allBtns = document.getElementById('options-grid').querySelectorAll('button');
+                allBtns.forEach(b => b.disabled = true);
+
+                // رسالة التعزيز والرسومات والبلالين والتصفيق
+                feedbackBox.className = 'rounded-2xl p-4 sm:p-5 text-center border-4 border-emerald-400 bg-emerald-50 text-emerald-950 animate-pop mb-4';
+                feedbackIcon.textContent = '👏🎈🌟🎉';
+
+                const praises = [
+                    "أَحْسَنْتَ يَا بَطَلُ! إِجَابَةٌ صَحِيحَةٌ وَرَائِعَةٌ!",
+                    "مُمْتَازٌ! أَنْتَ عَبْقَرِيُّ الرِّيَاضِيَّاتِ فِي الصَّفِّ الثَّانِي!",
+                    "بَارَكَ اللهُ فِيكَ! إِجَابَةٌ ذَكِيَّةٌ جِدّاً!",
+                    "رَائِعٌ يَا نَجْمَ الْأَعْدَادِ! اسْتَمِرَّ فِي التَّفَوُّقِ!"
+                ];
+                feedbackTitle.textContent = praises[Math.floor(Math.random() * praises.length)];
+                feedbackMessage.textContent = "تَصْفِيقٌ حَارٌّ وَبَالُونَاتٌ مُلَوَّنَةٌ تَحْتَفِلُ بِذَكَائِكَ! ⭐";
+
+                feedbackBox.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+
+                launchBalloonsAndConfetti();
+                playSuccessClapSound();
+
+            } else {
+                // === الإخفاق في الإجابة: تغذية راجعة تربوية مخصصة ===
+                playTryAgainSound();
+
+                btnElement.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400', 'text-rose-800');
+                setTimeout(() => {
+                    btnElement.classList.remove('animate-shake');
+                }, 500);
+
+                feedbackBox.className = 'rounded-2xl p-4 sm:p-5 text-center border-4 border-amber-400 bg-amber-50 text-amber-950 animate-pop mb-4';
+                feedbackIcon.textContent = '💡🤔';
+                feedbackTitle.textContent = 'مُحَاوَلَةٌ جَيِّدَةٌ! فَكِّرْ مَرَّةً أُخْرَى يَا بَطَلُ:';
+                feedbackMessage.textContent = q.hint;
+
+                feedbackBox.classList.remove('hidden');
+                nextBtn.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 8. الانتقال للسؤال التالي أو إنهاء المرحلة
+        // ==========================================
+        function nextQuestion() {
+            const stage = stagesData[currentStageIndex];
+            if (currentQuestionIndex + 1 < stage.questions.length) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showStageComplete();
+            }
+        }
+
+        function showStageComplete() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('stage-complete-screen').classList.remove('hidden');
+            document.getElementById('final-score-display').textContent = toArabicDigits(totalStars);
+
+            const nextStageBtn = document.getElementById('next-stage-btn');
+            const completeTitle = document.getElementById('complete-title');
+            const completeSubtitle = document.getElementById('complete-subtitle');
+
+            if (currentStageIndex + 1 < stagesData.length) {
+                completeTitle.textContent = `أَحْسَنْتَ! أَتْمَمْتَ ${stagesData[currentStageIndex].badge} بِنَجَاحٍ!`;
+                completeSubtitle.textContent = `هَلْ أَنْتَ مُسْتَعِدٌّ لِلتَّحَدِّي التَّالِي: ${stagesData[currentStageIndex + 1].title}؟`;
+                nextStageBtn.textContent = "الِانْتِقَالُ لِلْمَرْحَلَةِ التَّالِيَةِ 🚀";
+            } else {
+                completeTitle.textContent = "🎊 مَبْرُوكٌ يَا بَطَلَ الصَّفِّ الثَّانِي! 🎊";
+                completeSubtitle.textContent = "لَقَدْ أَنْهَيْتَ جَمِيعَ مَرَاحِلِ دَرْسِ (الْأَعْدَادُ الزَّوْجِيَّةُ وَالْفَرْدِيَّةُ ضِمْنَ ٩٩٩) بِتَفَوُّقٍ!";
+                nextStageBtn.textContent = "الْعَبْ مَرَّةً أُخْرَى مِنَ الْبِدَايَةِ 🔄";
+            }
+
+            launchBalloonsAndConfetti();
+            playSuccessClapSound();
+        }
+
+        // ==========================================
+        // 9. توليد رسومات البالونات والنجوم المتطايرة عند التعزيز
+        // ==========================================
+        function launchBalloonsAndConfetti() {
+            const container = document.getElementById('celebration-container');
+            const items = ['🎈', '🎈', '🎈', '⭐', '🌟', '🎉', '👏', '🎊'];
+            const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('div');
+                el.className = 'balloon text-4xl sm:text-5xl';
+                el.style.left = `${Math.random() * 92 + 2}%`;
+                el.style.animationDuration = `${2.5 + Math.random() * 1.8}s`;
+                el.style.animationDelay = `${Math.random() * 0.4}s`;
+                
+                if (i % 2 === 0) {
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    el.innerHTML = `
+                        <svg width="48" height="64" viewBox="0 0 48 64" fill="none">
+                            <ellipse cx="24" cy="22" rx="18" ry="21" fill="${color}"/>
+                            <ellipse cx="18" cy="14" rx="4" ry="7" fill="white" fill-opacity="0.4" transform="rotate(-20 18 14)"/>
+                            <polygon points="24,43 20,48 28,48" fill="${color}"/>
+                            <path d="M24 48 Q20 55 26 62" stroke="#64748b" stroke-width="2" fill="none"/>
+                        </svg>
+                    `;
+                } else {
+                    el.textContent = items[Math.floor(Math.random() * items.length)];
+                }
+
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.remove();
+                }, 4200);
+            }
+        }
+    </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة الأرقام المرحة (١ - ٥)</title>
+    <!-- Tailwind CSS CDN -->
+<!-- Canvas Confetti for Celebration -->
+<!-- FontAwesome Icons -->
+
+<!-- Google Fonts: Tajawal -->
+
+<style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a8ff78 0%, #78ffd6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Fun floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 2s infinite;
+        }
+
+        /* Balloon Floating Animation */
+        @keyframes balloonFloat {
+            0% { transform: translateY(100%); opacity: 1; }
+            100% { transform: translateY(-120vh); opacity: 0.9; }
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -80px;
+            cursor: pointer;
+            animation: balloonFloat 7s linear infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .balloon:hover {
+            transform: scale(1.15);
+        }
+
+        /* Glassmorphic card styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 4px solid #ffffff;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .star-gold {
+            color: #FFD700;
+            filter: drop-shadow(0px 3px 3px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Custom print styling for the certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-area, #certificate-area * {
+                visibility: visible;
+            }
+            #certificate-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+
+<style id="mada-offline-css">
+*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote{margin:0;font-size:inherit;font-weight:inherit}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent}
+button{cursor:pointer}
+img,svg,canvas,video{max-width:100%;height:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:inherit}
+.fa-solid,.fa-regular,.fa-brands{font-style:normal;display:inline-block;line-height:1}
+@keyframes madaBounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+@keyframes madaPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes madaSpin{to{transform:rotate(360deg)}}
+@keyframes madaPing{75%,100%{transform:scale(2);opacity:0}}
+@keyframes madaFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html,body{overflow-x:hidden;max-width:100%}
+div,section,header,footer,main,article,aside,nav{min-width:0}
+button{min-height:44px}
+.mada-credit{text-align:center;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.9;
+ background:rgba(0,0,0,.08);color:inherit;position:relative;z-index:5}
+@media(max-width:640px){
+ .wheel-container{width:min(320px,86vw)!important;height:auto!important;aspect-ratio:1}
+ .board{grid-template-columns:1fr!important}
+ h1{overflow-wrap:break-word}
+}
+
+.-bottom-10{bottom:-2.5rem}
+.-left-10{left:-2.5rem}
+.-right-10{right:-2.5rem}
+.-top-10{top:-2.5rem}
+.absolute{position:absolute}
+.active\:scale-95:active{scale:0.95}
+.animate-bounce{animation:madaBounce 1s infinite}
+.backdrop-blur{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bg-amber-100{background-color:#fef3c7}
+.bg-amber-400{background-color:#fbbf24}
+.bg-amber-50{background-color:#fffbeb}
+.bg-emerald-100{background-color:#d1fae5}
+.bg-emerald-400{background-color:#34d399}
+.bg-emerald-500{background-color:#10b981}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-indigo-400{background-color:#818cf8}
+.bg-indigo-500{background-color:#6366f1}
+.bg-indigo-600{background-color:#4f46e5}
+.bg-purple-400{background-color:#c084fc}
+.bg-purple-600{background-color:#9333ea}
+.bg-rose-100{background-color:#ffe4e6}
+.bg-rose-400{background-color:#fb7185}
+.bg-sky-100{background-color:#e0f2fe}
+.bg-teal-500{background-color:#14b8a6}
+.bg-white{background-color:#ffffff}
+.bg-white\/80{background-color:rgba(255,255,255,0.8)}
+.bg-white\/90{background-color:rgba(255,255,255,0.9)}
+.bg-yellow-100{background-color:#fef9c3}
+.bg-yellow-300{background-color:#fde047}
+.bg-yellow-50{background-color:#fefce8}
+.block{display:block}
+.border{border-width:1px;border-style:solid}
+.border-2{border-width:2px;border-style:solid}
+.border-4{border-width:4px;border-style:solid}
+.border-8{border-width:8px;border-style:solid}
+.border-amber-300{border-color:#fcd34d}
+.border-b-4{border-bottom-width:4px;border-bottom-style:solid}
+.border-dashed{border-style:dashed}
+.border-emerald-400{border-color:#34d399}
+.border-emerald-800{border-color:#065f46}
+.border-gray-300{border-color:#d1d5db}
+.border-indigo-100{border-color:#e0e7ff}
+.border-indigo-800{border-color:#3730a3}
+.border-purple-900{border-color:#581c87}
+.border-sky-300{border-color:#7dd3fc}
+.border-t-2{border-top-width:2px;border-top-style:solid}
+.border-teal-800{border-color:#115e59}
+.border-white{border-color:#ffffff}
+.border-yellow-300{border-color:#fde047}
+.border-yellow-400{border-color:#facc15}
+.border-yellow-500{border-color:#eab308}
+.drop-shadow{filter:drop-shadow(0 1px 2px rgba(0,0,0,.1))}
+.fa-award::before{content:"🏅"}
+.fa-child-reaching::before{content:"🧒"}
+.fa-graduation-cap::before{content:"🎓"}
+.fa-pen-tool::before{content:"✒️"}
+.fa-play::before{content:"▶️"}
+.fa-print::before{content:"🖨️"}
+.fa-rotate-right::before{content:"↻"}
+.fa-shapes::before{content:"🔷"}
+.fa-star::before{content:"⭐"}
+.fa-user::before{content:"👤"}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-grow{flex-grow:1}
+.flex-wrap{flex-wrap:wrap}
+.focus\:border-emerald-500:focus{border-color:#10b981}
+.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-normal{font-weight:400}
+.from-amber-300{--tw-from:#fcd34d}
+.from-emerald-500{--tw-from:#10b981}
+.gap-1{gap:0.25rem}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1.0rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.h-14{height:3.5rem}
+.h-20{height:5.0rem}
+.h-28{height:7.0rem}
+.h-8{height:2.0rem}
+.h-\[240px\]{height:240px}
+.hidden{display:none}
+.hover\:bg-emerald-600:hover{background-color:#059669}
+.hover\:bg-indigo-600:hover{background-color:#4f46e5}
+.hover\:bg-indigo-700:hover{background-color:#4338ca}
+.hover\:bg-purple-700:hover{background-color:#7e22ce}
+.hover\:bg-teal-600:hover{background-color:#0d9488}
+.hover\:from-emerald-600:hover{--tw-from:#059669}
+.hover\:to-teal-700:hover{--tw-to:#0f766e}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.justify-around{justify-content:space-around}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.left-3{left:0.75rem}
+.max-w-2xl{max-width:42rem}
+.max-w-4xl{max-width:56rem}
+.max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.max-w-xl{max-width:36rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1.0rem}
+.mb-6{margin-bottom:1.5rem}
+@media(min-width:768px){.md\:flex-row{flex-direction:row}}
+@media(min-width:768px){.md\:gap-4{gap:1.0rem}}
+@media(min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px){.md\:h-20{height:5.0rem}}
+@media(min-width:768px){.md\:h-24{height:6.0rem}}
+@media(min-width:768px){.md\:h-36{height:9.0rem}}
+@media(min-width:768px){.md\:p-10{padding:2.5rem}}
+@media(min-width:768px){.md\:p-4{padding:1.0rem}}
+@media(min-width:768px){.md\:p-6{padding:1.5rem}}
+@media(min-width:768px){.md\:p-8{padding:2.0rem}}
+@media(min-width:768px){.md\:text-2xl{font-size:1.5rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-3xl{font-size:1.875rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-4xl{font-size:2.25rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-5xl{font-size:3rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-6xl{font-size:3.75rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-base{font-size:1rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-lg{font-size:1.125rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-right{text-align:right}}
+@media(min-width:768px){.md\:text-sm{font-size:.875rem;line-height:1.35}}
+@media(min-width:768px){.md\:text-xl{font-size:1.25rem;line-height:1.35}}
+@media(min-width:768px){.md\:w-16{width:4.0rem}}
+@media(min-width:768px){.md\:w-20{width:5.0rem}}
+@media(min-width:768px){.md\:w-36{width:9.0rem}}
+.min-h-\[120px\]{min-height:120px}
+.min-h-\[260px\]{min-height:260px}
+.min-h-\[480px\]{min-height:480px}
+.min-h-screen{min-height:100vh}
+.mr-2{margin-right:0.5rem}
+.mt-1{margin-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.mt-4{margin-top:1.0rem}
+.mt-6{margin-top:1.5rem}
+.my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+.my-2{margin-top:0.5rem;margin-bottom:0.5rem}
+.my-4{margin-top:1.0rem;margin-bottom:1.0rem}
+.my-6{margin-top:1.5rem;margin-bottom:1.5rem}
+.my-auto{margin-top:auto;margin-bottom:auto}
+.opacity-40{opacity:0.4}
+.overflow-hidden{overflow:hidden}
+.p-2{padding:0.5rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1.0rem}
+.p-6{padding:1.5rem}
+.pt-4{padding-top:1.0rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-4{padding-top:1.0rem;padding-bottom:1.0rem}
+.relative{position:relative}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.shadow-inner{box-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+.space-y-4>*+*{margin-top:1.0rem}
+.text-2xl{font-size:1.5rem;line-height:1.35}
+.text-4xl{font-size:2.25rem;line-height:1.35}
+.text-5xl{font-size:3rem;line-height:1.35}
+.text-9xl{font-size:8rem;line-height:1.35}
+.text-amber-500{color:#f59e0b}
+.text-amber-600{color:#d97706}
+.text-amber-800{color:#92400e}
+.text-amber-900{color:#78350f}
+.text-amber-950{color:#451a03}
+.text-base{font-size:1rem;line-height:1.35}
+.text-center{text-align:center}
+.text-emerald-200{color:#a7f3d0}
+.text-emerald-600{color:#059669}
+.text-emerald-700{color:#047857}
+.text-emerald-800{color:#065f46}
+.text-emerald-900{color:#064e3b}
+.text-gray-500{color:#6b7280}
+.text-gray-600{color:#4b5563}
+.text-gray-700{color:#374151}
+.text-gray-800{color:#1f2937}
+.text-indigo-700{color:#4338ca}
+.text-indigo-800{color:#3730a3}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.35}
+.text-right{text-align:right}
+.text-rose-600{color:#e11d48}
+.text-rose-800{color:#9f1239}
+.text-sm{font-size:.875rem;line-height:1.35}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.35}
+.text-xs{font-size:.75rem;line-height:1.35}
+.text-yellow-200{color:#fef08a}
+.text-yellow-400{color:#facc15}
+.text-yellow-500{color:#eab308}
+.text-yellow-900{color:#713f12}
+.to-teal-600{--tw-to:#0d9488}
+.to-yellow-500{--tw-to:#eab308}
+.top-3{top:0.75rem}
+.transition{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.w-12{width:3.0rem}
+.w-16{width:4.0rem}
+.w-28{width:7.0rem}
+.w-8{width:2.0rem}
+.w-full{width:100%}</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body class="flex flex-col min-h-screen justify-between items-center p-2 md:p-4">
+<!-- Top Header & Teacher Info Banner -->
+    <header class="w-full max-w-4xl bg-white/90 backdrop-blur rounded-3xl p-3 md:p-4 shadow-lg border-4 border-yellow-300 mb-3 flex flex-col md:flex-row justify-between items-center text-center md:text-right gap-2">
+        <div class="flex items-center gap-3">
+            <div class="bg-amber-400 text-white p-3 rounded-2xl shadow-inner text-2xl">
+                <i class="mada-icon mada-ic-shapes"></i>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-black text-emerald-700">مغامرة الأرقام المرحة (١ - ٥)</h1>
+                <p class="text-xs md:text-sm text-gray-600 font-bold">الرياضيات للصف الأول الأساسي 🇵🇸</p>
+            </div>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-400 px-4 py-2 rounded-2xl text-emerald-900 text-xs md:text-sm font-bold shadow-sm">
+            <span>إعداد المعلم: <strong class="text-emerald-700">محمد أحمد ابو عره</strong></span><br>
+            <span class="text-xs font-normal text-emerald-800">مدرسة ذكور ابن الهيثم الأساسية</span>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="w-full max-w-4xl flex-grow flex items-center justify-center relative my-auto">
+
+        <!-- ================= STEP 0: LOGIN / NAME INPUT SCREEN ================= -->
+        <section id="screen-welcome" class="w-full glass-card rounded-3xl p-6 md:p-10 text-center animate-float max-w-xl">
+            <div class="text-5xl md:text-6xl mb-4 text-amber-500 animate-bounce">
+                <i class="mada-icon mada-ic-child-reaching"></i> 🎈 ✏️
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-indigo-700 mb-2">أهلاً بك يا بطل المستقبل!</h2>
+            <p class="text-gray-600 font-bold mb-6 text-sm md:text-base">جاهز لمغامرة ممتعة مع الأرقام الجميلة؟ أصلح سفينتك واكتب اسمك للدخول!</p>
+
+            <form id="form-start" onsubmit="startGame(event)" class="space-y-4">
+                <div class="text-right">
+                    <label for="student-name" class="block text-sm font-black text-gray-700 mb-1 mr-2">اكتب اسمك الكريـــم هنا:</label>
+                    <div class="relative">
+                        <input type="text" id="student-name" required placeholder="مثال: أحمد محمود..." 
+                            class="w-full text-center text-lg md:text-xl font-bold py-3 px-4 bg-yellow-50 border-4 border-yellow-300 rounded-2xl focus:outline-none focus:border-emerald-500 transition shadow-inner">
+                        <div class="absolute left-3 top-3 text-yellow-500 text-xl"><i class="mada-icon mada-ic-pen-tool"></i></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-xl py-4 rounded-2xl shadow-xl transform active:scale-95 transition-all border-b-4 border-emerald-800 flex items-center justify-center gap-3">
+                    <i class="mada-icon mada-ic-play text-2xl"></i>
+                    <span>ابدأ المغامرة الآن!</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ================= STEP 1: GAMEPLAY DASHBOARD (HIDDEN INITIALLY) ================= -->
+        <section id="screen-gameplay" class="hidden w-full glass-card rounded-3xl p-4 md:p-6 text-center flex-col justify-between min-h-[480px]">
+            
+            <!-- Top Status Bar -->
+            <div class="flex justify-between items-center bg-white/80 p-3 rounded-2xl border-2 border-indigo-100 shadow-sm mb-4">
+                <!-- Student Welcome -->
+                <div class="flex items-center gap-2">
+                    <span class="bg-indigo-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">
+                        <i class="mada-icon mada-ic-user"></i>
+                    </span>
+                    <span id="display-student-name" class="font-black text-indigo-800 text-base md:text-lg"></span>
+                </div>
+
+                <!-- Level Indicator -->
+                <div class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded-xl text-xs md:text-sm font-black">
+                    المرحلة <span id="current-level-num">١</span> من ٤
+                </div>
+
+                <!-- Score / Stars -->
+                <div class="flex items-center gap-1 bg-yellow-100 border border-yellow-300 px-3 py-1 rounded-xl">
+                    <i class="mada-icon mada-ic-star star-gold text-lg"></i>
+                    <span id="current-score" class="font-black text-yellow-900 text-base">٠</span>
+                </div>
+            </div>
+
+            <!-- Level Title Banner -->
+            <div id="level-header" class="mb-4">
+                <h3 id="level-title" class="text-xl md:text-2xl font-black text-emerald-800"></h3>
+                <p id="level-instruction" class="text-sm md:text-base text-gray-600 font-bold mt-1"></p>
+            </div>
+
+            <!-- Dynamic Content Area for Stages -->
+            <div id="stage-content" class="flex-grow flex flex-col justify-center items-center py-2 relative min-h-[260px]">
+                <!-- Dynamic questions will render here -->
+            </div>
+
+            <!-- Audio & Feedback Message Modal Banner -->
+            <div id="feedback-banner" class="hidden my-2 p-3 rounded-2xl font-black text-center text-lg animate-bounce shadow-md"></div>
+
+        </section>
+
+        <!-- ================= STEP 2: CERTIFICATE & VICTORY SCREEN ================= -->
+        <section id="screen-victory" class="hidden w-full glass-card rounded-3xl p-6 md:p-8 text-center max-w-2xl">
+            <div id="certificate-area" class="bg-amber-50 border-8 border-yellow-400 p-6 rounded-3xl shadow-2xl relative overflow-hidden">
+                <!-- Certificate Decorative Elements -->
+                <div class="absolute -top-10 -right-10 text-yellow-200 opacity-40 text-9xl"><i class="mada-icon mada-ic-award"></i></div>
+                <div class="absolute -bottom-10 -left-10 text-emerald-200 opacity-40 text-9xl"><i class="mada-icon mada-ic-graduation-cap"></i></div>
+
+                <!-- Palestinian Flag Accent -->
+                <div class="flex justify-center items-center gap-2 mb-2">
+                    <span class="text-2xl">🇵🇸</span>
+                    <span class="text-xs font-bold text-gray-500">دولة فلسطين - وزارة التربية والتعليم</span>
+                    <span class="text-2xl">🇵🇸</span>
+                </div>
+
+                <h2 class="text-2xl md:text-3xl font-black text-emerald-800 mb-1">وسام التميز والتفوق بالرياضيات</h2>
+                <p class="text-xs md:text-sm font-bold text-emerald-600 mb-4">للصف الأول الأساسي - وحدة الأرقام (١ - ٥)</p>
+
+                <div class="my-4 py-3 bg-white/80 rounded-2xl border-2 border-yellow-300">
+                    <p class="text-gray-700 text-sm font-bold">يشهد المعلم بأن البطل الرائع/ة:</p>
+                    <h3 id="cert-student-name" class="text-2xl md:text-3xl font-black text-indigo-700 my-1"></h3>
+                    <p class="text-gray-700 text-sm font-bold">قد أتم بنجاح واقتدار كافة مراحل لعبة قراءة وكتابة وتمييز الأرقام (١ - ٥)</p>
+                </div>
+
+                <div class="flex justify-around items-center my-4">
+                    <div class="text-center">
+                        <span class="block text-xs text-gray-500 font-bold">الدرجة النهائية</span>
+                        <span id="cert-score" class="text-xl md:text-2xl font-black text-amber-600"></span>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-2xl">
+                            <i class="mada-icon mada-ic-star"></i><i class="mada-icon mada-ic-star"></i><i class="mada-icon mada-ic-star"></i>
+                        </div>
+                        <span class="text-xs text-emerald-700 font-black">عبقري الرياضيات</span>
+                    </div>
+                </div>
+
+                <!-- Signature Section -->
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-300 flex justify-between items-end text-right">
+                    <div>
+                        <p class="text-xs text-gray-500 font-bold">المدرسة:</p>
+                        <p class="text-xs md:text-sm font-black text-gray-800">مدرسة ذكور ابن الهيثم الأساسية</p>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-gray-500 font-bold">إعداد المعلم:</p>
+                        <p class="text-xs md:text-sm font-black text-emerald-800">أ. محمد أحمد ابو عره</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons for End Screen -->
+            <div class="mt-6 flex flex-wrap gap-3 justify-center no-print">
+                <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 px-6 rounded-2xl shadow-lg transition flex items-center gap-2">
+                    <i class="mada-icon mada-ic-print"></i>
+                    <span>طباعة الشهادة</span>
+                </button>
+                <button onclick="restartGame()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 px-6 rounded-2xl shadow-lg transition flex items-center gap-2">
+                    <i class="mada-icon mada-ic-rotate-right"></i>
+                    <span>اللعب مرة أخرى</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center text-xs text-emerald-900 font-bold py-2 mt-2">
+        جمعيّة الرياضيات والتفكير المنطقي - مدرسة ذكور ابن الهيثم الأساسية © 2026
+    </footer>
+
+    <script>
+        // Game State Variables
+        let studentName = "";
+        let currentLevel = 1;
+        let score = 0;
+        let stageQuestionIndex = 0;
+        let isAnswering = false;
+
+        // Eastern Arabic Numerals helper arrays
+        const arabicNumerals = ['٠', '١', '٢', '٣', '٤', '٥'];
+        const numberWords = ['', 'واحِـــد', 'اثْنَـــان', 'ثَلاثَـــة', 'أَرْبَعَـــة', 'خَمْسَـــة'];
+        const cuteIcons = ['🍎', '⭐', '🎈', '🕊️', '🌿', '🐱', '🚀', '⚽'];
+
+        // Web Audio API Synthesizer for sound effects
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSound(type) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    // Cheerful rising double chime
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.15); // E5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.3); // G5
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'wrong') {
+                    // Low gentle buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.setValueAtTime(174.61, now + 0.15); // F3
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'pop') {
+                    // Pop sound for balloons
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'victory') {
+                    // Fanfare synth
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.15);
+                    osc.frequency.setValueAtTime(783.99, now + 0.3);
+                    osc.frequency.setValueAtTime(1046.50, now + 0.45);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
+                    osc.start(now);
+                    osc.stop(now + 0.8);
+                }
+            } catch (e) {
+                console.log("Audio not supported or blocked");
+            }
+        }
+
+        function startGame(e) {
+            e.preventDefault();
+            const input = document.getElementById('student-name');
+            if (!input.value.trim()) return;
+
+            studentName = input.value.trim();
+            document.getElementById('display-student-name').innerText = studentName;
+            
+            // Switch screen
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-gameplay').classList.remove('hidden');
+            document.getElementById('screen-gameplay').classList.add('flex');
+
+            currentLevel = 1;
+            score = 0;
+            stageQuestionIndex = 0;
+            updateScoreUI();
+            loadLevel();
+        }
+
+        function updateScoreUI() {
+            document.getElementById('current-score').innerText = arabicNumerals[score] || score;
+            document.getElementById('current-level-num').innerText = arabicNumerals[currentLevel];
+        }
+
+        function showFeedback(message, isSuccess) {
+            const banner = document.getElementById('feedback-banner');
+            banner.innerText = message;
+            banner.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            if (isSuccess) {
+                banner.classList.add('bg-emerald-100', 'text-emerald-800');
+                playSound('correct');
+            } else {
+                banner.classList.add('bg-rose-100', 'text-rose-800');
+                playSound('wrong');
+            }
+
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 1200);
+        }
+
+        function loadLevel() {
+            isAnswering = false;
+            updateScoreUI();
+            const container = document.getElementById('stage-content');
+            container.innerHTML = '';
+
+            if (currentLevel === 1) {
+                renderStage1CountAndSelect();
+            } else if (currentLevel === 2) {
+                renderStage2MissingNumber();
+            } else if (currentLevel === 3) {
+                renderStage3BalloonPop();
+            } else if (currentLevel === 4) {
+                renderStage4WordMatching();
+            } else {
+                finishGame();
+            }
+        }
+
+        // =========================================================================
+        // STAGE 1: العد والتمييز (عد الأشكال واختر الرقم الهندي الصحيح)
+        // =========================================================================
+        function renderStage1CountAndSelect() {
+            document.getElementById('level-title').innerText = "المرحلة الأولى: عُدّ واكْتَشِفْ 🎯";
+            document.getElementById('level-instruction').innerText = "عُدَّ العَناصِرَ فِي المَجْموعَةِ ثُمَّ اضْغَطْ عَلَى الرَّقَمِ الصَّحيحِ:";
+
+            // Pick a random count between 1 and 5
+            const targetCount = Math.floor(Math.random() * 5) + 1;
+            const randomIcon = cuteIcons[Math.floor(Math.random() * cuteIcons.length)];
+
+            // Create Visual Box
+            const box = document.createElement('div');
+            box.className = "bg-amber-50 border-4 border-dashed border-amber-300 rounded-3xl p-6 mb-6 flex flex-wrap justify-center items-center gap-4 max-w-md min-h-[120px] shadow-inner";
+
+            for (let i = 0; i < targetCount; i++) {
+                const item = document.createElement('span');
+                item.className = "text-4xl md:text-5xl animate-bounce";
+                item.style.animationDelay = `${i * 0.15}s`;
+                item.innerText = randomIcon;
+                box.appendChild(item);
+            }
+
+            // Create Option Buttons 1-5
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = "grid grid-cols-5 gap-3 w-full max-w-md";
+
+            for (let num = 1; num <= 5; num++) {
+                const btn = document.createElement('button');
+                btn.className = "bg-indigo-500 hover:bg-indigo-600 text-white font-black text-2xl md:text-3xl py-3 rounded-2xl shadow-lg border-b-4 border-indigo-800 transition active:scale-95";
+                btn.innerText = arabicNumerals[num];
+                btn.onclick = () => checkStage1Answer(num, targetCount);
+                optionsGrid.appendChild(btn);
+            }
+
+            const container = document.getElementById('stage-content');
+            container.appendChild(box);
+            container.appendChild(optionsGrid);
+        }
+
+        function checkStage1Answer(selected, target) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            if (selected === target) {
+                score++;
+                showFeedback(`رائع يا ${studentName}! الإجابة صحيحة 🎉`, true);
+                stageQuestionIndex++;
+                setTimeout(() => {
+                    if (stageQuestionIndex >= 3) {
+                        currentLevel++;
+                        stageQuestionIndex = 0;
+                    }
+                    loadLevel();
+                }, 1200);
+            } else {
+                showFeedback("حاول مرة أخرى يا بطل! يمكنك عدُّها بتمهّل 💪", false);
+                setTimeout(() => { isAnswering = false; }, 1200);
+            }
+        }
+
+        // =========================================================================
+        // STAGE 2: أكمل السلسلة العدّدية (العدد المفقود)
+        // =========================================================================
+        function renderStage2MissingNumber() {
+            document.getElementById('level-title').innerText = "المرحلة الثانية: العَدَدُ المَفْقود 🔍";
+            document.getElementById('level-instruction').innerText = "اكْتَشِفِ العَدَدَ المَفْقودَ لِتَكْتَمِلَ السِّلْسِلَةُ:";
+
+            // Pick a missing index from 1..5
+            const missingNum = Math.floor(Math.random() * 5) + 1;
+
+            const lineBox = document.createElement('div');
+            lineBox.className = "flex justify-center items-center gap-2 md:gap-4 my-6 w-full max-w-lg";
+
+            for (let i = 1; i <= 5; i++) {
+                const card = document.createElement('div');
+                if (i === missingNum) {
+                    card.className = "w-12 h-14 md:w-16 md:h-20 bg-yellow-300 border-4 border-yellow-500 rounded-2xl flex items-center justify-center font-black text-2xl md:text-4xl text-amber-900 shadow-md animate-pulse-slow";
+                    card.innerText = '؟';
+                } else {
+                    card.className = "w-12 h-14 md:w-16 md:h-20 bg-white border-4 border-emerald-400 rounded-2xl flex items-center justify-center font-black text-2xl md:text-4xl text-emerald-800 shadow-md";
+                    card.innerText = arabicNumerals[i];
+                }
+                lineBox.appendChild(card);
+            }
+
+            // Options
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = "grid grid-cols-5 gap-3 w-full max-w-md mt-4";
+
+            for (let num = 1; num <= 5; num++) {
+                const btn = document.createElement('button');
+                btn.className = "bg-teal-500 hover:bg-teal-600 text-white font-black text-2xl md:text-3xl py-3 rounded-2xl shadow-lg border-b-4 border-teal-800 transition active:scale-95";
+                btn.innerText = arabicNumerals[num];
+                btn.onclick = () => checkStage2Answer(num, missingNum);
+                optionsGrid.appendChild(btn);
+            }
+
+            const container = document.getElementById('stage-content');
+            container.appendChild(lineBox);
+            container.appendChild(optionsGrid);
+        }
+
+        function checkStage2Answer(selected, target) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            if (selected === target) {
+                score++;
+                showFeedback("إجابة مذهلة! أنت ذكي جداً ⭐", true);
+                stageQuestionIndex++;
+                setTimeout(() => {
+                    if (stageQuestionIndex >= 3) {
+                        currentLevel++;
+                        stageQuestionIndex = 0;
+                    }
+                    loadLevel();
+                }, 1200);
+            } else {
+                showFeedback("فكر جيداً في ترتيب الأرقام من ١ إلى ٥ 🤔", false);
+                setTimeout(() => { isAnswering = false; }, 1200);
+            }
+        }
+
+        // =========================================================================
+        // STAGE 3: صيد البالونات السريعة
+        // =========================================================================
+        let balloonTimer = null;
+
+        function renderStage3BalloonPop() {
+            document.getElementById('level-title').innerText = "المرحلة الثالثة: صَيَّادُ البالونات 🎈";
+            const targetNum = Math.floor(Math.random() * 5) + 1;
+            document.getElementById('level-instruction').innerHTML = `اصْطَدِ البالونَ الَّذي يَحْمِلُ الرَّقَمَ: <span class="text-2xl text-rose-600 font-black px-2 bg-rose-100 rounded-lg">${arabicNumerals[targetNum]}</span>`;
+
+            const area = document.createElement('div');
+            area.className = "relative w-full h-[240px] bg-sky-100 rounded-3xl border-4 border-sky-300 overflow-hidden my-2 shadow-inner";
+            area.id = "balloon-area";
+
+            const container = document.getElementById('stage-content');
+            container.appendChild(area);
+
+            // Spawn balloons
+            spawnBalloons(targetNum);
+        }
+
+        function spawnBalloons(targetNum) {
+            const area = document.getElementById('balloon-area');
+            if (!area) return;
+
+            const colors = ['bg-rose-400', 'bg-amber-400', 'bg-emerald-400', 'bg-indigo-400', 'bg-purple-400'];
+
+            for (let i = 0; i < 7; i++) {
+                const balloon = document.createElement('div');
+                const val = (i % 5) + 1;
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                balloon.className = `balloon w-16 h-20 md:w-20 md:h-24 ${randomColor} rounded-full text-white font-black text-2xl md:text-3xl flex items-center justify-center shadow-lg border-2 border-white`;
+                balloon.style.left = `${10 + (i * 13)}%`;
+                balloon.style.animationDuration = `${5 + Math.random() * 4}s`;
+                balloon.innerText = arabicNumerals[val];
+
+                balloon.onclick = () => {
+                    playSound('pop');
+                    if (val === targetNum) {
+                        score++;
+                        showFeedback("ممتاز! صيد رائع للبالون الصحيح 🎈✨", true);
+                        stageQuestionIndex++;
+                        setTimeout(() => {
+                            if (stageQuestionIndex >= 3) {
+                                currentLevel++;
+                                stageQuestionIndex = 0;
+                            }
+                            loadLevel();
+                        }, 1000);
+                    } else {
+                        showFeedback("هذا بالون آخر، ابحث عن الرقم المطلوب! 🎈", false);
+                    }
+                };
+
+                area.appendChild(balloon);
+            }
+        }
+
+        // =========================================================================
+        // STAGE 4: مطابقة الرقم بالكلمة (مطابقة اللفظ مع الرمز)
+        // =========================================================================
+        function renderStage4WordMatching() {
+            document.getElementById('level-title').innerText = "المرحلة الرابعة: طابِقِ الكَلِمَةَ بالرَّقَمِ 📖";
+            document.getElementById('level-instruction').innerText = "اخْتَرِ الكَلِمَةَ المَكْتوبَةَ الصَّحيحَةَ الَّتي تُعَبِّرُ عَنِ الرَّقَمِ:";
+
+            const targetNum = Math.floor(Math.random() * 5) + 1;
+
+            const card = document.createElement('div');
+            card.className = "w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-amber-300 to-yellow-500 rounded-3xl border-4 border-white shadow-xl flex items-center justify-center text-5xl md:text-6xl font-black text-amber-950 mb-6 animate-pulse-slow";
+            card.innerText = arabicNumerals[targetNum];
+
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-lg";
+
+            // Create 3 choices (1 correct, 2 distractors)
+            let choices = [targetNum];
+            while (choices.length < 3) {
+                let r = Math.floor(Math.random() * 5) + 1;
+                if (!choices.includes(r)) choices.push(r);
+            }
+            // Shuffle
+            choices.sort(() => Math.random() - 0.5);
+
+            choices.forEach(num => {
+                const btn = document.createElement('button');
+                btn.className = "bg-purple-600 hover:bg-purple-700 text-white font-black text-xl md:text-2xl py-3 px-4 rounded-2xl shadow-lg border-b-4 border-purple-900 transition active:scale-95";
+                btn.innerText = numberWords[num];
+                btn.onclick = () => checkStage4Answer(num, targetNum);
+                grid.appendChild(btn);
+            });
+
+            const container = document.getElementById('stage-content');
+            container.appendChild(card);
+            container.appendChild(grid);
+        }
+
+        function checkStage4Answer(selected, target) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            if (selected === target) {
+                score++;
+                showFeedback("إجابة قاطعة ورائعة! أنت بطل الأرقام 🎉", true);
+                stageQuestionIndex++;
+                setTimeout(() => {
+                    if (stageQuestionIndex >= 3) {
+                        currentLevel++;
+                        stageQuestionIndex = 0;
+                    }
+                    loadLevel();
+                }, 1200);
+            } else {
+                showFeedback("اقرأ الكلمة بتمهّل واختَرْ الكلمة المناسبة ✍️", false);
+                setTimeout(() => { isAnswering = false; }, 1200);
+            }
+        }
+
+        function finishGame() {
+            document.getElementById('screen-gameplay').classList.add('hidden');
+            document.getElementById('screen-victory').classList.remove('hidden');
+
+            document.getElementById('cert-student-name').innerText = studentName;
+            document.getElementById('cert-score').innerText = `${arabicNumerals[score] || score} من ${arabicNumerals[12]}`;
+
+            playSound('victory');
+
+            // Launch Confetti
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('student-name').value = '';
+        }
+    </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>

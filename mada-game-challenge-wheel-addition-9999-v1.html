@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عجلة التحدي: الجمع ضمن ٩٩٩٩ مع الحمل - الصف الثالث</title>
+
+    <!-- Tailwind CSS CDN -->
+<!-- FontAwesome Icons -->
+
+<!-- Google Fonts: Cairo & Tajawal -->
+
+<!-- Canvas Confetti -->
+<style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #090d16 0%, #172554 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.125);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 3D Wheel Design */
+        .wheel-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        @media (min-width: 640px) {
+            .wheel-container {
+                width: 400px;
+                height: 400px;
+            }
+        }
+
+        #wheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.3);
+            transition: transform 4s cubic-bezier(0.15, 0.99, 0.18, 0.99);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 36px solid #ef4444;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.6));
+        }
+
+        /* 3D Effect Buttons */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.4);
+            position: relative;
+            top: 0;
+        }
+        .btn-3d:active {
+            top: 4px;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+    </style>
+
+<style id="mada-offline-css">
+*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,p,figure,blockquote{margin:0;font-size:inherit;font-weight:inherit}
+button,input,select,textarea{font:inherit;color:inherit;background:transparent}
+button{cursor:pointer}
+img,svg,canvas,video{max-width:100%;height:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-decoration:inherit}
+.fa-solid,.fa-regular,.fa-brands{font-style:normal;display:inline-block;line-height:1}
+@keyframes madaBounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}
+@keyframes madaPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes madaSpin{to{transform:rotate(360deg)}}
+@keyframes madaPing{75%,100%{transform:scale(2);opacity:0}}
+@keyframes madaFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html,body{overflow-x:hidden;max-width:100%}
+div,section,header,footer,main,article,aside,nav{min-width:0}
+button{min-height:44px}
+.mada-credit{text-align:center;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.9;
+ background:rgba(0,0,0,.08);color:inherit;position:relative;z-index:5}
+@media(max-width:640px){
+ .wheel-container{width:min(320px,86vw)!important;height:auto!important;aspect-ratio:1}
+ .board{grid-template-columns:1fr!important}
+ h1{overflow-wrap:break-word}
+}
+
+.absolute{position:absolute}
+.backdrop-blur-sm{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.bg-amber-500\/20{background-color:rgba(245,158,11,0.2)}
+.bg-black\/75{background-color:rgba(0,0,0,0.75)}
+.bg-blue-500\/20{background-color:rgba(59,130,246,0.2)}
+.bg-blue-500\/25{background-color:rgba(59,130,246,0.25)}
+.bg-blue-950\/40{background-color:rgba(23,37,84,0.4)}
+.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
+.bg-emerald-950\/40{background-color:rgba(2,44,34,0.4)}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-from,transparent),var(--tw-via,var(--tw-from,transparent)),var(--tw-to,transparent))}
+.bg-rose-500\/20{background-color:rgba(244,63,94,0.2)}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-800\/80{background-color:rgba(30,41,59,0.8)}
+.bg-slate-800\/90{background-color:rgba(30,41,59,0.9)}
+.bg-slate-900\/40{background-color:rgba(15,23,42,0.4)}
+.bg-slate-900\/60{background-color:rgba(15,23,42,0.6)}
+.bg-slate-900\/80{background-color:rgba(15,23,42,0.8)}
+.block{display:block}
+.border{border-width:1px;border-style:solid}
+.border-2{border-width:2px;border-style:solid}
+.border-amber-500\/30{border-color:rgba(245,158,11,0.3)}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-blue-500\/30{border-color:rgba(59,130,246,0.3)}
+.border-blue-500\/40{border-color:rgba(59,130,246,0.4)}
+.border-emerald-500\/30{border-color:rgba(16,185,129,0.3)}
+.border-emerald-500\/40{border-color:rgba(16,185,129,0.4)}
+.border-rose-500\/40{border-color:rgba(244,63,94,0.4)}
+.border-slate-700{border-color:#334155}
+.border-slate-700\/80{border-color:rgba(51,65,85,0.8)}
+.border-slate-800{border-color:#1e293b}
+.drop-shadow{filter:drop-shadow(0 1px 2px rgba(0,0,0,.1))}
+.fa-arrows-spin::before{content:"🔄"}
+.fa-chalkboard-user::before{content:"🧑‍🏫"}
+.fa-circle-check::before{content:"✅"}
+.fa-circle-info::before{content:"ℹ️"}
+.fa-circle-xmark::before{content:"❌"}
+.fa-clock::before{content:"🕐"}
+.fa-clock-rotate-left::before{content:"↩️"}
+.fa-creative-commons::before{content:"©"}
+.fa-graduation-cap::before{content:"🎓"}
+.fa-play::before{content:"▶️"}
+.fa-rotate-right::before{content:"↻"}
+.fa-school::before{content:"🏫"}
+.fa-star::before{content:"⭐"}
+.fa-trophy::before{content:"🏆"}
+.fa-volume-high::before{content:"🔊"}
+.fa-volume-xmark::before{content:"🔇"}
+.fa-xmark::before{content:"✖"}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.focus\:border-blue-500:focus{border-color:#3b82f6}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.from-amber-400{--tw-from:#fbbf24}
+.from-amber-500{--tw-from:#f59e0b}
+.from-blue-600{--tw-from:#2563eb}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-6{gap:1.5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.group:hover .group-hover\:border-blue-400{border-color:#60a5fa}
+.group:hover .group-hover\:text-blue-300{color:#93c5fd}
+.h-10{height:2.5rem}
+.h-12{height:3.0rem}
+.h-24{height:6.0rem}
+.h-8{height:2.0rem}
+.hidden{display:none}
+.hover\:bg-slate-700:hover{background-color:#334155}
+.hover\:bg-slate-700\/90:hover{background-color:rgba(51,65,85,0.9)}
+.hover\:from-amber-600:hover{--tw-from:#d97706}
+.hover\:from-blue-700:hover{--tw-from:#1d4ed8}
+.hover\:text-white:hover{color:#ffffff}
+.hover\:to-indigo-700:hover{--tw-to:#4338ca}
+.hover\:to-orange-600:hover{--tw-to:#ea580c}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+.max-w-4xl{max-width:56rem}
+.max-w-md{max-width:28rem}
+.max-w-xl{max-width:36rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.min-h-screen{min-height:100vh}
+.ml-1{margin-left:0.25rem}
+.ml-2{margin-left:0.5rem}
+.mr-1{margin-right:0.25rem}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-2{margin-top:0.5rem;margin-bottom:0.5rem}
+.my-auto{margin-top:auto;margin-bottom:auto}
+.opacity-50{opacity:0.5}
+.outline-none{outline:2px solid transparent;outline-offset:2px}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1.0rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-2{padding-bottom:0.5rem}
+.pb-3{padding-bottom:0.75rem}
+.placeholder-slate-500::placeholder{color:#64748b}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2.0rem;padding-right:2.0rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-4{padding-top:1.0rem;padding-bottom:1.0rem}
+.relative{position:relative}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-xl{border-radius:.75rem}
+.shadow-amber-500\/20{box-shadow:0 10px 15px -3px rgba(245,158,11,0.2),0 4px 6px -4px rgba(245,158,11,0.2)}
+.shadow-amber-500\/30{box-shadow:0 10px 15px -3px rgba(245,158,11,0.3),0 4px 6px -4px rgba(245,158,11,0.3)}
+.shadow-blue-500\/30{box-shadow:0 10px 15px -3px rgba(59,130,246,0.3),0 4px 6px -4px rgba(59,130,246,0.3)}
+.shadow-blue-600\/40{box-shadow:0 10px 15px -3px rgba(37,99,235,0.4),0 4px 6px -4px rgba(37,99,235,0.4)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.sm\:p-4{padding:1.0rem}}
+@media(min-width:640px){.sm\:p-8{padding:2.0rem}}
+@media(min-width:640px){.sm\:text-2xl{font-size:1.5rem;line-height:1.35}}
+@media(min-width:640px){.sm\:text-3xl{font-size:1.875rem;line-height:1.35}}
+@media(min-width:640px){.sm\:text-lg{font-size:1.125rem;line-height:1.35}}
+@media(min-width:640px){.sm\:text-sm{font-size:.875rem;line-height:1.35}}
+.space-y-1>*+*{margin-top:0.25rem}
+.space-y-2>*+*{margin-top:0.5rem}
+.space-y-3>*+*{margin-top:0.75rem}
+.space-y-4>*+*{margin-top:1.0rem}
+.space-y-5>*+*{margin-top:1.25rem}
+.space-y-6>*+*{margin-top:1.5rem}
+.text-2xl{font-size:1.5rem;line-height:1.35}
+.text-5xl{font-size:3rem;line-height:1.35}
+.text-\[11px\]{font-size:11px}
+.text-amber-300{color:#fcd34d}
+.text-amber-400{color:#fbbf24}
+.text-base{font-size:1rem;line-height:1.35}
+.text-blue-200\/90{color:rgba(191,219,254,0.9)}
+.text-blue-300{color:#93c5fd}
+.text-blue-400{color:#60a5fa}
+.text-center{text-align:center}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-400{color:#34d399}
+.text-lg{font-size:1.125rem;line-height:1.35}
+.text-right{text-align:right}
+.text-rose-300{color:#fda4af}
+.text-rose-400{color:#fb7185}
+.text-slate-100{color:#f1f5f9}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-500{color:#64748b}
+.text-slate-950{color:#020617}
+.text-sm{font-size:.875rem;line-height:1.35}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.35}
+.text-xs{font-size:.75rem;line-height:1.35}
+.to-indigo-600{--tw-to:#4f46e5}
+.to-orange-500{--tw-to:#f97316}
+.to-yellow-500{--tw-to:#eab308}
+.tracking-wider{letter-spacing:0.05em}
+.transition{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms}
+.w-10{width:2.5rem}
+.w-12{width:3.0rem}
+.w-24{width:6.0rem}
+.w-8{width:2.0rem}
+.w-full{width:100%}
+.z-50{z-index:50}</style>
+
+<style id="mada-fa-fallback">.fa-solid,.fas,.far,.fab,.fa-regular{font-style:normal;display:inline-flex;align-items:center;line-height:1}.fa-anchor::before{content:"⚓"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-rotate-left::before{content:"↺"}.fa-arrow-rotate-right::before{content:"↻"}.fa-arrow-up-1-9::before{content:"⇅"}.fa-arrows-spin::before{content:"🔄"}.fa-award::before{content:"🏅"}.fa-bolt::before{content:"⚡"}.fa-bullseye::before{content:"🎯"}.fa-calculator::before{content:"🧮"}.fa-caret-down::before{content:"▼"}.fa-certificate::before{content:"📜"}.fa-chalkboard-teacher::before{content:"👨‍🏫"}.fa-chalkboard-user::before{content:"👨‍🏫"}.fa-check::before{content:"✔"}.fa-check-circle::before{content:"✅"}.fa-child-reaching::before{content:"🙋"}.fa-circle::before{content:"⚪"}.fa-circle-check::before{content:"✅"}.fa-circle-info::before{content:"ℹ️"}.fa-circle-play::before{content:"▶️"}.fa-circle-xmark::before{content:"❌"}.fa-clipboard-check::before{content:"📋"}.fa-clock::before{content:"🕐"}.fa-clock-rotate-left::before{content:"🕘"}.fa-coins::before{content:"🪙"}.fa-compass::before{content:"🧭"}.fa-creative-commons::before{content:"🅭"}.fa-crown::before{content:"👑"}.fa-dice::before{content:"🎲"}.fa-dice-d6::before{content:"🎲"}.fa-flag-checkered::before{content:"🏁"}.fa-gem::before{content:"💎"}.fa-graduation-cap::before{content:"🎓"}.fa-grid-2::before{content:"▦"}.fa-hourglass-end::before{content:"⏳"}.fa-house::before{content:"🏠"}.fa-key::before{content:"🔑"}.fa-layer-group::before{content:"🧱"}.fa-leaf::before{content:"🍃"}.fa-lightbulb::before{content:"💡"}.fa-lock::before{content:"🔒"}.fa-magnifying-glass::before{content:"🔍"}.fa-map-location-dot::before{content:"📍"}.fa-pen-tool::before{content:"✒️"}.fa-play::before{content:"▶️"}.fa-print::before{content:"🖨️"}.fa-question::before{content:"❓"}.fa-rotate::before{content:"↻"}.fa-rotate-right::before{content:"↻"}.fa-route::before{content:"🧭"}.fa-school::before{content:"🏫"}.fa-seedling::before{content:"🌱"}.fa-shapes::before{content:"🔷"}.fa-square-check::before{content:"✅"}.fa-star::before{content:"⭐"}.fa-stopwatch::before{content:"⏱️"}.fa-times-circle::before{content:"❌"}.fa-trophy::before{content:"🏆"}.fa-user::before{content:"👤"}.fa-user-graduate::before{content:"🧑‍🎓"}.fa-users::before{content:"👥"}.fa-volume-high::before{content:"🔊"}.fa-volume-xmark::before{content:"🔇"}.fa-xmark::before{content:"✖️"}</style>
+</head>
+<body class="flex flex-col min-h-screen justify-between items-center p-2 sm:p-4">
+<!-- Header Controls & Branding -->
+    <header class="w-full max-w-4xl flex justify-between items-center p-3 mb-2 glass-card rounded-2xl">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/25 text-blue-400 flex items-center justify-center text-2xl font-black border border-blue-500/40">
+                ➕
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-black text-blue-300 leading-tight">عجلة التحدي: الجمع ضمن ٩٩٩٩ مع الحمل</h1>
+                <p class="text-xs text-amber-300 font-bold mt-0.5">
+                    <i class="mada-icon mada-ic-chalkboard-user ml-1"></i> إعداد الأستاذ: محمد أحمد ابو عره | مدرسة ذكور ابن الهيثم الأساسية
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="soundToggleBtn" onclick="toggleAudio()" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-400 flex items-center justify-center border border-slate-700 transition" title="الصوت">
+                <i class="mada-icon mada-ic-volume-high text-lg"></i>
+            </button>
+            <button onclick="showInfoModal()" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-blue-400 flex items-center justify-center border border-slate-700 transition" title="معلومات البطاقة والدرس">
+                <i class="mada-icon mada-ic-circle-info text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Screen 1: Welcome & Player Registration -->
+    <section id="startScreen" class="w-full max-w-xl my-auto glass-card rounded-3xl p-6 sm:p-8 text-center animate-float">
+        <div class="w-24 h-24 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-3xl mx-auto flex items-center justify-center shadow-lg shadow-blue-500/30 mb-5 text-5xl">
+            🧮
+        </div>
+        
+        <h2 class="text-2xl sm:text-3xl font-black mb-2 text-white">مرحباً بك يا بطل الرياضيات!</h2>
+        <p class="text-slate-300 text-xs sm:text-sm mb-6">استعد لخوض مغامرة عجلة الحظ في درس **الجمع ضمن ٩٩٩٩ مع الحمل** (الصف الثالث الأساسي). أُدخل اسمك للبدء بوقت مفتوح وتحدٍّ ممتع!</p>
+
+        <div class="space-y-4 mb-6">
+            <div class="text-right">
+                <label class="block text-xs font-bold text-blue-300 mb-1 mr-1">اسم البطل / البطلة:</label>
+                <input type="text" id="playerNameInput" placeholder="اكتب اسمك هنا..." class="w-full bg-slate-900/80 border-2 border-slate-700 focus:border-blue-500 rounded-2xl px-4 py-3 text-white placeholder-slate-500 outline-none transition-all text-center text-lg font-bold">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs text-slate-300 bg-slate-900/40 p-3 rounded-2xl border border-slate-800">
+                <div class="flex items-center gap-2"><i class="mada-icon mada-ic-trophy text-amber-400"></i> ٨ تحديات متدرجة</div>
+                <div class="flex items-center gap-2"><i class="mada-icon mada-ic-clock-rotate-left text-blue-400"></i> وقت مفتوح بدون عجلة</div>
+                <div class="flex items-center gap-2"><i class="mada-icon mada-ic-star text-amber-300"></i> تغذية راجعة فورية</div>
+                <div class="flex items-center gap-2"><i class="mada-icon mada-ic-school text-emerald-400"></i> الصف الثالث الأساسي</div>
+            </div>
+        </div>
+
+        <button onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-lg rounded-2xl btn-3d shadow-blue-600/40">
+            <i class="mada-icon mada-ic-play ml-2"></i> ابدأ المغامرة الآن
+        </button>
+    </section>
+
+    <!-- Screen 2: Wheel & Challenge Dashboard -->
+    <section id="gameScreen" class="w-full max-w-4xl hidden my-auto space-y-4">
+        
+        <!-- Scoreboard & Progress -->
+        <div class="glass-card p-4 rounded-2xl flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-2xl">
+                    👑
+                </div>
+                <div>
+                    <span class="text-xs text-slate-400 block">البطل المشارك</span>
+                    <span id="displayPlayerName" class="font-bold text-amber-400 text-lg">طالب مجتهد</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="text-center">
+                    <span class="text-xs text-slate-400 block">النقاط المكتسبة</span>
+                    <span id="scoreDisplay" class="font-black text-2xl text-emerald-400">٠</span>
+                </div>
+                <div class="text-center">
+                    <span class="text-xs text-slate-400 block">التحديات المتبقية</span>
+                    <span id="remainingCount" class="font-black text-2xl text-blue-400">٨</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wheel Section -->
+        <div id="wheelSection" class="glass-card p-6 sm:p-8 rounded-3xl text-center space-y-6">
+            <h3 class="text-xl font-bold text-slate-200">أدر العجلة لاختيار سؤال جمع جديد!</h3>
+            
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+            </div>
+
+            <button id="spinBtn" onclick="spinWheel()" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-black text-xl rounded-2xl btn-3d shadow-amber-500/30">
+                <i class="mada-icon mada-ic-arrows-spin ml-2"></i> أدر العجلة الآن!
+            </button>
+        </div>
+
+        <!-- Question View (Initially Hidden) -->
+        <div id="questionSection" class="glass-card p-6 sm:p-8 rounded-3xl hidden space-y-5">
+            <!-- Level & Points Header -->
+            <div class="flex justify-between items-center border-b border-slate-700/80 pb-3">
+                <div class="flex items-center gap-2">
+                    <span id="difficultyBadge" class="px-3 py-1 rounded-xl text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                        مستوى متطور
+                    </span>
+                    <span id="pointsBadge" class="px-3 py-1 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        ١٥٠ نقطة
+                    </span>
+                </div>
+                <div class="text-xs text-emerald-400 font-bold bg-emerald-950/40 px-3 py-1 rounded-xl border border-emerald-500/30">
+                    <i class="mada-icon mada-ic-clock ml-1"></i> وقت مفتوح (تأنى في الإجابة)
+                </div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="space-y-3">
+                <h3 id="questionCategory" class="text-xs font-bold text-blue-400">فئة التحدي</h3>
+                <p id="questionText" class="text-lg sm:text-2xl font-extrabold text-white leading-relaxed">نص المسألة الرياضية...</p>
+                <div id="questionMathBox" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-700/80 text-center font-mono text-2xl sm:text-3xl font-black text-amber-300 tracking-wider">
+                    <!-- Math display if needed -->
+                </div>
+            </div>
+
+            <!-- Options / Interactive Area -->
+            <div id="answersContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <!-- Buttons injected via JS -->
+            </div>
+
+            <!-- Dynamic Feedback Box -->
+            <div id="feedbackBox" class="hidden p-4 rounded-2xl text-center font-bold text-sm transition-all"></div>
+        </div>
+
+    </section>
+
+    <!-- Screen 3: Final Results & Evaluation -->
+    <section id="resultsScreen" class="w-full max-w-xl hidden my-auto glass-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
+        <div class="w-24 h-24 bg-gradient-to-tr from-amber-400 to-yellow-500 rounded-full mx-auto flex items-center justify-center shadow-xl shadow-amber-500/20 text-5xl">
+            🏆
+        </div>
+
+        <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mb-1">أنجزت التحدي ببراعة!</h2>
+            <p id="resultSubtitle" class="text-slate-300 text-sm">لقد أتقنت مهارات الجمع ضمن ٩٩٩٩ مع الحمل بنجاح تام</p>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800 space-y-3">
+            <div class="flex justify-between items-center text-sm border-b border-slate-800 pb-2">
+                <span class="text-slate-400">اسم الطالب البطل:</span>
+                <span id="finalPlayerName" class="font-bold text-amber-400">---</span>
+            </div>
+            <div class="flex justify-between items-center text-sm border-b border-slate-800 pb-2">
+                <span class="text-slate-400">مجموع النقاط:</span>
+                <span id="finalScore" class="font-black text-2xl text-emerald-400">٠</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-400">التقدير التعليمي:</span>
+                <span id="finalRank" class="font-bold text-blue-300">عبقري الرياضيات</span>
+            </div>
+        </div>
+
+        <!-- Teacher Note -->
+        <div class="bg-blue-950/40 border border-blue-500/30 rounded-2xl p-4 text-right text-xs text-blue-200/90 space-y-1">
+            <p class="font-bold text-blue-300 mb-1"><i class="mada-icon mada-ic-graduation-cap ml-1"></i> إعداد وتحضير:</p>
+            <p class="font-bold text-amber-300 text-sm">الأستاذ: محمد أحمد ابو عره</p>
+            <p class="text-slate-400">مدرسة ذكور ابن الهيثم الأساسية</p>
+        </div>
+
+        <button onclick="restartGame()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-lg rounded-2xl btn-3d">
+            <i class="mada-icon mada-ic-rotate-right ml-2"></i> إعادة اللعب وتحدٍّ جديد
+        </button>
+    </section>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 text-right space-y-4 border border-slate-700">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                <h3 class="text-lg font-bold text-blue-300">بطاقة اللعبة والدرس</h3>
+                <button onclick="hideInfoModal()" class="text-slate-400 hover:text-white"><i class="mada-icon mada-ic-xmark text-xl"></i></button>
+            </div>
+            <div class="text-sm space-y-2 text-slate-300">
+                <p><strong>المادة:</strong> الرياضيات | الصف الثالث الأساسي</p>
+                <p><strong>عنوان الدرس:</strong> الجمع ضمن ٩٩٩٩ مع الحمل</p>
+                <p><strong>الأهداف التعليمية:</strong> إتقان جمع عددين من أربعة منازل مع إعادة الإحلال (الحمل) للمنازل المجاورة بدقة.</p>
+                <p class="text-amber-300 font-bold"><strong>إعداد:</strong> الأستاذ محمد أحمد ابو عره</p>
+                <p class="text-slate-400 text-xs">مدرسة ذكور ابن الهيثم الأساسية</p>
+
+                <hr class="border-slate-700 opacity-50 my-2">
+
+                <div class="pt-1">
+                    <p class="font-bold text-slate-200 text-xs mb-1">ترخيص الاستخدام والرخصة الرقمية:</p>
+                    <div class="flex items-center gap-2 bg-slate-900/80 p-2.5 rounded-xl border border-slate-700">
+                        <i class="fa-creative-commons text-2xl text-blue-400"></i>
+                        <span class="text-xs text-slate-300 font-mono font-bold">CC BY-NC-ND 4.0</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                        نسب المصنع - غير تجاري - منع الاشتقاق (CC BY-NC-ND). يُسمح بتداول هذا المحتوى للأغراض التعليمية غير التجارية بشرط نسبه لصاحبه وعدم التعديل عليه.
+                    </p>
+                </div>
+            </div>
+            <button onclick="hideInfoModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-sm border border-slate-700">
+                إغلاق
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer with Author & License Details -->
+    <footer class="w-full max-w-4xl text-center text-xs text-slate-400 py-3 space-y-1">
+        <p class="font-bold text-slate-300">
+            إعداد الأستاذ: <span class="text-amber-300">محمد أحمد ابو عره</span> - مدرسة ذكور ابن الهيثم الأساسية
+        </p>
+        <div class="flex items-center justify-center gap-2 text-[11px] text-slate-500">
+            <span>حقوق الطبع والتوزيع محفوظة © ٢٠٢٦</span>
+            <span>•</span>
+            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" class="hover:text-blue-400 transition flex items-center gap-1">
+                <i class="fa-creative-commons"></i> CC BY-NC-ND 4.0
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        /* Helper function to convert English digits to Arabic-Indic digits */
+        function toArabicDigits(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return num.toString().replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        /* SOUND SYNTHESIZER USING WEB AUDIO API */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            
+            if (type === 'spin') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'correct') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.1);
+                osc.frequency.setValueAtTime(783.99, now + 0.2);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'wrong') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.setValueAtTime(160, now + 0.15);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            btn.innerHTML = soundEnabled ? 
+                '<i class="mada-icon mada-ic-volume-high text-lg"></i>' : 
+                '<i class="mada-icon mada-ic-volume-xmark text-lg text-rose-400"></i>';
+        }
+
+        /* Questions Bank focused on Grade 3 Math: Addition within 9999 with Regrouping (Carrying) */
+        const questionsPool = [
+            {
+                id: 1,
+                category: "تحدي جمع الآحاد مع الحمل",
+                difficulty: "متوسط",
+                points: 100,
+                text: "أوجد ناتج الجمع الآتي: ٤٥٢٨ + ٢٣١٧ =",
+                mathDisplay: "٤٥٢٨ + ٢٣١٧ =",
+                options: ["٦٨٣٥", "٦٨٤٥", "٦٧٤٥", "٥٨٤٥"],
+                correct: 1, // 4528 + 2317 = 6845 (8+7=15 -> 5 carry 1; 2+1+1=4; 5+3=8; 4+2=6)
+                color: "#3b82f6"
+            },
+            {
+                id: 2,
+                category: "تحدي جمع العشرات مع الحمل",
+                difficulty: "متوسط",
+                points: 150,
+                text: "احسب ناتج المسألة التالية بدقة: ٣٤٥٦ + ١٢٨٢ =",
+                mathDisplay: "٣٤٥٦ + ١٢٨٢ =",
+                options: ["٤٧٣٨", "٤٦٣٨", "٤٧٢٨", "٥٧٣٨"],
+                correct: 0, // 3456 + 1282 = 4738 (6+2=8; 5+8=13 -> 3 carry 1; 4+2+1=7; 3+1=4)
+                color: "#10b981"
+            },
+            {
+                id: 3,
+                category: "تحدي الحمل المتكرر",
+                difficulty: "متقدم",
+                points: 200,
+                text: "ما هو مجموع العددين: ٥٦٧٨ + ٢٤٥٣ =",
+                mathDisplay: "٥٦٧٨ + ٢٤٥٣ =",
+                options: ["٨١٣١", "٨٠٣١", "٧١٣١", "٨٢٣١"],
+                correct: 0, // 5678 + 2453 = 8131 (8+3=11->1 carry 1; 7+5+1=13->3 carry 1; 6+4+1=11->1 carry 1; 5+2+1=8)
+                color: "#f59e0b"
+            },
+            {
+                id: 4,
+                category: "المسائل الحياتية واللفظية",
+                difficulty: "متقدم",
+                points: 200,
+                text: "مكتبة مدرسية تحتوي على (٣٧٤٥) كتاباً علمياً، وتم تزويدها بـ (٢١٨٧) كتاباً جديداً. كم أصبح إجمالي الكتب في المكتبة؟",
+                mathDisplay: "٣٧٤٥ + ٢١٨٧ =",
+                options: ["٥٨٣٢", "٥٩٣٢", "٦٩٣٢", "٥٩٢٢"],
+                correct: 1, // 3745 + 2187 = 5932 (5+7=12->2 carry 1; 4+8+1=13->3 carry 1; 7+1+1=9; 3+2=5)
+                color: "#8b5cf6"
+            },
+            {
+                id: 5,
+                category: "تحدي المئات مع الحمل",
+                difficulty: "متوسط",
+                points: 150,
+                text: "أوجد ناتج الجمع للعددين: ١٨٣٤ + ٤١٢٥ =",
+                mathDisplay: "١٨٣٤ + ٤١٢٥ =",
+                options: ["٥٩٥٩", "٥٩٤٩", "٦٩٥٩", "٥٨٥٩"],
+                correct: 0, // 1834 + 4125 = 5959 (4+5=9; 3+2=5; 8+1=9; 1+4=5)
+                color: "#ec4899"
+            },
+            {
+                id: 6,
+                category: "اكتشاف الخطأ وإصلاحه",
+                difficulty: "متقدم",
+                points: 200,
+                text: "أي من نواتج الجمع الآتية للعددين (٦٢٩٤ + ١٥٣٨) صحيح ومحسوب مع الحمل بصورة سليمة؟",
+                mathDisplay: "٦٢٩٤ + ١٥٣٨ =",
+                options: ["٧٨٢٢", "٧٨٣٢", "٧٧٢٢", "٨٨٣٢"],
+                correct: 1, // 6294 + 1538 = 7832 (4+8=12->2 carry 1; 9+3+1=13->3 carry 1; 2+5+1=8; 6+1=7)
+                color: "#06b6d4"
+            },
+            {
+                id: 7,
+                category: "تحدي الألوف والناتج الأكبر",
+                difficulty: "متقدم",
+                points: 200,
+                text: "احسب ناتج: ٤٦٨٩ + ٣٥٤٢ =",
+                mathDisplay: "٤٦٨٩ + ٣٥٤٢ =",
+                options: ["٨٢٣١", "٨١٣١", "٧٢٣١", "٨٣٣١"],
+                correct: 0, // 4689 + 3542 = 8231 (9+2=11->1 carry 1; 8+4+1=13->3 carry 1; 6+5+1=12->2 carry 1; 4+3+1=8)
+                color: "#14b8a6"
+            },
+            {
+                id: 8,
+                category: "تدريب شامل للجمع مع الحمل",
+                difficulty: "متوسط",
+                points: 150,
+                text: "أوجد ناتج جمع العددين: ٢٩١٥ + ٤٣٢٦ =",
+                mathDisplay: "٢٩١٥ + ٤٣٢٦ =",
+                options: ["٧٢٤١", "٧١٤١", "٧٢٣١", "٦٢٤١"],
+                correct: 0, // 2915 + 4326 = 7241 (5+6=11->1 carry 1; 1+2+1=4; 9+3=12->2 carry 1; 2+4+1=7)
+                color: "#eab308"
+            }
+        ];
+
+        let playerName = "";
+        let currentScore = 0;
+        let remainingQuestions = [...questionsPool];
+        let currentQuestion = null;
+        let isSpinning = false;
+        let currentRotation = 0;
+
+        // Draw Wheel Canvas dynamically based on available questions
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            const ctx = canvas.getContext('2d');
+            const numSlices = remainingQuestions.length;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = canvas.width / 2 - 10;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (numSlices === 0) return;
+
+            const sliceAngle = (Math.PI * 2) / numSlices;
+
+            for (let i = 0; i < numSlices; i++) {
+                const angle = i * sliceAngle;
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, angle, angle + sliceAngle);
+                ctx.closePath();
+
+                ctx.fillStyle = remainingQuestions[i].color;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#1e293b';
+                ctx.stroke();
+
+                // Text styling on wheel
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 13px Cairo";
+                ctx.shadowColor = "rgba(0,0,0,0.6)";
+                ctx.shadowBlur = 4;
+                
+                // Truncate long categories for wheel display
+                let label = remainingQuestions[i].category;
+                if (label.length > 14) label = label.substring(0, 13) + '..';
+                
+                ctx.fillText(label, radius - 15, 5);
+                ctx.restore();
+            }
+
+            // Draw Wheel Center Hub
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 38, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.stroke();
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.font = "bold 16px Cairo";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("٩٩٩٩+", centerX, centerY);
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('playerNameInput').value.trim();
+            if (!nameInput) {
+                alert("لطفاً أدخل اسمك البطل أولاً للبدء!");
+                return;
+            }
+            playerName = nameInput;
+            document.getElementById('displayPlayerName').innerText = playerName;
+            
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+
+            resetGameState();
+            drawWheel();
+        }
+
+        function resetGameState() {
+            currentScore = 0;
+            remainingQuestions = [...questionsPool];
+            document.getElementById('scoreDisplay').innerText = toArabicDigits(currentScore);
+            document.getElementById('remainingCount').innerText = toArabicDigits(remainingQuestions.length);
+            document.getElementById('wheelSection').classList.remove('hidden');
+            document.getElementById('questionSection').classList.add('hidden');
+        }
+
+        function spinWheel() {
+            if (isSpinning || remainingQuestions.length === 0) return;
+
+            isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+
+            const numSlices = remainingQuestions.length;
+            const sliceDegrees = 360 / numSlices;
+            const selectedIndex = Math.floor(Math.random() * numSlices);
+            
+            const extraRounds = 5 * 360; 
+            const targetDegree = extraRounds + (360 - (selectedIndex * sliceDegrees + sliceDegrees / 2) - 90);
+            
+            currentRotation += targetDegree;
+
+            const canvas = document.getElementById('wheelCanvas');
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            // Play spin sound effect
+            let spinTicks = 0;
+            const spinAudioInterval = setInterval(() => {
+                playSound('spin');
+                spinTicks++;
+                if (spinTicks > 22) clearInterval(spinAudioInterval);
+            }, 150);
+
+            setTimeout(() => {
+                isSpinning = false;
+                document.getElementById('spinBtn').disabled = false;
+                currentQuestion = remainingQuestions[selectedIndex];
+                
+                // Remove selected question from remaining pool
+                remainingQuestions.splice(selectedIndex, 1);
+                document.getElementById('remainingCount').innerText = toArabicDigits(remainingQuestions.length);
+
+                showQuestion(currentQuestion);
+            }, 4000);
+        }
+
+        function showQuestion(q) {
+            document.getElementById('wheelSection').classList.add('hidden');
+            document.getElementById('questionSection').classList.remove('hidden');
+            
+            const fbBox = document.getElementById('feedbackBox');
+            fbBox.className = "hidden p-4 rounded-2xl text-center font-bold text-sm transition-all";
+            fbBox.innerHTML = "";
+
+            document.getElementById('questionCategory').innerText = `التحدي: ${q.category}`;
+            document.getElementById('questionText').innerText = q.text;
+            document.getElementById('questionMathBox').innerText = q.mathDisplay;
+            
+            document.getElementById('difficultyBadge').innerText = `المستوى: ${q.difficulty}`;
+            document.getElementById('pointsBadge').innerText = `${toArabicDigits(q.points)} نقطة`;
+
+            const container = document.getElementById('answersContainer');
+            container.innerHTML = "";
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 bg-slate-800/90 hover:bg-slate-700/90 text-center font-black text-xl text-slate-100 rounded-2xl border border-slate-700 transition flex items-center justify-between px-6 group btn-3d";
+                btn.innerHTML = `
+                    <span class="text-amber-300">${opt}</span>
+                    <span class="w-8 h-8 rounded-xl bg-slate-900/60 border border-slate-700 flex items-center justify-center text-xs text-slate-400 group-hover:border-blue-400 group-hover:text-blue-300 font-bold">${toArabicDigits(idx + 1)}</span>
+                `;
+                btn.onclick = () => checkAnswer(idx, q);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, q) {
+            disableOptionButtons();
+
+            const isCorrect = selectedIndex === q.correct;
+            const fbBox = document.getElementById('feedbackBox');
+            fbBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                playSound('correct');
+                currentScore += q.points;
+                document.getElementById('scoreDisplay').innerText = toArabicDigits(currentScore);
+                
+                fbBox.className = "p-4 rounded-2xl text-center font-bold text-sm bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+                fbBox.innerHTML = `<i class="mada-icon mada-ic-circle-check text-lg ml-1"></i> إجابة صحيحة وممتازة! لقد أتقنت الحمل ببراعة وحصلت على ${toArabicDigits(q.points)} نقطة.`;
+                
+                confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+            } else {
+                playSound('wrong');
+                fbBox.className = "p-4 rounded-2xl text-center font-bold text-sm bg-rose-500/20 text-rose-300 border border-rose-500/40";
+                fbBox.innerHTML = `<i class="mada-icon mada-ic-circle-xmark text-lg ml-1"></i> إجابة خاطئة! الإجابة الصحيحة هي: "${q.options[q.correct]}"`;
+            }
+
+            setTimeout(() => {
+                if (remainingQuestions.length > 0) {
+                    drawWheel();
+                    document.getElementById('questionSection').classList.add('hidden');
+                    document.getElementById('wheelSection').classList.remove('hidden');
+                } else {
+                    finishGame();
+                }
+            }, 3500);
+        }
+
+        function disableOptionButtons() {
+            const btns = document.querySelectorAll('#answersContainer button');
+            btns.forEach(btn => btn.disabled = true);
+        }
+
+        function finishGame() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            document.getElementById('finalPlayerName').innerText = playerName;
+            document.getElementById('finalScore').innerText = toArabicDigits(currentScore);
+
+            let rank = "مساعد بطل الحساب";
+            if (currentScore >= 1200) rank = "عبقري الجمع والحمل 🌟";
+            else if (currentScore >= 800) rank = "مبدع الرياضيات المتميز ⭐";
+            else rank = "طالب مجتهد وواعد 👍";
+
+            document.getElementById('finalRank').innerText = rank;
+
+            confetti({ particleCount: 130, spread: 85, origin: { y: 0.5 } });
+        }
+
+        function restartGame() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        function showInfoModal() {
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        function hideInfoModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+        }
+
+        // Initialize Wheel Canvas on load
+        window.onload = function() {
+            drawWheel();
+        };
+    </script>
+<footer dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:13px;color:#64748b;padding:14px 10px 18px;line-height:1.9"><div style="margin-bottom:6px"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="display:inline-block;width:38px;height:38px;border-radius:50%;background:#f3e7c9;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.25)"></div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></footer>
+</body>
+</html>
