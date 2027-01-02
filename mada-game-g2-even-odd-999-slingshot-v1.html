@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مقلاع مدى: الأعداد الزوجية والفردية ضمن ٩٩٩</title>
+<style>
+  :root{
+    --bg:#fdf6e3; --card:#fffdf4; --ink:#2b2118; --muted:#6d5c48;
+    --accent:#1d7a4f; --accent2:#c0392b; --gold:#e8a13a; --line:#e7d9b8;
+    --banner:#1d7a4f; --banner-ink:#ffffff; --chip:#f3e8c8;
+    --shadow:0 6px 20px rgba(90,64,20,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171410; --card:#241e16; --ink:#f3ead8; --muted:#c4b294;
+      --accent:#3fae74; --accent2:#e0654f; --gold:#e8a13a; --line:#3d3322;
+      --banner:#14532d; --banner-ink:#f3ead8; --chip:#322818;
+      --shadow:0 6px 20px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:10px 10px 18px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .platform{font-weight:700;color:var(--accent);font-size:15px}
+  .icon-btn{
+    min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:12px;
+    background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;
+    font-family:inherit;
+  }
+  h1{font-size:clamp(21px,5.4vw,34px);margin:4px 0 2px;line-height:1.35;text-align:center}
+  .subtitle{text-align:center;color:var(--muted);margin:0 0 10px;font-size:clamp(13px,3.6vw,16px)}
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+  .hud .cell{
+    background:var(--card);border:2px solid var(--line);border-radius:14px;
+    padding:5px 4px;text-align:center;box-shadow:var(--shadow);min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  }
+  .hud .label{font-size:12px;color:var(--muted);font-weight:700}
+  .hud .value{font-size:19px;font-weight:800;line-height:1.15}
+  .hud .value .star{color:var(--gold)}
+  .birds-row{display:flex;gap:2px;align-items:center;justify-content:center;min-height:24px}
+  .birds-row svg{width:24px;height:24px}
+  .birds-row .used{opacity:.22;filter:grayscale(1)}
+  .question{
+    background:var(--banner);color:var(--banner-ink);border-radius:16px;
+    text-align:center;padding:10px 8px;font-size:clamp(20px,5.6vw,30px);
+    font-weight:800;line-height:1.5;margin-bottom:8px;box-shadow:var(--shadow);
+  }
+  .question .want{color:#ffd97a}
+  .game-wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--line);background:#bfe3f2}
+  canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;outline:none}
+  canvas:focus-visible{box-shadow:inset 0 0 0 4px var(--gold)}
+  canvas.dragging{cursor:grabbing}
+  .overlay{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;
+    background:rgba(38,28,14,.5);padding:12px 10px;overflow-y:auto;
+    padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay[hidden]{display:none}
+  .panel{
+    background:var(--card);color:var(--ink);border-radius:20px;border:3px solid var(--gold);
+    max-width:560px;width:100%;padding:16px 16px 14px;text-align:center;
+    box-shadow:0 14px 40px rgba(0,0,0,.35);margin:auto;
+  }
+  .panel h2{margin:0 0 6px;font-size:clamp(20px,5.4vw,28px);line-height:1.4}
+  .panel p{margin:6px 0;font-size:clamp(14px,4vw,17px);line-height:1.9}
+  .rule-box{
+    background:var(--chip);border-radius:14px;padding:8px 10px;margin:10px 0;
+    font-size:clamp(14px,4vw,17px);line-height:2;
+  }
+  .rule-box .digits{font-weight:800;letter-spacing:2px}
+  .even-c{color:var(--accent);font-weight:800}
+  .odd-c{color:var(--accent2);font-weight:800}
+  .ones-hl{color:var(--accent2);font-weight:900;text-decoration:underline;text-underline-offset:4px}
+  .name-row{margin:10px 0 4px}
+  .name-row label{display:block;font-weight:700;margin-bottom:5px;font-size:15px}
+  .name-row input{
+    width:min(320px,100%);min-height:48px;border:2px solid var(--line);border-radius:12px;
+    padding:8px 12px;font-size:18px;font-family:inherit;text-align:center;
+    background:var(--bg);color:var(--ink);
+  }
+  .big-btn{
+    min-height:54px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;
+    background:var(--accent);color:#fff;font-size:21px;font-weight:800;
+    padding:10px 34px;margin-top:10px;box-shadow:0 5px 0 rgba(0,0,0,.22);
+  }
+  .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .feedback{
+    min-height:58px;background:var(--card);border:2px solid var(--line);border-radius:14px;
+    margin-top:8px;padding:8px 12px;font-size:clamp(15px,4.2vw,19px);line-height:1.85;
+    text-align:center;font-weight:600;display:flex;align-items:center;justify-content:center;
+  }
+  .feedback.good{border-color:var(--accent)}
+  .feedback.bad{border-color:var(--accent2)}
+  .rule-strip{
+    display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;
+    font-size:14px;line-height:1.9;
+  }
+  .rule-strip .chip{background:var(--chip);border-radius:999px;padding:3px 14px;font-weight:700}
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.9}
+  footer{
+    text-align:center;color:var(--muted);font-size:13px;margin-top:14px;line-height:2;
+    border-top:2px dashed var(--line);padding-top:10px;
+  }
+  .cert-stars{font-size:44px;letter-spacing:6px;color:var(--gold);line-height:1.2}
+  .cert-stars .off{color:var(--line)}
+  .cert-name{font-size:clamp(24px,6.5vw,34px);font-weight:900;color:var(--accent);margin:4px 0}
+  .cert-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+  .cert-stats .stat{background:var(--chip);border-radius:14px;padding:6px 16px;font-weight:800;font-size:16px;line-height:1.8}
+  @media (max-width:430px){
+    .wrap{padding:8px 6px 14px}
+    .hud .value{font-size:16px}
+    .hud .label{font-size:11px}
+    .birds-row svg{width:20px;height:20px}
+    .panel{padding:12px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="platform">مِنَصَّةُ مَدَى التَّعْلِيمِيَّةُ</div>
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="كتم الصوت أو تشغيله" title="الصَّوْتُ">🔊</button>
+  </div>
+
+  <h1>مِقْلاعُ مَدَى: الْأَعْدَادُ الزَّوْجِيَّةُ وَالْفَرْدِيَّةُ ضِمْنَ ٩٩٩</h1>
+  <p class="subtitle">اِسْحَبِ الطَّائِرَ إِلَى الْخَلْفِ، وَاهْدِمْ بُرْجَ الْعَدَدِ الصَّحِيحِ!</p>
+
+  <div class="hud" aria-label="لوحة النتائج">
+    <div class="cell"><span class="label">الْجَوْلَةُ</span><span class="value" id="hudRound">١ / ١٢</span></div>
+    <div class="cell"><span class="label">النِّقَاطُ</span><span class="value" id="hudScore">٠</span></div>
+    <div class="cell"><span class="label">الطُّيُورُ</span><span class="birds-row" id="hudBirds"></span></div>
+    <div class="cell"><span class="label">النُّجُومُ</span><span class="value"><span class="star">★</span> <span id="hudStars">٠</span></span></div>
+  </div>
+
+  <div class="question" id="question" aria-live="polite">اِصْطَدِ الْعَدَدَ <span class="want">الزَّوْجِيَّ</span>!</div>
+
+  <div class="game-wrap">
+    <canvas id="game" width="1080" height="840" tabindex="0"
+      aria-label="ساحة اللعب: اسحب الطائر إلى الخلف ثم اتركه ليطير نحو الأبراج"></canvas>
+
+    <div class="overlay" id="startOverlay">
+      <div class="panel" role="dialog" aria-labelledby="startTitle">
+        <h2 id="startTitle">أَهْلًا بِكَ فِي مِقْلاعِ مَدَى!</h2>
+        <p>طُيُورُنَا الْفِلَسْطِينِيَّةُ الْمَرِحَةُ عَلَى تَلِّ الزَّيْتُونِ، وَأَمَامَهَا أَبْرَاجٌ تَحْمِلُ أَعْدَادًا.<br>
+        اِسْحَبِ الطَّائِرَ إِلَى الْخَلْفِ بِإِصْبَعِكَ، ثُمَّ اتْرُكْهُ لِيَطِيرَ وَيَهْدِمَ بُرْجَ الْعَدَدِ الْمَطْلُوبِ.</p>
+        <div class="rule-box">
+          <strong>قَاعِدَةُ الْحُكْمِ:</strong> اُنْظُرْ إِلَى <span class="ones-hl">رَقْمِ الْآحَادِ</span>، وَهُوَ الرَّقْمُ عَلَى <strong>الْيَمِينِ</strong>.<br>
+          <span class="even-c">الزَّوْجِيُّ</span> آحَادُهُ: <span class="digits">٠ ٢ ٤ ٦ ٨</span><br>
+          <span class="odd-c">الْفَرْدِيُّ</span> آحَادُهُ: <span class="digits">١ ٣ ٥ ٧ ٩</span><br>
+          مِثَالٌ: ٤٧<span class="ones-hl">٢</span> آحَادُهُ ٢ فَهُوَ <span class="even-c">زَوْجِيٌّ</span>،
+          وَ٤٧<span class="ones-hl">٥</span> آحَادُهُ ٥ فَهُوَ <span class="odd-c">فَرْدِيٌّ</span>.
+        </div>
+        <p>لَكَ ثَلَاثَةُ طُيُورٍ فِي كُلِّ جَوْلَةٍ، وَ١٢ جَوْلَةً تَكْبُرُ فِيهَا الْأَعْدَادُ حَتَّى ٩٩٩.</p>
+        <div class="name-row">
+          <label for="studentName">اِكْتُبِ اسْمَكَ لِلشَّهَادَةِ</label>
+          <input id="studentName" type="text" maxlength="30" placeholder="اِسْمُ الطَّالِبِ" autocomplete="off">
+        </div>
+        <button class="big-btn" id="startBtn" type="button">اِبْدَأِ اللَّعِبَ ▶</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="endOverlay" hidden>
+      <div class="panel" role="dialog" aria-labelledby="endTitle">
+        <h2 id="endTitle">شَهَادَةُ بَطَلِ مِقْلاعِ مَدَى</h2>
+        <div class="cert-stars" id="certStars">★★★</div>
+        <p>أَحْسَنْتَ يَا</p>
+        <div class="cert-name" id="certName">بَطَلُ مَدَى</div>
+        <p id="certMsg">أَنْتَ تَعْرِفُ الْأَعْدَادَ الزَّوْجِيَّةَ وَالْفَرْدِيَّةَ ضِمْنَ ٩٩٩،
+        وَتَحْكُمُ عَلَيْهَا مِنْ رَقْمِ الْآحَادِ عَلَى الْيَمِينِ.</p>
+        <div class="cert-stats">
+          <span class="stat">النِّقَاطُ: <span id="certScore">٠</span></span>
+          <span class="stat">أَبْرَاجٌ صَحِيحَةٌ: <span id="certCorrect">٠</span> / ١٢</span>
+          <span class="stat">★ <span id="certStarCount">٠</span></span>
+        </div>
+        <button class="big-btn" id="againBtn" type="button">اِلْعَبْ مَرَّةً أُخْرَى ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="feedback" id="feedback" aria-live="polite">اِسْحَبِ الطَّائِرَ إِلَى الْخَلْفِ، وَرَاقِبِ النِّقَاطَ الَّتِي تُرِيكَ طَرِيقَهُ، ثُمَّ اتْرُكْهُ!</div>
+
+  <div class="rule-strip" aria-label="تذكير بالقاعدة">
+    <span class="chip">الْحُكْمُ مِنْ رَقْمِ الْآحَادِ عَلَى الْيَمِينِ</span>
+    <span class="chip"><span class="even-c">زَوْجِيٌّ:</span> ٠ ٢ ٤ ٦ ٨</span>
+    <span class="chip"><span class="odd-c">فَرْدِيٌّ:</span> ١ ٣ ٥ ٧ ٩</span>
+  </div>
+  <p class="hint">بِالْكِيبُورْدِ: الْأَسْهُمُ لِلسَّحْبِ، وَمِفْتَاحُ الْمَسَافَةِ لِلْإِطْلَاقِ.</p>
+
+  <footer>
+    مِنَصَّةُ مَدَى التَّعْلِيمِيَّةُ — رِيَاضِيَّاتٌ: الْأَعْدَادُ الزَّوْجِيَّةُ وَالْفَرْدِيَّةُ ضِمْنَ ٩٩٩<br>
+    إعداد الأستاذ محمد أحمد أبو عرة — CC BY-NC-ND 4.0
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ===== ثابتات الساحة (إحداثيات منطقية) ===== */
+var W = 720, H = 560, GROUND = 492;
+var ANCHOR = { x: 600, y: 308 };
+var GRAV = 920, POWER = 6.9, MAXPULL = 115;
+var TOWER_X = [92, 222, 352];
+var BOX_W = 92, BOX_H = 48;
+
+/* ===== الجولات: آحاد، ثم منزلتان، ثم ثلاث منازل ضمن ٩٩٩ ===== */
+var ROUNDS = [
+  { want:"even", options:[5, 9, 6] },
+  { want:"odd",  options:[4, 7, 8] },
+  { want:"even", options:[8, 3, 5] },
+  { want:"odd",  options:[6, 4, 1] },
+  { want:"even", options:[27, 34, 41] },
+  { want:"odd",  options:[63, 58, 86] },
+  { want:"even", options:[75, 89, 72] },
+  { want:"odd",  options:[46, 91, 64] },
+  { want:"even", options:[357, 419, 248] },
+  { want:"odd",  options:[735, 562, 804] },
+  { want:"even", options:[683, 690, 777] },
+  { want:"odd",  options:[888, 246, 999] }
+];
+var HEIGHT_PATTERNS = [[3,3,2],[2,3,2],[3,2,2]];
+
+var BIRD_COLORS = [
+  { body:"#1f9e8f", belly:"#e8f6ef", wing:"#14705f", crest:"#f2b33d", name:"عُصْفُورُ الشَّمْسِ" },
+  { body:"#f2a541", belly:"#fff3dd", wing:"#c97b1e", crest:"#2b2118", name:"الْهُدْهُدُ" },
+  { body:"#7c5cbf", belly:"#efe9fb", wing:"#573d94", crest:"#f2b33d", name:"السُّنُونُو" },
+  { body:"#d95f4b", belly:"#fdeae5", wing:"#a83e2c", crest:"#1d7a4f", name:"أَبُو الْحِنَّاءِ" }
+];
+
+/* ===== عناصر الصفحة ===== */
+var canvas = document.getElementById("game");
+var ctx = canvas.getContext("2d");
+ctx.setTransform(1.5,0,0,1.5,0,0);
+var el = {
+  round: document.getElementById("hudRound"),
+  score: document.getElementById("hudScore"),
+  birds: document.getElementById("hudBirds"),
+  stars: document.getElementById("hudStars"),
+  question: document.getElementById("question"),
+  feedback: document.getElementById("feedback"),
+  startOverlay: document.getElementById("startOverlay"),
+  endOverlay: document.getElementById("endOverlay"),
+  name: document.getElementById("studentName")
+};
+
+/* ===== أدوات الأرقام المشرقية ===== */
+var EAST = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function east(n){
+  return String(n).replace(/[0-9]/g, function(d){ return EAST[+d]; });
+}
+function ones(n){ return n % 10; }
+function parity(n){ return n % 2 === 0 ? "even" : "odd"; }
+function parityWord(p){ return p === "even" ? "زَوْجِيٌّ" : "فَرْدِيٌّ"; }
+function wantWord(p){ return p === "even" ? "زَوْجِيًّا" : "فَرْدِيًّا"; }
+
+/* ===== الصوت (WebAudio بلا ملفات) ===== */
+var audioCtx = null, soundOn = true;
+function ensureAudio(){
+  if(!audioCtx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function tone(freq, dur, type, slideTo, delay, vol){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay || 0);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(vol || 0.16, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function noiseBurst(dur, vol, delay){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay || 0);
+  var len = Math.floor(audioCtx.sampleRate * dur);
+  var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  var d = buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+  var src = audioCtx.createBufferSource(); src.buffer = buf;
+  var f = audioCtx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 700;
+  var g = audioCtx.createGain(); g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+  src.start(t);
+}
+var sfx = {
+  stretch: function(){ tone(300, .12, "sine", 420, 0, .05); },
+  launch:  function(){ tone(500, .28, "sine", 1150, 0, .14); noiseBurst(.18,.05); },
+  thud:    function(){ tone(120, .18, "sine", 55, 0, .25); noiseBurst(.12,.14); },
+  crash:   function(){ noiseBurst(.45,.3); tone(90,.4,"triangle",45,0,.22); noiseBurst(.3,.18,.12); },
+  good:    function(){ [523,659,784,1047].forEach(function(f,i){ tone(f,.22,"triangle",null,i*.11,.16); }); },
+  bad:     function(){ tone(220,.25,"square",160,0,.07); tone(165,.35,"square",120,.16,.07); },
+  chirp:   function(){ tone(880,.09,"sine",1320,0,.1); tone(990,.1,"sine",1480,.12,.1); }
+};
+document.getElementById("soundBtn").addEventListener("click", function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? "🔊" : "🔇";
+  if(soundOn){ ensureAudio(); sfx.chirp(); }
+});
+
+/* ===== حالة اللعبة ===== */
+var state = "start"; /* start | ready | dragging | flying | resolving | finished */
+var roundIdx = 0, score = 0, stars = 0, correctCount = 0;
+var birdsLeft = 3, attempts = 0;
+var towers = [], particles = [];
+var bird = null, dragVec = null, keyboardAim = null;
+var resolveTimer = 0, flightTime = 0, hitResult = null, glowCorrect = false;
+var clouds = [ {x:90,y:56,s:1}, {x:330,y:38,s:.75}, {x:560,y:70,s:.9} ];
+var timeNow = 0;
+
+function birdColor(){ return BIRD_COLORS[(roundIdx + attempts) % BIRD_COLORS.length]; }
+
+function makeBird(){
+  bird = { x:ANCHOR.x, y:ANCHOR.y, vx:0, vy:0, r:24, angle:0, spin:0, resting:false };
+  dragVec = null; keyboardAim = null;
+}
+
+function buildTowers(){
+  var r = ROUNDS[roundIdx];
+  towers = r.options.map(function(num, i){
+    var h = HEIGHT_PATTERNS[roundIdx % 3][i];
+    var boxes = [];
+    for(var b=0;b<h;b++){
+      boxes.push({
+        x: TOWER_X[i] - BOX_W/2, y: GROUND - BOX_H*(b+1),
+        w: BOX_W, h: BOX_H, kind: (b % 2 === 0) ? "wood" : "stone",
+        vx:0, vy:0, angle:0, va:0, falling:false
+      });
+    }
+    var topY = GROUND - BOX_H*h;
+    return {
+      num:num, cx:TOWER_X[i], boxes:boxes, collapsed:false, wrong:false,
+      shake:0, plaque:{ x:TOWER_X[i]-59, y:topY-62, w:118, h:54, vx:0, vy:0, angle:0, va:0, falling:false }
+    };
+  });
+}
+
+function updateHud(){
+  el.round.textContent = east(Math.min(roundIdx+1, ROUNDS.length)) + " / " + east(ROUNDS.length);
+  el.score.textContent = east(score);
+  el.stars.textContent = east(stars);
+  var html = "";
+  for(var i=0;i<3;i++){
+    var c = BIRD_COLORS[(roundIdx+i)%BIRD_COLORS.length];
+    html += '<svg viewBox="0 0 24 24" class="' + (i < birdsLeft ? "" : "used") + '" aria-hidden="true">' +
+      '<circle cx="11" cy="13" r="8" fill="' + c.body + '"/>' +
+      '<circle cx="14" cy="11" r="1.7" fill="#fff"/><circle cx="14.4" cy="11" r=".9" fill="#222"/>' +
+      '<path d="M18 13 L23 15 L18 17 Z" fill="#f2a541"/>' +
+      '<path d="M8 6 Q10 1 14 3 Q11 5 11 7 Z" fill="' + c.crest + '"/></svg>';
+  }
+  el.birds.innerHTML = html;
+}
+
+function setQuestion(){
+  var want = ROUNDS[roundIdx].want;
+  el.question.innerHTML = "اِصْطَدِ الْعَدَدَ <span class=\"want\">" +
+    (want === "even" ? "الزَّوْجِيَّ" : "الْفَرْدِيَّ") + "</span>!";
+}
+function setFeedback(html, cls){
+  el.feedback.innerHTML = html;
+  el.feedback.className = "feedback" + (cls ? " " + cls : "");
+}
+
+function startRound(){
+  birdsLeft = 3; attempts = 0; hitResult = null; glowCorrect = false;
+  particles = [];
+  buildTowers(); makeBird();
+  state = "ready";
+  setQuestion(); updateHud();
+  setFeedback("الْجَوْلَةُ " + east(roundIdx+1) + ": اِسْحَبِ الطَّائِرَ إِلَى الْخَلْفِ، وَاهْدِمْ بُرْجَ الْعَدَدِ " +
+    wantWord(ROUNDS[roundIdx].want) + ". اُنْظُرْ إِلَى رَقْمِ الْآحَادِ عَلَى الْيَمِينِ!");
+}
+
+function startGame(){
+  ensureAudio();
+  roundIdx = 0; score = 0; stars = 0; correctCount = 0;
+  el.startOverlay.hidden = true;
+  el.endOverlay.hidden = true;
+  startRound();
+  sfx.chirp();
+  canvas.focus({ preventScroll:true });
+}
+
+function endGame(){
+  state = "finished";
+  var name = (el.name.value || "").trim() || "بَطَلُ مَدَى";
+  document.getElementById("certName").textContent = name;
+  document.getElementById("certScore").textContent = east(score);
+  document.getElementById("certCorrect").textContent = east(correctCount);
+  document.getElementById("certStarCount").textContent = east(stars);
+  var big = score >= 950 ? 3 : (score >= 600 ? 2 : (score > 0 ? 1 : 0));
+  var starHtml = "";
+  for(var i=0;i<3;i++) starHtml += i < big ? "★" : '<span class="off">★</span>';
+  document.getElementById("certStars").innerHTML = starHtml;
+  document.getElementById("certMsg").textContent =
+    big === 3 ? "رَمْيَاتٌ رَائِعَةٌ! أَنْتَ تَحْكُمُ عَلَى الْأَعْدَادِ ضِمْنَ ٩٩٩ مِنْ رَقْمِ الْآحَادِ عَلَى الْيَمِينِ كَالْأَبْطَالِ." :
+    big === 2 ? "أَحْسَنْتَ! تَذَكَّرْ دَائِمًا: الْحُكْمُ عَلَى الْعَدَدِ مِنْ رَقْمِ الْآحَادِ عَلَى الْيَمِينِ." :
+                "مُحَاوَلَةٌ جَمِيلَةٌ! اِلْعَبْ مَرَّةً أُخْرَى، وَرَكِّزْ عَلَى رَقْمِ الْآحَادِ عَلَى الْيَمِينِ قَبْلَ كُلِّ رَمْيَةٍ.";
+  el.endOverlay.hidden = false;
+  sfx.good();
+  setTimeout(function(){ sfx.chirp(); }, 500);
+}
+
+function nextRound(){
+  roundIdx++;
+  if(roundIdx >= ROUNDS.length){ updateHud(); endGame(); }
+  else startRound();
+}
+
+/* ===== إطلاق وحسم الرمية ===== */
+function launch(vec){
+  attempts++;
+  birdsLeft--;
+  bird.vx = -vec.x * POWER;
+  bird.vy = -vec.y * POWER;
+  bird.spin = bird.vx < 0 ? -3.2 : 3.2;
+  state = "flying";
+  flightTime = 0; hitResult = null;
+  dragVec = null; keyboardAim = null;
+  canvas.classList.remove("dragging");
+  updateHud();
+  sfx.launch();
+  setFeedback("طَارَ " + birdColor().name + "! هَلْ سَيَهْدِمُ الْبُرْجَ الصَّحِيحَ؟");
+}
+
+function spawnParticles(x, y, n, colors, speed){
+  for(var i=0;i<n;i++){
+    var a = Math.random()*Math.PI*2, v = (0.3+Math.random()*0.7)*speed;
+    particles.push({
+      x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 120,
+      life:0, max:0.7+Math.random()*0.7, size:3+Math.random()*6,
+      color:colors[i % colors.length], star:Math.random()<0.35, angle:Math.random()*6
+    });
+  }
+}
+
+function collapseTower(t, impactX, impactY){
+  t.collapsed = true;
+  t.boxes.forEach(function(b, i){
+    b.falling = true;
+    var dir = (b.x + b.w/2) < impactX ? -1 : 1;
+    b.vx = dir * (40 + Math.random()*90) + bird.vx * 0.22;
+    b.vy = -60 - Math.random()*130 - i*35;
+    b.va = dir * (1.2 + Math.random()*2.2);
+  });
+  var p = t.plaque;
+  p.falling = true;
+  p.vx = bird.vx * 0.3 - 40; p.vy = -190; p.va = -2.6;
+  spawnParticles(impactX, impactY, 34, ["#f2b33d","#e8a13a","#fff3dd","#1d7a4f"], 260);
+  sfx.crash();
+}
+
+function onTowerHit(t){
+  var want = ROUNDS[roundIdx].want;
+  var p = parity(t.num), o = ones(t.num);
+  if(p === want){
+    hitResult = "correct";
+    collapseTower(t, bird.x, bird.y);
+    bird.vx *= 0.35; bird.vy = Math.min(bird.vy, -60);
+    var pts = attempts === 1 ? 100 : (attempts === 2 ? 70 : 40);
+    score += pts; stars++; correctCount++;
+    updateHud();
+    sfx.good();
+    setFeedback("أَحْسَنْتَ! الْعَدَدُ <strong>" + east(t.num) + "</strong> آحَادُهُ <span class=\"ones-hl\">" +
+      east(o) + "</span>، فَهُوَ عَدَدٌ " + parityWord(p) + ". هَدَمْتَ الْبُرْجَ الصَّحِيحَ وَكَسَبْتَ " +
+      east(pts) + " نُقْطَةً وَنَجْمَةً ★", "good");
+    resolveTimer = 1.9; state = "resolving";
+  } else {
+    hitResult = "wrong";
+    t.wrong = true; t.shake = 0.55;
+    bird.vx = Math.abs(bird.vx) * 0.32 + 60;
+    bird.vy = -Math.abs(bird.vy) * 0.35 - 90;
+    bird.spin = 5;
+    sfx.thud(); sfx.bad();
+    spawnParticles(bird.x, bird.y, 12, ["#c9b896","#a08b62","#e7d9b8"], 150);
+    setFeedback("لَيْسَ هٰذَا الْبُرْجَ! الْعَدَدُ <strong>" + east(t.num) + "</strong> آحَادُهُ <span class=\"ones-hl\">" +
+      east(o) + "</span>، فَهُوَ عَدَدٌ " + parityWord(p) + "، وَنَحْنُ نُرِيدُ عَدَدًا " + wantWord(want) +
+      ". اُنْظُرْ إِلَى رَقْمِ الْآحَادِ عَلَى الْيَمِينِ.", "bad");
+    resolveTimer = 2.1; state = "resolving";
+  }
+}
+
+function onMiss(){
+  if(hitResult) return;
+  hitResult = "miss";
+  sfx.thud();
+  setFeedback("لَمْ تُصِبْ بَرجًا هٰذِهِ الْمَرَّةَ. قَبْلَ الرَّمْيَةِ الْقَادِمَةِ، اُنْظُرْ إِلَى رَقْمِ الْآحَادِ عَلَى الْيَمِينِ فِي كُلِّ عَدَدٍ.", "bad");
+  resolveTimer = 1.6; state = "resolving";
+}
+
+function finishResolve(){
+  if(hitResult === "correct"){ nextRound(); return; }
+  if(birdsLeft > 0){
+    makeBird(); state = "ready"; hitResult = null;
+    setFeedback("بَقِيَ لَكَ " + east(birdsLeft) + (birdsLeft === 1 ? " طَائِرٌ وَاحِدٌ" : " طَائِرَانِ") +
+      ". اِسْحَبْ وَصَوِّبْ نَحْوَ الْعَدَدِ " + wantWord(ROUNDS[roundIdx].want) + "!");
+  } else {
+    var want = ROUNDS[roundIdx].want;
+    var correct = towers.filter(function(t){ return parity(t.num) === want; })[0];
+    glowCorrect = true;
+    setFeedback("اِنْتَهَتِ الطُّيُورُ! الْعَدَدُ الصَّحِيحُ هُوَ <strong>" + east(correct.num) +
+      "</strong>، آحَادُهُ <span class=\"ones-hl\">" + east(ones(correct.num)) + "</span> فَهُوَ " +
+      parityWord(want) + ". إِلَى الْجَوْلَةِ التَّالِيَةِ!", "bad");
+    state = "resolving"; hitResult = "roundFailed"; resolveTimer = 2.6;
+  }
+}
+
+/* ===== الفيزياء ===== */
+function circleRect(cx, cy, r, rect){
+  var nx = Math.max(rect.x, Math.min(cx, rect.x + rect.w));
+  var ny = Math.max(rect.y, Math.min(cy, rect.y + rect.h));
+  var dx = cx - nx, dy = cy - ny;
+  return dx*dx + dy*dy < r*r;
+}
+
+function stepPhysics(dt){
+  /* الجسيمات */
+  particles = particles.filter(function(p){
+    p.life += dt;
+    p.vy += GRAV * 0.55 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.angle += dt * 4;
+    return p.life < p.max;
+  });
+  /* اهتزاز الأبراج الخاطئة */
+  towers.forEach(function(t){ if(t.shake > 0) t.shake -= dt; });
+  /* انهيار الصناديق واللافتة */
+  towers.forEach(function(t){
+    t.boxes.concat([t.plaque]).forEach(function(b){
+      if(!b.falling) return;
+      b.vy += GRAV * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.angle += b.va * dt;
+      var floorY = GROUND - b.h + 6;
+      if(b.y > floorY){
+        b.y = floorY;
+        if(Math.abs(b.vy) > 130){ b.vy *= -0.32; b.vx *= 0.7; b.va *= 0.6; }
+        else { b.vy = 0; b.vx *= 0.85; b.va *= 0.8; }
+      }
+      if(b.x < -80) b.x = -80;
+      if(b.x > W - 20) b.x = W - 20;
+    });
+  });
+
+  if(state !== "flying" && state !== "resolving") return;
+  if(!bird || bird.resting) return;
+  flightTime += dt;
+  bird.vy += GRAV * dt;
+  bird.x += bird.vx * dt;
+  bird.y += bird.vy * dt;
+  bird.angle += bird.spin * dt;
+
+  /* اصطدام بالأبراج (أول إصابة تحسم) */
+  if(state === "flying" && !hitResult){
+    for(var i=0;i<towers.length;i++){
+      var t = towers[i];
+      if(t.collapsed) continue;
+      var rects = t.boxes.concat([t.plaque]);
+      var hit = false;
+      for(var j=0;j<rects.length;j++){
+        if(circleRect(bird.x, bird.y, bird.r - 3, rects[j])){ hit = true; break; }
+      }
+      if(hit){ onTowerHit(t); break; }
+    }
+  }
+  /* الأرض */
+  if(bird.y + bird.r > GROUND){
+    bird.y = GROUND - bird.r;
+    if(Math.abs(bird.vy) > 170){
+      bird.vy *= -0.38; bird.vx *= 0.72; bird.spin *= 0.6;
+      spawnParticles(bird.x, GROUND, 8, ["#c9b896","#a08b62"], 110);
+      if(state === "flying") sfx.thud();
+    } else {
+      bird.vy = 0; bird.vx *= 0.86; bird.spin *= 0.8;
+      bird.angle *= 0.9;
+      if(Math.abs(bird.vx) < 24){
+        bird.resting = true;
+        if(state === "flying") onMiss();
+      }
+    }
+  }
+  if(bird.x < -60 || bird.x > W + 80 || bird.y > H + 60){
+    bird.resting = true;
+    if(state === "flying") onMiss();
+  }
+  if(state === "flying" && flightTime > 5) onMiss();
+}
+
+/* ===== الرسم ===== */
+function rr(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+
+function drawScene(){
+  /* السماء */
+  var sky = ctx.createLinearGradient(0,0,0,GROUND);
+  sky.addColorStop(0,"#8fd0ee"); sky.addColorStop(0.65,"#cdeef7"); sky.addColorStop(1,"#fdf3d8");
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+  /* الشمس */
+  ctx.fillStyle = "#ffd94d";
+  ctx.beginPath(); ctx.arc(668,58,30,0,7); ctx.fill();
+  ctx.fillStyle = "rgba(255,217,77,.35)";
+  ctx.beginPath(); ctx.arc(668,58,44,0,7); ctx.fill();
+  /* الغيوم */
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  clouds.forEach(function(c){
+    var x = ((c.x + timeNow*6*c.s) % (W+180)) - 90;
+    ctx.beginPath();
+    ctx.ellipse(x, c.y, 44*c.s, 17*c.s, 0, 0, 7);
+    ctx.ellipse(x+30*c.s, c.y+5*c.s, 34*c.s, 14*c.s, 0, 0, 7);
+    ctx.ellipse(x-32*c.s, c.y+6*c.s, 30*c.s, 13*c.s, 0, 0, 7);
+    ctx.fill();
+  });
+  /* تلال بعيدة */
+  ctx.fillStyle = "#a8cf8f";
+  ctx.beginPath();
+  ctx.moveTo(0,GROUND);
+  ctx.quadraticCurveTo(120,392,300,448);
+  ctx.quadraticCurveTo(470,498,600,452);
+  ctx.quadraticCurveTo(680,424,W,448);
+  ctx.lineTo(W,GROUND); ctx.closePath(); ctx.fill();
+  /* تل الزيتون تحت المقلاع */
+  ctx.fillStyle = "#7fb35e";
+  ctx.beginPath();
+  ctx.moveTo(440,GROUND);
+  ctx.quadraticCurveTo(540,398,622,402);
+  ctx.quadraticCurveTo(690,406,W,424);
+  ctx.lineTo(W,GROUND); ctx.closePath(); ctx.fill();
+  /* الأرض */
+  var gnd = ctx.createLinearGradient(0,GROUND,0,H);
+  gnd.addColorStop(0,"#8fbf63"); gnd.addColorStop(0.25,"#7cab52"); gnd.addColorStop(1,"#5d8a3e");
+  ctx.fillStyle = gnd; ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(0,GROUND,W,4);
+  /* حجارة ومدرجات */
+  ctx.fillStyle = "rgba(120,100,70,.35)";
+  [40,150,250,360,470].forEach(function(x,i){
+    ctx.beginPath(); ctx.ellipse(x, GROUND+26+(i%2)*16, 26, 6, 0, 0, 7); ctx.fill();
+  });
+  drawOliveTree(682, 440, 0.95);
+  drawOliveTree(36, GROUND-2, 0.62);
+}
+
+function drawOliveTree(x, baseY, s){
+  ctx.save(); ctx.translate(x, baseY); ctx.scale(s,s);
+  ctx.strokeStyle = "#6b4a2a"; ctx.lineWidth = 11; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(-6,-42,4,-74); ctx.stroke();
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(2,-58); ctx.quadraticCurveTo(-26,-78,-38,-98); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(3,-64); ctx.quadraticCurveTo(28,-84,36,-104); ctx.stroke();
+  var blobs = [[-40,-108,30],[0,-128,36],[40,-112,30],[-16,-96,26],[22,-94,24]];
+  blobs.forEach(function(b,i){
+    ctx.fillStyle = i%2 ? "#5e9150" : "#6fa45c";
+    ctx.beginPath(); ctx.ellipse(b[0],b[1],b[2],b[2]*0.72,0,0,7); ctx.fill();
+  });
+  ctx.fillStyle = "#3d5c2e";
+  [[-30,-100],[8,-118],[34,-104],[-6,-92],[18,-126]].forEach(function(o){
+    ctx.beginPath(); ctx.arc(o[0],o[1],3.4,0,7); ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawBox(b){
+  ctx.save();
+  ctx.translate(b.x + b.w/2, b.y + b.h/2);
+  ctx.rotate(b.angle || 0);
+  var x = -b.w/2, y = -b.h/2;
+  if(b.kind === "wood"){
+    ctx.fillStyle = "#b5793c"; rr(x,y,b.w,b.h,5); ctx.fill();
+    ctx.strokeStyle = "#7d4f1f"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = "rgba(125,79,31,.75)"; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(x+5,y+5); ctx.lineTo(x+b.w-5,y+b.h-5);
+    ctx.moveTo(x+b.w-5,y+5); ctx.lineTo(x+5,y+b.h-5);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255,230,190,.35)"; ctx.fillRect(x+4,y+4,b.w-8,7);
+  } else {
+    ctx.fillStyle = "#9aa3ab"; rr(x,y,b.w,b.h,6); ctx.fill();
+    ctx.strokeStyle = "#626c74"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = "rgba(98,108,116,.8)"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x+8,y+b.h/2); ctx.lineTo(x+b.w-8,y+b.h/2);
+    ctx.moveTo(x+b.w/3,y+4); ctx.lineTo(x+b.w/3,y+b.h/2);
+    ctx.moveTo(x+2*b.w/3,y+b.h/2); ctx.lineTo(x+2*b.w/3,y+b.h-4);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.fillRect(x+4,y+4,b.w-8,7);
+  }
+  ctx.restore();
+}
+
+function drawNumber(num, cx, cy, size){
+  var str = east(num);
+  ctx.font = "800 " + size + "px 'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif";
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  var widths = [], total = 0, i;
+  for(i=0;i<str.length;i++){ var w = ctx.measureText(str[i]).width; widths.push(w); total += w; }
+  var x = cx - total/2;
+  for(i=0;i<str.length;i++){
+    var isOnes = (i === str.length - 1); /* الآحاد على اليمين: آخر خانة */
+    ctx.fillStyle = isOnes ? "#c0392b" : "#2b2118";
+    ctx.fillText(str[i], x, cy);
+    if(isOnes){
+      ctx.fillStyle = "#c0392b";
+      rr(x+1, cy + size*0.42, widths[i]-2, 4, 2); ctx.fill();
+    }
+    x += widths[i];
+  }
+}
+
+function drawTower(t){
+  var shakeX = t.shake > 0 ? Math.sin(timeNow*70) * 5 * t.shake : 0;
+  ctx.save(); ctx.translate(shakeX, 0);
+  /* ظل */
+  if(!t.collapsed){
+    ctx.fillStyle = "rgba(60,50,20,.22)";
+    ctx.beginPath(); ctx.ellipse(t.cx, GROUND+8, 62, 9, 0, 0, 7); ctx.fill();
+  }
+  t.boxes.forEach(drawBox);
+  /* أعمدة اللافتة */
+  var p = t.plaque;
+  if(!p.falling){
+    ctx.strokeStyle = "#7d4f1f"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(t.cx-38, p.y+p.h); ctx.lineTo(t.cx-38, p.y+p.h+14);
+    ctx.moveTo(t.cx+38, p.y+p.h); ctx.lineTo(t.cx+38, p.y+p.h+14);
+    ctx.stroke();
+  }
+  /* توهج الصحيح عند انتهاء الطيور */
+  var isCorrect = roundIdx < ROUNDS.length && parity(t.num) === ROUNDS[roundIdx].want;
+  if(glowCorrect && isCorrect && !t.collapsed){
+    ctx.save();
+    ctx.shadowColor = "#f2b33d"; ctx.shadowBlur = 26 + Math.sin(timeNow*6)*10;
+    ctx.fillStyle = "#fff7dd";
+    rr(p.x-5, p.y-5, p.w+10, p.h+10, 14); ctx.fill();
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.translate(p.x + p.w/2, p.y + p.h/2);
+  ctx.rotate(p.angle || 0);
+  ctx.fillStyle = t.wrong ? "#e8ded2" : "#fff7dd";
+  rr(-p.w/2, -p.h/2, p.w, p.h, 12); ctx.fill();
+  ctx.strokeStyle = t.wrong ? "#a08b62" : "#b5793c"; ctx.lineWidth = 4; ctx.stroke();
+  ctx.restore();
+  if(!p.falling || Math.abs(p.angle) < 0.6){
+    ctx.save();
+    ctx.translate(p.x + p.w/2, p.y + p.h/2);
+    ctx.rotate(p.angle || 0);
+    drawNumber(t.num, 0, 2, t.num >= 100 ? 40 : 44);
+    ctx.restore();
+  }
+  /* علامة الخطأ */
+  if(t.wrong && !t.collapsed){
+    ctx.strokeStyle = "#c0392b"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    var mx = p.x + p.w - 6, my = p.y - 4;
+    ctx.beginPath();
+    ctx.moveTo(mx-11,my-11); ctx.lineTo(mx+11,my+11);
+    ctx.moveTo(mx+11,my-11); ctx.lineTo(mx-11,my+11);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBirdShape(x, y, r, angle, colors, blink){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(angle || 0);
+  /* الذيل */
+  ctx.fillStyle = colors.wing;
+  ctx.beginPath();
+  ctx.moveTo(r*0.75, r*0.15); ctx.lineTo(r*1.45, -r*0.28); ctx.lineTo(r*1.32, r*0.28);
+  ctx.lineTo(r*1.5, r*0.55); ctx.lineTo(r*0.78, r*0.62); ctx.closePath(); ctx.fill();
+  /* الجسم */
+  ctx.fillStyle = colors.body;
+  ctx.beginPath(); ctx.ellipse(0,0,r,r*0.92,0,0,7); ctx.fill();
+  /* البطن */
+  ctx.fillStyle = colors.belly;
+  ctx.beginPath(); ctx.ellipse(-r*0.22,r*0.38,r*0.58,r*0.46,0,0,7); ctx.fill();
+  /* الجناح */
+  ctx.fillStyle = colors.wing;
+  ctx.beginPath(); ctx.ellipse(r*0.28,r*0.08,r*0.52,r*0.34,-0.5,0,7); ctx.fill();
+  /* العرف */
+  ctx.fillStyle = colors.crest;
+  ctx.beginPath();
+  ctx.moveTo(-r*0.1,-r*0.82);
+  ctx.quadraticCurveTo(-r*0.55,-r*1.5,-r*0.05,-r*1.42);
+  ctx.quadraticCurveTo(r*0.12,-r*1.15,r*0.38,-r*1.34);
+  ctx.quadraticCurveTo(r*0.42,-r*0.95,r*0.3,-r*0.8);
+  ctx.closePath(); ctx.fill();
+  /* المنقار (نحو اليسار: اتجاه الطيران) */
+  ctx.fillStyle = "#f2a541";
+  ctx.beginPath();
+  ctx.moveTo(-r*0.88,-r*0.12); ctx.lineTo(-r*1.42,r*0.08); ctx.lineTo(-r*0.86,r*0.3);
+  ctx.closePath(); ctx.fill();
+  /* الخد */
+  ctx.fillStyle = "rgba(242,120,110,.55)";
+  ctx.beginPath(); ctx.arc(-r*0.52,r*0.28,r*0.2,0,7); ctx.fill();
+  /* العين */
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.arc(-r*0.42,-r*0.22,r*0.27,0,7); ctx.fill();
+  if(blink){
+    ctx.strokeStyle = "#2b2118"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-r*0.6,-r*0.22); ctx.lineTo(-r*0.24,-r*0.22); ctx.stroke();
+  } else {
+    ctx.fillStyle = "#2b2118";
+    ctx.beginPath(); ctx.arc(-r*0.5,-r*0.22,r*0.14,0,7); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(-r*0.55,-r*0.29,r*0.05,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawSlingshot(){
+  var bx = ANCHOR.x, baseY = 414;
+  /* ظل */
+  ctx.fillStyle = "rgba(60,50,20,.22)";
+  ctx.beginPath(); ctx.ellipse(bx, 416, 46, 8, 0, 0, 7); ctx.fill();
+  /* الشريط الخلفي */
+  if(bird && (state === "ready" || state === "dragging")){
+    ctx.strokeStyle = "#8a3324"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(bx+17, ANCHOR.y-14); ctx.lineTo(bird.x+8, bird.y+2); ctx.stroke();
+  }
+  /* الخشب */
+  ctx.strokeStyle = "#7d4f1f"; ctx.lineCap = "round";
+  ctx.lineWidth = 17;
+  ctx.beginPath(); ctx.moveTo(bx, baseY); ctx.quadraticCurveTo(bx-2, ANCHOR.y+52, bx, ANCHOR.y+26); ctx.stroke();
+  ctx.lineWidth = 13;
+  ctx.beginPath(); ctx.moveTo(bx, ANCHOR.y+30); ctx.quadraticCurveTo(bx-20, ANCHOR.y+8, bx-19, ANCHOR.y-18); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx, ANCHOR.y+30); ctx.quadraticCurveTo(bx+20, ANCHOR.y+8, bx+19, ANCHOR.y-18); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,230,190,.4)"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(bx-4, baseY-8); ctx.quadraticCurveTo(bx-6, ANCHOR.y+52, bx-4, ANCHOR.y+30); ctx.stroke();
+}
+
+function drawFrontBand(){
+  if(bird && (state === "ready" || state === "dragging")){
+    ctx.strokeStyle = "#a83e2c"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(ANCHOR.x-19, ANCHOR.y-16); ctx.lineTo(bird.x-6, bird.y+4); ctx.stroke();
+    /* جيب الجلد */
+    ctx.fillStyle = "#8a3324";
+    ctx.beginPath(); ctx.ellipse(bird.x+10, bird.y+4, 10, 13, 0.4, 0, 7); ctx.fill();
+  }
+}
+
+function drawTrajectory(vec){
+  var x = ANCHOR.x + vec.x, y = ANCHOR.y + vec.y;
+  var vx = -vec.x * POWER, vy = -vec.y * POWER;
+  var dt = 0.085;
+  ctx.fillStyle = "rgba(43,33,24,.75)";
+  for(var i=0;i<26;i++){
+    vy += GRAV * dt; x += vx * dt; y += vy * dt;
+    if(y > GROUND - 4 || x < 8) break;
+    if(i % 2 === 0){
+      ctx.beginPath(); ctx.arc(x, y, 5 - i*0.1, 0, 7); ctx.fill();
+    }
+  }
+}
+
+function drawParticles(){
+  particles.forEach(function(p){
+    var a = 1 - p.life / p.max;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+    ctx.fillStyle = p.color;
+    if(p.star){
+      ctx.beginPath();
+      for(var i=0;i<10;i++){
+        var r = i % 2 ? p.size*0.45 : p.size;
+        var ang = i * Math.PI/5 - Math.PI/2;
+        var px = Math.cos(ang)*r, py = Math.sin(ang)*r;
+        if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.closePath(); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(0,0,p.size*0.55,0,7); ctx.fill();
+    }
+    ctx.restore();
+  });
+}
+
+function draw(){
+  drawScene();
+  towers.forEach(drawTower);
+  /* طيور الانتظار على التل */
+  if(state !== "finished"){
+    var waiting = Math.min(2, Math.max(0, birdsLeft - (state === "flying" || state === "resolving" ? 0 : 1)));
+    for(var i=0;i<waiting;i++){
+      var c = BIRD_COLORS[(roundIdx + attempts + 1 + i) % BIRD_COLORS.length];
+      var hop = Math.abs(Math.sin(timeNow*3 + i*1.7)) * 4;
+      var spots = [[492,464],[528,448]];
+      drawBirdShape(spots[i][0], spots[i][1] - hop, 16, 0, c, false);
+    }
+  }
+  drawSlingshot();
+  var aimVec = state === "dragging" ? dragVec : keyboardAim;
+  if(aimVec && (aimVec.x*aimVec.x + aimVec.y*aimVec.y) > 700) drawTrajectory(aimVec);
+  if(bird && state !== "finished"){
+    var blink = (timeNow % 3.4) < 0.12 && (state === "ready" || state === "dragging");
+    var bob = (state === "ready" && !keyboardAim) ? Math.sin(timeNow*2.6)*2.5 : 0;
+    drawBirdShape(bird.x, bird.y + bob, bird.r, bird.angle, birdColor(), blink);
+    if(state === "ready" && !keyboardAim){
+      /* حلقة نابضة تدعو للسحب */
+      var pr = 36 + Math.sin(timeNow*4)*5;
+      ctx.strokeStyle = "rgba(192,57,43,.65)"; ctx.lineWidth = 3.5;
+      ctx.setLineDash([7,7]);
+      ctx.beginPath(); ctx.arc(bird.x, bird.y + bob, pr, 0, 7); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+  drawFrontBand();
+  drawParticles();
+}
+
+/* ===== حلقة اللعبة ===== */
+var lastTs = 0;
+function loop(ts){
+  var dt = Math.min(0.033, (ts - lastTs) / 1000 || 0.016);
+  lastTs = ts; timeNow += dt;
+  if(state === "flying" || state === "resolving"){
+    stepPhysics(dt);
+    if(state === "resolving"){
+      resolveTimer -= dt;
+      if(resolveTimer <= 0){
+        if(hitResult === "roundFailed"){ glowCorrect = false; nextRound(); }
+        else finishResolve();
+      }
+    }
+  } else {
+    stepPhysics(dt); /* جسيمات وانهيارات تستمر */
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+/* ===== السحب باللمس والفأرة ===== */
+function pointerPos(e){
+  var rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * W / rect.width,
+    y: (e.clientY - rect.top) * H / rect.height
+  };
+}
+function clampPull(p){
+  var dx = p.x - ANCHOR.x, dy = p.y - ANCHOR.y;
+  dx = Math.max(-16, Math.min(100, dx));
+  dy = Math.max(-72, Math.min(108, dy));
+  var len = Math.sqrt(dx*dx + dy*dy);
+  if(len > MAXPULL){ dx *= MAXPULL/len; dy *= MAXPULL/len; }
+  return { x:dx, y:dy };
+}
+var activePointer = null;
+canvas.addEventListener("pointerdown", function(e){
+  ensureAudio();
+  if(state !== "ready") return;
+  var p = pointerPos(e);
+  var d = Math.sqrt((p.x-bird.x)*(p.x-bird.x) + (p.y-bird.y)*(p.y-bird.y));
+  if(d > 105 && p.x < 470) return;
+  activePointer = e.pointerId;
+  canvas.setPointerCapture(e.pointerId);
+  state = "dragging";
+  canvas.classList.add("dragging");
+  dragVec = clampPull(p);
+  bird.x = ANCHOR.x + dragVec.x; bird.y = ANCHOR.y + dragVec.y;
+  sfx.stretch();
+  e.preventDefault();
+});
+canvas.addEventListener("pointermove", function(e){
+  if(state !== "dragging" || e.pointerId !== activePointer) return;
+  dragVec = clampPull(pointerPos(e));
+  bird.x = ANCHOR.x + dragVec.x; bird.y = ANCHOR.y + dragVec.y;
+  e.preventDefault();
+});
+function endDrag(e){
+  if(state !== "dragging" || (e && e.pointerId !== activePointer)) return;
+  activePointer = null;
+  var vec = dragVec || {x:0,y:0};
+  var len = Math.sqrt(vec.x*vec.x + vec.y*vec.y);
+  canvas.classList.remove("dragging");
+  if(len < 30){
+    makeBird(); state = "ready";
+    setFeedback("اِسْحَبِ الطَّائِرَ إِلَى الْخَلْفِ أَكْثَرَ، ثُمَّ اتْرُكْهُ لِيَطِيرَ!");
+  } else {
+    launch(vec);
+  }
+}
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+
+/* ===== الكيبورد ===== */
+canvas.addEventListener("keydown", function(e){
+  if(state !== "ready") return;
+  if(!keyboardAim) keyboardAim = { x:66, y:58 };
+  var step = e.shiftKey ? 14 : 7, used = true;
+  if(e.key === "ArrowRight") keyboardAim.x += step;
+  else if(e.key === "ArrowLeft") keyboardAim.x -= step;
+  else if(e.key === "ArrowDown") keyboardAim.y += step;
+  else if(e.key === "ArrowUp") keyboardAim.y -= step;
+  else if(e.key === " " || e.key === "Enter"){
+    ensureAudio();
+    var v = { x:keyboardAim.x, y:keyboardAim.y };
+    launch(v);
+  }
+  else if(e.key === "Escape"){ keyboardAim = null; makeBird(); }
+  else used = false;
+  if(used){
+    e.preventDefault();
+    if(state === "ready" && keyboardAim){
+      keyboardAim = clampPull({ x:ANCHOR.x + keyboardAim.x, y:ANCHOR.y + keyboardAim.y });
+      bird.x = ANCHOR.x + keyboardAim.x;
+      bird.y = ANCHOR.y + keyboardAim.y;
+    }
+  }
+});
+
+/* ===== أزرار ===== */
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("againBtn").addEventListener("click", startGame);
+el.name.addEventListener("keydown", function(e){
+  if(e.key === "Enter") startGame();
+});
+
+/* ===== تهيئة المشهد خلف شاشة البداية ===== */
+buildTowers(); makeBird(); setQuestion(); updateHud();
+requestAnimationFrame(loop);
+})();
+</script>
+<div dir="rtl" style="text-align:center;font-family:Tahoma,Arial,sans-serif;font-size:12.5px;color:#9fb3c8;padding:12px 8px 16px;line-height:1.9"><img class="mada-owl" alt="منصة مدى التعليمية" src="data:image/png;base64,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" style="width:34px;height:34px;border-radius:50%;background:#f3e7c9;padding:2px;display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.25)"><div>منصة مدى التعليمية &nbsp;•&nbsp; إعداد الأستاذ محمد أحمد أبو عرة &nbsp;•&nbsp; <span dir="ltr">CC BY-NC-ND 4.0</span></div></div>
+</body>
+</html>
